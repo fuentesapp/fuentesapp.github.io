@@ -14,6 +14,8 @@
   --sombra: 0 1px 3px rgba(0, 0, 0, 0.2), 0 2px 10px rgba(0, 0, 0, 0.12);
   --aviso-fondo: #2e3135;
   --aviso-texto: #eff0f7;
+  --error: #ba1a1a;
+  --sobre-error: #ffffff;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -33,6 +35,8 @@
     --sombra: 0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.35);
     --aviso-fondo: #e1e2e8;
     --aviso-texto: #2e3135;
+    --error: #ffb4ab;
+    --sobre-error: #690005;
     color-scheme: dark;
   }
 }
@@ -136,16 +140,22 @@ button.icono:hover { background: var(--resalte); }
 .chip:disabled { opacity: 0.4; }
 .chip.pequeno { height: 32px; padding: 0 12px; font-size: 13px; }
 .chips .chip { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); border-color: transparent; }
-.contador {
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 10px;
-  background: var(--primario);
-  color: var(--sobre-primario);
-  font-size: 12px;
-  line-height: 20px;
+#boton-filtros { position: relative; }
+.insignia-filtros {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--error);
+  color: var(--sobre-error);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
   text-align: center;
+  pointer-events: none;
 }
 .panel, .ficha {
   background: var(--tarjeta);

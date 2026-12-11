@@ -3,7 +3,6 @@ export const NOMBRES_IDIOMA = { es: 'Castellano', ca: 'Català', en: 'English' }
 export const TEXTOS = {
   es: {
     app: 'Fuentes Barcelona',
-    independiente: 'Proyecto independiente: no es la app oficial del Ajuntament de Barcelona.',
     buscar: 'Buscar',
     buscar_sugerencia: 'Buscar fuente, calle o barrio',
     buscar_borrar: 'Borrar búsqueda',
@@ -68,7 +67,7 @@ export const TEXTOS = {
     acerca_de: 'Acerca de',
     acerca_datos: 'Datos de las fuentes: Ajuntament de Barcelona (Open Data BCN, CC BY 4.0) y app Fonts BCN.',
     acerca_mapa: 'Mapa: © OpenStreetMap, OpenFreeMap y MapLibre.',
-    acerca_fotos: 'Fotos: Ajuntament de Barcelona y Wikimedia Commons. Bajo cada foto de Commons están su autor y su licencia.',
+    acerca_fotos: 'Fotos: Ajuntament de Barcelona, Wikimedia Commons y Flickr.',
     acerca_anuncios: 'La web se mantiene con anuncios de Google AdSense.',
     privacidad_cookies: 'Privacidad y cookies',
     anuncio: 'Anuncio',
@@ -82,7 +81,6 @@ export const TEXTOS = {
   },
   ca: {
     app: 'Fonts Barcelona',
-    independiente: "Projecte independent: no és l'app oficial de l'Ajuntament de Barcelona.",
     buscar: 'Cerca',
     buscar_sugerencia: 'Cerca una font, un carrer o un barri',
     buscar_borrar: 'Esborra la cerca',
@@ -147,7 +145,7 @@ export const TEXTOS = {
     acerca_de: 'Quant a',
     acerca_datos: 'Dades de les fonts: Ajuntament de Barcelona (Open Data BCN, CC BY 4.0) i app Fonts BCN.',
     acerca_mapa: 'Mapa: © OpenStreetMap, OpenFreeMap i MapLibre.',
-    acerca_fotos: 'Fotos: Ajuntament de Barcelona i Wikimedia Commons. Sota cada foto de Commons hi ha el seu autor i la seva llicència.',
+    acerca_fotos: 'Fotos: Ajuntament de Barcelona, Wikimedia Commons i Flickr.',
     acerca_anuncios: 'La web es manté amb anuncis de Google AdSense.',
     privacidad_cookies: 'Privadesa i galetes',
     anuncio: 'Anunci',
@@ -161,7 +159,6 @@ export const TEXTOS = {
   },
   en: {
     app: 'Barcelona Fountains',
-    independiente: "Independent project: not the Barcelona City Council's official app.",
     buscar: 'Search',
     buscar_sugerencia: 'Search fountain, street or area',
     buscar_borrar: 'Clear search',
@@ -226,7 +223,7 @@ export const TEXTOS = {
     acerca_de: 'About',
     acerca_datos: 'Fountain data: Ajuntament de Barcelona (Open Data BCN, CC BY 4.0) and the Fonts BCN app.',
     acerca_mapa: 'Map: © OpenStreetMap, OpenFreeMap and MapLibre.',
-    acerca_fotos: 'Photos: Ajuntament de Barcelona and Wikimedia Commons. Each Commons photo shows its author and licence below it.',
+    acerca_fotos: 'Photos: Ajuntament de Barcelona, Wikimedia Commons and Flickr.',
     acerca_anuncios: 'The website is supported by Google AdSense ads.',
     privacidad_cookies: 'Privacy and cookies',
     anuncio: 'Advertisement',

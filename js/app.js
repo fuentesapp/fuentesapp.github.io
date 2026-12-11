@@ -152,6 +152,7 @@ function aplicarIdioma(idioma) {
   consulta.placeholder = t('buscar_sugerencia');
   consulta.setAttribute('aria-label', t('buscar_sugerencia'));
   $('borrar').setAttribute('aria-label', t('buscar_borrar'));
+  $('boton-filtros').title = t('filtros');
   $('boton-ajustes').setAttribute('aria-label', t('ajustes'));
   $('boton-ajustes').title = t('ajustes');
   $('boton-ubicacion').setAttribute('aria-label', t('mi_ubicacion'));
@@ -496,6 +497,7 @@ function conectarControles() {
     if (estado.vista === 'busqueda') cerrarVista();
     else consulta.focus();
   });
+  $('boton-filtros').addEventListener('click', abrirFiltros);
   $('boton-ajustes').addEventListener('click', abrirAjustes);
   $('boton-ubicacion').addEventListener('click', ubicar);
   $('boton-lista').addEventListener('click', () => {
@@ -523,15 +525,12 @@ function pintarBotonLista() {
   $('boton-lista').replaceChildren(icono(enLista ? 'mapa' : 'lista'), el('span', { texto: enLista ? t('ver_mapa') : t('ver_lista') }));
 }
 function pintarChips() {
-  const chips = TIPOS.map((tipo) => chipTipo(tipo));
+  $('chips').replaceChildren(...TIPOS.map((tipo) => chipTipo(tipo)));
   const activos = filtrosActivos();
-  chips.push(el('button', {
-    clase: 'chip',
-    type: 'button',
-    'aria-haspopup': 'dialog',
-    onclick: abrirFiltros,
-  }, icono('filtros'), el('span', { texto: t('filtros') }), activos ? el('span', { clase: 'contador', texto: String(activos) }) : null));
-  $('chips').replaceChildren(...chips);
+  const boton = $('boton-filtros');
+  boton.replaceChildren(icono('filtros'));
+  if (activos) boton.append(el('span', { clase: 'insignia-filtros', texto: String(activos) }));
+  boton.setAttribute('aria-label', activos ? `${t('filtros')} (${activos})` : t('filtros'));
 }
 function chipTipo(tipo) {
   const elegido = estado.filtros.tipos.has(tipo);
@@ -868,7 +867,6 @@ function pintarAjustes() {
         chipSimple(nombre, guardado === idioma, () => { elegirIdioma(idioma); pintarAjustes(); }))),
       el('section', { clase: 'seccion acerca' },
         el('h3', { texto: t('acerca_de') }),
-        el('p', { texto: t('independiente') }),
         el('p', { texto: t('acerca_datos') }),
         el('p', { texto: t('acerca_mapa') }),
         el('p', { texto: t('acerca_fotos') }),
