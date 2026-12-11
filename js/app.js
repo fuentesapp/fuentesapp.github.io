@@ -18,6 +18,7 @@ const DISTANCIAS = [250, 500, 1000, 2000];
 const CERCANAS_EN_BUSQUEDA = 8;
 const PREFIJO_PROPIAS = 'p-';
 const CLAVE_IDIOMA = 'idioma';
+const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const pantallaAncha = matchMedia('(min-width: 760px)');
@@ -66,6 +67,7 @@ async function iniciar() {
   actualizarMapa();
   pintarVista();
   atenderEnlace();
+  ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
 }
@@ -431,16 +433,19 @@ function ordenar(fuentes) {
   const porNombre = (x) => tituloEn(x.fuente, 'ca');
   return conDistancia.sort((a, b) => porNombre(a).localeCompare(porNombre(b), 'ca', { sensitivity: 'base' }));
 }
-function ubicar() {
+function ubicar({ centrar = true, avisar = true } = {}) {
   if (!('geolocation' in navigator)) {
-    aviso(t('sin_geolocalizacion'));
+    if (avisar) aviso(t('sin_geolocalizacion'));
     return;
   }
-  if (estado.posicion) centrarEnUsuario();
-  else estado.centrarAlUbicar = true;
+  if (centrar) {
+    if (estado.posicion) centrarEnUsuario();
+    else estado.centrarAlUbicar = true;
+  }
   if (estado.vigilancia != null) return;
   estado.vigilancia = navigator.geolocation.watchPosition(
     (lectura) => {
+      guardarRespuestaUbicacion('concedida');
       estado.posicion = { lat: lectura.coords.latitude, lon: lectura.coords.longitude };
       $('boton-ubicacion').setAttribute('aria-pressed', 'true');
       ponerDatos('yo', puntoDelUsuario());
@@ -452,13 +457,50 @@ function ubicar() {
     },
     (error) => {
       console.warn(error);
-      aviso(error.code === error.PERMISSION_DENIED ? t('aviso_sin_permiso') : t('aviso_sin_ubicacion'));
+      const sinPermiso = error.code === error.PERMISSION_DENIED;
+      if (sinPermiso) guardarRespuestaUbicacion('negada');
+      if (avisar) aviso(sinPermiso ? t('aviso_sin_permiso') : t('aviso_sin_ubicacion'));
       navigator.geolocation.clearWatch(estado.vigilancia);
       estado.vigilancia = null;
       estado.centrarAlUbicar = false;
+      if (!estado.posicion && estado.filtros.distanciaMaxima != null) {
+        estado.filtros.distanciaMaxima = null;
+        filtrosCambiados();
+      }
     },
     { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 },
   );
+}
+async function ubicarAlEntrar() {
+  if (!('geolocation' in navigator)) return;
+  let permiso = null;
+  try {
+    permiso = (await navigator.permissions?.query({ name: 'geolocation' }))?.state ?? null;
+  } catch {
+  }
+  if (permiso === 'denied') return;
+  if (permiso !== 'granted') {
+    const anterior = respuestaUbicacion();
+    if (anterior === 'pedida' || anterior === 'negada') return;
+    if (!anterior) guardarRespuestaUbicacion('pedida');
+  }
+  ubicar({ centrar: !estado.seleccion, avisar: false });
+}
+function respuestaUbicacion() {
+  try {
+    return localStorage.getItem(CLAVE_UBICACION);
+  } catch {
+    return null;
+  }
+}
+function guardarRespuestaUbicacion(respuesta) {
+  try {
+    localStorage.setItem(CLAVE_UBICACION, respuesta);
+  } catch {
+  }
+}
+function ubicarSiHaceFalta() {
+  if (!estado.posicion) ubicar({ centrar: false });
 }
 function centrarEnUsuario() {
   if (!mapa || !estado.posicion) return;
@@ -499,7 +541,7 @@ function conectarControles() {
   });
   $('boton-filtros').addEventListener('click', abrirFiltros);
   $('boton-ajustes').addEventListener('click', abrirAjustes);
-  $('boton-ubicacion').addEventListener('click', ubicar);
+  $('boton-ubicacion').addEventListener('click', () => ubicar());
   $('boton-lista').addEventListener('click', () => {
     if (estado.vista === 'lista') cerrarVista();
     else abrirVista('lista');
@@ -589,10 +631,10 @@ function chipOrden(orden, texto) {
     clase: 'chip pequeno',
     type: 'button',
     'aria-pressed': String(efectivo === orden),
-    disabled: orden === 'cercania' && !estado.posicion,
     onclick: () => {
       estado.filtros.orden = orden;
       filtrosCambiados();
+      if (orden === 'cercania') ubicarSiHaceFalta();
     },
   }, texto);
 }
@@ -816,14 +858,17 @@ function pintarFiltros() {
   const distancias = [null, ...DISTANCIAS].map((metros) => chipSimple(
     metros == null ? t('filtro_distancia_cualquiera') : formatearDistancia(metros, estado.idioma),
     f.distanciaMaxima === metros,
-    () => { f.distanciaMaxima = metros; filtrosCambiados(); },
-    { desactivado: !estado.posicion && metros != null },
+    () => {
+      f.distanciaMaxima = metros;
+      filtrosCambiados();
+      if (metros != null) ubicarSiHaceFalta();
+    },
   ));
   const cuerpo = el('div', { clase: 'dialogo-cuerpo' },
     seccion(t('filtro_tipo'), TIPOS.map(chipTipo)),
     seccion(t('filtro_mostrar'), [chipSimple(t('filtro_con_foto'), f.soloConFoto, () => { f.soloConFoto = !f.soloConFoto; filtrosCambiados(); })]),
     seccion(t('filtro_distancia'), distancias,
-      estado.posicion ? null : el('button', { clase: 'enlace', type: 'button', onclick: ubicar, texto: t('filtro_distancia_sin_ubicacion') })),
+      estado.posicion ? null : el('button', { clase: 'enlace', type: 'button', onclick: ubicarSiHaceFalta, texto: t('filtro_distancia_sin_ubicacion') })),
     seccion(t('filtro_distrito'), estado.distritos.map((distrito) =>
       chipSimple(distrito, f.distritos.has(distrito), () => { alternar(f.distritos, distrito); filtrosCambiados(); }))),
     seccion(t('filtro_orden'), [chipOrden('cercania', t('orden_cercania')), chipOrden('nombre', t('orden_nombre'))]));
