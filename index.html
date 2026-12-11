@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fuentes Barcelona</title>
+  <meta name="description" content="El mapa de las fuentes de Barcelona: de beber, singulares, ornamentales, con coreografía y juegos de agua. Con buscador, filtros, fotos y cómo llegar.">
+  <meta name="theme-color" content="#00639b">
+  <meta property="og:title" content="Fuentes Barcelona">
+  <meta property="og:description" content="El mapa de las fuentes de Barcelona: de beber, singulares, ornamentales, con coreografía y juegos de agua.">
+  <meta property="og:site_name" content="Fuentes Barcelona">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://fuentesapp.github.io/icono.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="icon" type="image/png" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="estilo.css">
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254"
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="mapa"></div>
+  <div class="columna" id="columna">
+    <header class="barra">
+      <div class="busqueda">
+        <button class="icono" id="boton-buscar" type="button"></button>
+        <input id="consulta" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="icono" id="borrar" type="button" hidden></button>
+        <button class="icono" id="boton-ajustes" type="button" aria-haspopup="dialog"></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </header>
+    <section class="panel" id="panel" hidden></section>
+    <section class="ficha" id="ficha" hidden></section>
+  </div>
+  <button class="fab" id="boton-ubicacion" type="button" aria-pressed="false"></button>
+  <button class="fab extendido" id="boton-lista" type="button"></button>
+  <dialog id="dialogo-filtros"></dialog>
+  <dialog id="dialogo-ajustes"></dialog>
+  <div class="aviso" id="aviso" role="status" hidden></div>
+  <noscript><p class="sin-js">Fuentes Barcelona necesita JavaScript para mostrar el mapa.
+    <a href="acerca/">Quiénes somos y contacto</a> · <a href="privacidad/">Política de privacidad</a></p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+          integrity="sha256-qcniqjbU1bY7Ex8nwScvGiiIPu7MDt3R4Nv65AM7x8k=" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Fuentes Barcelona",
+  "short_name": "Fuentes BCN",
+  "description": "El mapa de las fuentes de Barcelona: de beber, singulares, ornamentales, con coreografía y juegos de agua.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f9ff",
+  "theme_color": "#00639b",
+  "icons": [
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

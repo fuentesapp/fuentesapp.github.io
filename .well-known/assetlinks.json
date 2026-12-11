@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fuentesbarcelona.app",
+      "sha256_cert_fingerprints": [
+        "54:3C:46:7C:AA:A4:EC:D2:E1:7C:54:1F:D3:15:79:AA:6E:7C:02:99:0F:E2:50:49:32:0F:51:E5:F8:50:0A:7D",
+        "F2:09:DD:6B:30:BF:97:85:0C:33:96:65:B6:DD:72:7E:0A:CE:D5:0C:D5:99:29:0D:77:83:8A:B7:EE:EB:F5:A1"
+      ]
+    }
+  }
+]
