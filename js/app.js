@@ -3,6 +3,7 @@ import { Buscador } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento } from './publicidad.js';
+import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn,
   metrosHasta, formatearDistancia, minutosAPie,
@@ -39,6 +40,7 @@ const estado = {
   centrarAlUbicar: false,
   vista: 'mapa',
   seleccion: null,
+  invitacion: null,
 };
 let mapa = null;
 let estiloListo = false;
@@ -64,6 +66,8 @@ async function iniciar() {
   actualizarMapa();
   pintarVista();
   atenderEnlace();
+  estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
+  pintarInvitacion();
 }
 function atenderEnlace() {
   if (location.search.length < 2) return;
@@ -155,6 +159,7 @@ function aplicarIdioma(idioma) {
   pintarBotonBuscar();
   pintarChips();
   pintarBotonLista();
+  pintarInvitacion();
   pintarVista();
   if (estado.seleccion) pintarFicha();
   if ($('dialogo-filtros').open) pintarFiltros();
@@ -771,6 +776,35 @@ async function compartir(fuente) {
   } catch {
     aviso(url, { fijo: false });
   }
+}
+function pintarInvitacion() {
+  const caja = $('invitacion');
+  const plataforma = estado.invitacion;
+  caja.hidden = !plataforma;
+  if (!plataforma) {
+    caja.replaceChildren();
+    return;
+  }
+  const cerrar = () => {
+    cerrarInvitacion();
+    estado.invitacion = null;
+    pintarInvitacion();
+  };
+  const partes = [el('img', { src: 'icono.png', alt: '', width: 40, height: 40 })];
+  if (plataforma === 'android') {
+    partes.push(
+      el('div', { clase: 'invitacion-texto' },
+        el('strong', { texto: t('invitar_android_titulo') }),
+        el('span', { texto: t('invitar_android_texto') })),
+      el('a', { clase: 'boton principal', href: ENLACE_PLAY, target: '_blank', rel: 'noopener', onclick: () => setTimeout(cerrar) },
+        t('invitar_android_boton')));
+  } else {
+    partes.push(el('div', { clase: 'invitacion-texto' },
+      el('strong', { texto: t('invitar_ios_titulo') }),
+      el('span', {}, t('invitar_ios_antes'), ' ', icono('compartir_ios', 'icono en-linea'), ' ', t('invitar_ios_despues'))));
+  }
+  partes.push(el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: cerrar }, icono('cerrar')));
+  caja.replaceChildren(...partes);
 }
 function abrirFiltros() {
   pintarFiltros();
