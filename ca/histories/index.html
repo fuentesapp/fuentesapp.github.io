@@ -60,8 +60,9 @@
     .limpio { clear: both; }
     .anuncio { clear: both; }
     .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
-    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
-    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
     .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } figure.lado.estrecha { width: 55%; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
