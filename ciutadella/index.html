@@ -57,8 +57,15 @@
     .cuerpo h3 a { color: inherit; }
     .otras { margin-top: 1.25rem; }
     .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
 <div class="fondo" style="background-image: url('../imagenes/ciutadella/portada.webp')" aria-hidden="true"></div>
@@ -120,6 +127,13 @@
       <h3><a href="../?id=o-01-017">Homenatge a l'Exposició Universal de 1888</a></h3>
       <p>Un collage de ruedas dentadas y barras de hierro, de casi diez metros de alto, en medio de un estanque. Es el «Homenatge a l'Exposició Universal de 1888», de Antoni Clavé, y se inauguró en 1991 para recordar el centenario de la Exposición.</p>
       <p>Evoca la Revolución Industrial con piezas de maquinaria en desuso. Tiene un relieve de aluminio que se mueve; según el catálogo de arte público del Ajuntament, solo dos horas al día, de 12 a 14 h, como quería el artista.</p>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anuncio</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
       <h2 class="limpio">Referencias</h2>
       <ul>
         <li><a href="https://invarquit.cultura.gencat.cat/card/38" target="_blank" rel="noopener">Inventari del Patrimoni Arquitectònic de Catalunya: Parc de la Ciutadella</a></li>

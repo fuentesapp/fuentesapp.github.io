@@ -57,8 +57,15 @@
     .cuerpo h3 a { color: inherit; }
     .otras { margin-top: 1.25rem; }
     .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
 <main>
@@ -119,6 +126,13 @@
       <h3><a href="../?id=o-10-033">Voga</a></h3>
       <p>«Voga» es una de las ocho fuentes que se hicieron para recordar los Juegos de 1992, cada una con un muchacho de bronce que juega con el agua sobre una base de piedra artificial negra. Se inauguraron el 7 de julio de 1992.</p>
       <p>Las figuras son del escultor Juan Bordes, y las fuentes, de los arquitectos Òscar Tusquets y Carlos Díaz. Esta fue la única de las ocho que no se retiró en 2000 para restaurarla; en el catálogo de arte público del Ajuntament, la figura consta como robada en 2018.</p>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anuncio</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
       <h2 class="limpio">Referencias</h2>
       <ul>
         <li><a href="http://w10.bcn.es/APPS/gmocataleg_monum/FitxaMonumentAc.do?idioma=CA&amp;codiMonumIntern=281" target="_blank" rel="noopener">Art Públic (Ajuntament de Barcelona): Font de la Plaça dels Voluntaris</a></li>

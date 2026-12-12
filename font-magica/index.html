@@ -57,8 +57,15 @@
     .cuerpo h3 a { color: inherit; }
     .otras { margin-top: 1.25rem; }
     .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
 <div class="fondo" style="background-image: url('../imagenes/font-magica/portada.webp')" aria-hidden="true"></div>
@@ -97,6 +104,13 @@
       <ul>
         <li>Temporada de Navidad, hasta el 9 de enero de 2027: de jueves a sábado, de 20 a 21 h, también el 24, el 25 y el 31 de diciembre y el 1 de enero.</li>
       </ul>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anuncio</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
       <h2 class="limpio">Referencias</h2>
       <ul>
         <li><a href="https://www.barcelona.cat/ca/que-pots-fer-a-bcn/font-magica/historia" target="_blank" rel="noopener">Ajuntament de Barcelona: història de la Font Màgica</a></li>

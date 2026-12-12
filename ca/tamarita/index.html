@@ -57,8 +57,15 @@
     .cuerpo h3 a { color: inherit; }
     .otras { margin-top: 1.25rem; }
     .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
 <main>
@@ -88,6 +95,13 @@
       <p>Font amb granotes esculpides que treuen aigua per la boca, als Jardins de la Tamarita.</p>
       <p>El jardí el va dissenyar Nicolau Maria Rubió i Tudurí per a Alfred Mata, i va ser un dels seus primers jardins. La finca va passar a l'Ajuntament el 1993, i el jardí va obrir al públic el 1994.</p>
       <p class="otras">També són del jardí: <a href="../../?id=o-05-014">Lateral de l'entrada (costat Llobregat)</a>, <a href="../../?id=o-05-015">Lateral de l'entrada (costat Besòs)</a>, <a href="../../?id=o-05-016">Doble Copa del Jardí de les Gardènies</a>, <a href="../../?id=o-05-019">Cascada clàssica</a>.</p>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anunci</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
       <h2 class="limpio">Referències</h2>
       <ul>
         <li><a href="http://w10.bcn.cat/APPS/gmocataleg_monum/FitxaMonumentAc.do?idioma=CA&amp;codiMonumIntern=801" target="_blank" rel="noopener">Art Públic (Ajuntament de Barcelona): les fonts de la Tamarita</a></li>

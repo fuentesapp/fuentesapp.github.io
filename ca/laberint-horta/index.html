@@ -57,8 +57,15 @@
     .cuerpo h3 a { color: inherit; }
     .otras { margin-top: 1.25rem; }
     .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle[data-ad-status="filled"]) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
     @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
 <div class="fondo" style="background-image: url('../../imagenes/laberint-horta/portada.webp')" aria-hidden="true"></div>
@@ -141,6 +148,13 @@
       <p>Font del jardí romàntic, amb una fornícula i un gran gerro al damunt.</p>
       <p>L'aigua surt d'una antiga escultura de peix, que gairebé no es distingeix sota la calç i la molsa.</p>
       <p class="otras">També són del parc: <a href="../../?id=o-07-010">Font del Pati d'Accés</a>, <a href="../../?id=o-07-014">Aparcament (costat Besòs)</a>, <a href="../../?id=o-07-015">Aparcament (costat Llobregat)</a>, <a href="../../?id=o-07-020">Font Vegetal</a>, <a href="../../?id=o-07-024">Font Ovalada del Canal Romàntic</a>, <a href="../../?id=o-07-025">Font Rectangular del Canal Romàntic</a>, <a href="../../?id=o-07-028">Estany Forestal</a>, <a href="../../?id=o-07-029">Estany d'Enees</a>, <a href="../../?id=o-07-032">Estany Inferior del Jardí Romàntic</a>, <a href="../../?id=o-07-033">Estany Superior del Jardí Romàntic</a>, <a href="../../?id=o-07-036">Bassa de les Bombes</a>.</p>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anunci</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
       <h2 class="limpio">Referències</h2>
       <ul>
         <li><a href="http://w10.bcn.es/APPS/gmocataleg_monum/FitxaMonumentAc.do?idioma=CA&amp;codiMonumIntern=893" target="_blank" rel="noopener">Art Públic (Ajuntament de Barcelona): el Laberint d'Horta</a></li>
