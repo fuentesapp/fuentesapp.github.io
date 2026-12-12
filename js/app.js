@@ -101,13 +101,23 @@ function cargarTextos(idioma) {
 function bloquesDe(fuente) {
   const textos = estado.textos[estado.idioma];
   if (fuente.propia || !textos) return [];
+  const temporada = temporadaDe(fuente.id);
   return CLASES_DE_TEXTO
     .map((clase) => ({ clase, ...(textos[clase] || {})[fuente.id] }))
-    .filter((bloque) => Array.isArray(bloque.texto) && bloque.texto.length);
+    .filter((bloque) => Array.isArray(bloque.texto) && bloque.texto.length)
+    .map((bloque) => ({ ...bloque, texto: bloque.texto.map((parrafo) => parrafo.replace('{temporada}', temporada).trim()) }));
+}
+function temporadaDe(id) {
+  const suyas = ((estado.textos[estado.idioma] || {}).temporadas || {})[id];
+  if (!suyas) return '';
+  const hoy = new Date();
+  const dia = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  const actual = (suyas.lista || []).find((temporada) => temporada.desde <= dia && dia <= temporada.hasta);
+  return actual ? actual.texto : suyas.sinDatos || '';
 }
 function paginaComun(fuente) {
-  const textos = estado.textos[estado.idioma];
-  return (!fuente.propia && textos && textos.paginas && textos.paginas[fuente.tipo]) || null;
+  const paginas = !fuente.propia && (estado.textos[estado.idioma] || {}).paginas;
+  return (paginas && (paginas[fuente.id] || paginas[fuente.tipo])) || null;
 }
 const tienePagina = (fuente) => bloquesDe(fuente).length > 0 && !paginaComun(fuente);
 const rutaPagina = (fuente) => `${RAIZ.pathname}${CARPETA_PAGINAS[estado.idioma]}${encodeURIComponent(fuente.id)}/`;
@@ -824,24 +834,22 @@ function ponerAmpliada(ampliada) {
   estado.ampliada = ampliada && textos.length > 0;
   const techo = ponerTecho();
   const altosAntes = textos.map((texto) => texto.getBoundingClientRect().height);
-  const contenidoAntes = ficha.scrollHeight;
+  const estaba = ficha.classList.contains('ampliada');
+  ficha.classList.add('sin-transicion');
+  for (const texto of textos) texto.style.maxHeight = '';
+  ficha.classList.toggle('ampliada', estado.ampliada);
+  const contenido = ficha.scrollHeight;
+  const altosDespues = textos.map((texto) => texto.getBoundingClientRect().height);
+  ficha.classList.toggle('ampliada', estaba);
+  ficha.getBoundingClientRect();
+  ficha.classList.remove('sin-transicion');
   ficha.classList.toggle('ampliada', estado.ampliada);
   pintarLeerMas();
   if (!textos.length) return;
-  let cambio = 0;
   textos.forEach((texto, indice) => {
     texto.style.maxHeight = `${altosAntes[indice]}px`;
     texto.getBoundingClientRect();
-    let altoDespues;
-    if (estado.ampliada) {
-      altoDespues = texto.scrollHeight;
-      texto.style.maxHeight = `${altoDespues}px`;
-    } else {
-      texto.style.maxHeight = '';
-      const estilo = getComputedStyle(texto);
-      altoDespues = parseFloat(estilo.fontSize) * 1.5 * (parseFloat(estilo.getPropertyValue('--lineas')) || 3);
-    }
-    cambio += altoDespues - altosAntes[indice];
+    texto.style.maxHeight = estado.ampliada ? `${altosDespues[indice]}px` : '';
   });
   const espera = sinAnimaciones.matches ? 0 : DURACION_AMPLIAR + 30;
   clearTimeout(ponerAmpliada.temporizador);
@@ -853,7 +861,6 @@ function ponerAmpliada(ampliada) {
     else ficha.scrollTo({ top: 0, behavior: suave });
   }, espera);
   if (!pantallaAncha.matches && estado.seleccion) {
-    const contenido = contenidoAntes + cambio;
     const maximo = estado.ampliada ? window.innerHeight - techo : window.innerHeight * 0.62;
     centrarEn(estado.seleccion, {
       acercar: false,
@@ -877,7 +884,16 @@ function pintarFicha() {
       el('h1', { texto: titulo(fuente) }),
       el('p', { clase: 'suave', texto: [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · ') }))));
   const bloques = bloquesDe(fuente);
-  bloques.forEach((bloque, indice) => partes.push(bloqueTexto(bloque, indice ? null : paginaComun(fuente))));
+  if (bloques.length) {
+    const aparte = paginaComun(fuente);
+    const ultimo = bloques.length - 1;
+    const despues = bloques.length > 1
+      ? el('div', { clase: 'textos-despues' },
+        el('div', {}, bloques.slice(1).map((bloque, indice) => bloqueTexto(bloque, indice + 1 === ultimo ? aparte : null))))
+      : null;
+    if (despues) despues.inert = !estado.ampliada;
+    partes.push(el('div', { clase: 'textos' }, bloqueTexto(bloques[0], ultimo === 0 ? aparte : null), despues));
+  }
   const zona = [fuente.barrio, fuente.distrito].filter(Boolean).join(' · ');
   const lugar = [detalle(fuente), zona].filter(Boolean);
   if (lugar.length) partes.push(dato('lugar', lugar));
@@ -941,7 +957,7 @@ function pintarLeerMas(dentro = $('ficha')) {
     enlace.href = !estado.ampliada && tienePagina(fuente) ? rutaPagina(fuente) : rutaFicha(fuente);
     enlace.setAttribute('aria-expanded', String(estado.ampliada));
   }
-  for (const enlaces of dentro.querySelectorAll('.referencias, .mas')) enlaces.inert = !estado.ampliada;
+  for (const oculto of dentro.querySelectorAll('.referencias, .mas, .textos-despues')) oculto.inert = !estado.ampliada;
 }
 function vaciarFicha() {
   for (const hijo of [...$('ficha').children]) {
