@@ -23,6 +23,7 @@ const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida'
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const RAIZ = new URL('../', import.meta.url);
 const CARPETA_PAGINAS = { es: 'fuente/', ca: 'ca/font/', en: 'en/fountain/' };
+const RUTA_INDICE = { es: 'historias/', ca: 'ca/histories/', en: 'en/stories/' };
 const CLASES_DE_TEXTO = ['horarios', 'historia'];
 const FRANJA_MAPA = 76;
 const DURACION_AMPLIAR = 450;
@@ -319,9 +320,10 @@ function ponerAtribucion() {
   if (!mapa) return;
   if (atribucion) mapa.removeControl(atribucion);
   const enlace = (ruta, texto) => `<a href="${ruta}/#${estado.idioma}">${texto}</a>`;
+  const historias = `<a href="${RUTA_INDICE[estado.idioma]}">${t('historias')}</a>`;
   atribucion = new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: `${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
+    customAttribution: `${historias} · ${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
   });
   mapa.addControl(atribucion, 'bottom-right');
 }
@@ -1146,6 +1148,7 @@ function pintarAjustes() {
             onclick: () => { dialogo.close(); cambiarConsentimiento(); },
           }))
           : null,
+        el('p', {}, el('a', { href: RUTA_INDICE[estado.idioma], texto: t('historias') })),
         el('p', {}, el('a', { href: `acerca/#${estado.idioma}`, texto: t('quienes_somos') })),
         el('p', {}, el('a', { href: `privacidad/#${estado.idioma}`, texto: t('politica_privacidad') })))));
 }
