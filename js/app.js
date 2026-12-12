@@ -21,7 +21,14 @@ const CLAVE_IDIOMA = 'idioma';
 const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
+const RAIZ = new URL('../', import.meta.url);
+const CARPETA_PAGINAS = { es: 'fuente/', ca: 'ca/font/', en: 'en/fountain/' };
+const CLASES_DE_TEXTO = ['horarios', 'historia'];
+const FRANJA_MAPA = 76;
+const DURACION_AMPLIAR = 450;
+document.head.prepend(Object.assign(document.createElement('base'), { href: RAIZ.href }));
 const pantallaAncha = matchMedia('(min-width: 760px)');
+const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)');
 const esAndroid = /Android/i.test(navigator.userAgent);
 const esIos = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -40,17 +47,20 @@ const estado = {
   centrarAlUbicar: false,
   vista: 'mapa',
   seleccion: null,
+  ampliada: false,
+  textos: {},
   invitacion: null,
 };
 let mapa = null;
 let estiloListo = false;
 async function iniciar() {
-  aplicarIdioma(idiomaGuardado() || idiomaDelNavegador());
+  const pagina = paginaDeLaDireccion();
+  aplicarIdioma(idiomaGuardado() || (pagina && pagina.idioma) || idiomaDelNavegador());
   crearMapa();
   conectarControles();
   aviso(t('cargando'), { fijo: true });
   try {
-    const respuesta = await fetch('fuentes.json');
+    const [respuesta] = await Promise.all([fetch('fuentes.json'), cargarTextos(estado.idioma)]);
     if (!respuesta.ok) throw new Error('fuentes.json: ' + respuesta.status);
     estado.fuentes = leerFuentes(await respuesta.json());
   } catch (error) {
@@ -70,7 +80,65 @@ async function iniciar() {
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
 }
+async function leerJson(ruta) {
+  try {
+    const respuesta = await fetch(ruta);
+    return respuesta.ok ? await respuesta.json() : {};
+  } catch {
+    return {};
+  }
+}
+const cargasDeTextos = new Map();
+function cargarTextos(idioma) {
+  if (!cargasDeTextos.has(idioma)) {
+    cargasDeTextos.set(idioma, leerJson(`textos/${idioma}.json`).then((textos) => {
+      estado.textos[idioma] = textos;
+      if (estado.idioma === idioma && estado.seleccion && bloquesDe(estado.seleccion).length) pintarFicha();
+    }));
+  }
+  return cargasDeTextos.get(idioma);
+}
+function bloquesDe(fuente) {
+  const textos = estado.textos[estado.idioma];
+  if (fuente.propia || !textos) return [];
+  return CLASES_DE_TEXTO
+    .map((clase) => ({ clase, ...(textos[clase] || {})[fuente.id] }))
+    .filter((bloque) => Array.isArray(bloque.texto) && bloque.texto.length);
+}
+function paginaComun(fuente) {
+  const textos = estado.textos[estado.idioma];
+  return (!fuente.propia && textos && textos.paginas && textos.paginas[fuente.tipo]) || null;
+}
+const tienePagina = (fuente) => bloquesDe(fuente).length > 0 && !paginaComun(fuente);
+const rutaPagina = (fuente) => `${RAIZ.pathname}${CARPETA_PAGINAS[estado.idioma]}${encodeURIComponent(fuente.id)}/`;
+const rutaFicha = (fuente) => `${RAIZ.pathname}?id=${encodeURIComponent(fuente.id)}`;
+function paginaDeLaDireccion() {
+  if (!location.pathname.startsWith(RAIZ.pathname)) return null;
+  const ruta = location.pathname.slice(RAIZ.pathname.length);
+  for (const [idioma, carpeta] of Object.entries(CARPETA_PAGINAS)) {
+    if (!ruta.startsWith(carpeta)) continue;
+    let id = ruta.slice(carpeta.length).replace(/\/(index\.html)?$/, '');
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      return null;
+    }
+    if (id && !id.includes('/')) return { idioma, id };
+  }
+  return null;
+}
 function atenderEnlace() {
+  const pagina = paginaDeLaDireccion();
+  if (pagina) {
+    const fuente = estado.porId.get(pagina.id);
+    if (fuente) {
+      abrirFicha(fuente, { acercar: true, saltar: true, ampliada: true });
+    } else {
+      cerrarFicha();
+      aviso(t('enlace_no_valido'));
+    }
+    return;
+  }
   if (location.search.length < 2) return;
   const parametros = new URLSearchParams(location.search);
   const compartida = fuenteDelEnlace(parametros);
@@ -86,8 +154,36 @@ function atenderEnlace() {
     abrirFicha(fuente, { acercar: true, saltar: true });
   } else {
     aviso(t('enlace_no_valido'));
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(null, '', RAIZ.pathname);
   }
+}
+function alCambiarDireccion() {
+  const pagina = paginaDeLaDireccion();
+  const id = pagina ? pagina.id : new URLSearchParams(location.search).get('id');
+  const fuente = id ? estado.porId.get(id) : null;
+  if (!fuente) {
+    if (estado.seleccion && !estado.seleccion.propia) cerrarFicha({ direccion: false });
+    return;
+  }
+  const ampliada = !!pagina || !!(history.state && history.state.ampliada);
+  if (estado.seleccion !== fuente) {
+    abrirFicha(fuente, { acercar: false, ampliada, direccion: false });
+  } else if (estado.ampliada !== ampliada) {
+    ponerAmpliada(ampliada);
+    ponerTitulo();
+  }
+}
+function ponerDireccion({ nueva = false } = {}) {
+  const fuente = estado.seleccion;
+  ponerTitulo();
+  if (fuente && fuente.propia) return;
+  const direccion = !fuente ? RAIZ.pathname
+    : estado.ampliada && tienePagina(fuente) ? rutaPagina(fuente) : rutaFicha(fuente);
+  if (nueva) history.pushState({ ampliada: true }, '', direccion);
+  else history.replaceState(estado.ampliada ? history.state : null, '', direccion);
+}
+function ponerTitulo() {
+  document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : t('app');
 }
 function fuenteDelEnlace(parametros) {
   const texto = (clave, largo) => (parametros.get(clave) || '').trim().slice(0, largo);
@@ -143,12 +239,14 @@ function elegirIdioma(idioma) {
     else localStorage.removeItem(CLAVE_IDIOMA);
   } catch {
   }
-  aplicarIdioma(idioma || idiomaDelNavegador());
+  const nuevo = idioma || idiomaDelNavegador();
+  cargarTextos(nuevo).then(() => aplicarIdioma(nuevo));
 }
 function aplicarIdioma(idioma) {
   estado.idioma = idioma;
   document.documentElement.lang = idioma;
-  document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : t('app');
+  cargarTextos(idioma);
+  if (estado.seleccion || !paginaDeLaDireccion()) ponerTitulo();
   const consulta = $('consulta');
   consulta.placeholder = t('buscar_sugerencia');
   consulta.setAttribute('aria-label', t('buscar_sugerencia'));
@@ -164,6 +262,7 @@ function aplicarIdioma(idioma) {
   pintarInvitacion();
   pintarVista();
   if (estado.seleccion) pintarFicha();
+  if (estado.seleccion && estado.ampliada) ponerDireccion();
   if ($('dialogo-filtros').open) pintarFiltros();
   if ($('dialogo-ajustes').open) pintarAjustes();
   ponerAtribucion();
@@ -372,23 +471,25 @@ function fuentePorId(id) {
   if (estado.compartida && estado.compartida.id === id) return estado.compartida;
   return estado.porId.get(id) || null;
 }
-function centrarEn(fuente, { acercar = true, saltar = false } = {}) {
+function centrarEn(fuente, { acercar = true, saltar = false, techoFicha = null, duracion = 700 } = {}) {
   if (!mapa) return;
   let desplazamiento;
   if (pantallaAncha.matches) {
     desplazamiento = [$('columna').offsetWidth / 2, 0];
   } else {
-    const arriba = $('columna').querySelector('.barra').getBoundingClientRect().bottom;
-    const abajo = $('ficha').hidden ? window.innerHeight : $('ficha').getBoundingClientRect().top;
+    const arriba = finDeLaBarra();
+    const abajo = techoFicha != null ? techoFicha
+      : $('ficha').hidden ? window.innerHeight : $('ficha').getBoundingClientRect().top;
     desplazamiento = [0, Math.round((arriba + abajo) / 2 + 20 - window.innerHeight / 2)];
   }
   mapa.easeTo({
     center: [fuente.lon, fuente.lat],
     zoom: acercar ? Math.max(mapa.getZoom(), ZOOM_DETALLE) : mapa.getZoom(),
     offset: desplazamiento,
-    duration: saltar ? 0 : 700,
+    duration: saltar || sinAnimaciones.matches ? 0 : duracion,
   });
 }
+const finDeLaBarra = () => $('columna').querySelector('.barra').getBoundingClientRect().bottom;
 function filtrosVacios(orden = 'cercania') {
   return { tipos: new Set(), soloConFoto: false, distanciaMaxima: null, distritos: new Set(), orden };
 }
@@ -542,9 +643,11 @@ function conectarControles() {
   }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-    if (estado.seleccion) cerrarFicha();
+    if (estado.ampliada) encogerFicha();
+    else if (estado.seleccion) cerrarFicha();
     else if (estado.vista !== 'mapa') cerrarVista();
   });
+  window.addEventListener('popstate', alCambiarDireccion);
   pantallaAncha.addEventListener('change', pintarBotonLista);
 }
 function pintarBotonBuscar() {
@@ -668,28 +771,96 @@ function insignia(fuente, clase = '') {
   elemento.style.setProperty('--color', colorDe(fuente));
   return elemento;
 }
-function abrirFicha(fuente, { acercar = true, saltar = false } = {}) {
+function abrirFicha(fuente, { acercar = true, saltar = false, ampliada = false, direccion = true } = {}) {
   if (estado.vista !== 'mapa') cerrarVista();
   estado.seleccion = fuente;
-  pintarFicha();
+  estado.ampliada = ampliada && bloquesDe(fuente).length > 0;
   const ficha = $('ficha');
+  ponerTecho();
+  pintarFicha();
   ficha.hidden = false;
   ficha.scrollTop = 0;
   document.body.classList.add('con-ficha');
   pedirAnuncioFicha();
   actualizarSeleccion();
   centrarEn(fuente, { acercar, saltar });
-  if (!fuente.propia) history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(fuente.id)}`);
-  document.title = `${titulo(fuente)} · ${t('app')}`;
+  if (direccion) ponerDireccion();
+  else ponerTitulo();
 }
-function cerrarFicha() {
+function cerrarFicha({ direccion = true } = {}) {
   estado.seleccion = null;
-  $('ficha').hidden = true;
+  estado.ampliada = false;
+  const ficha = $('ficha');
+  ficha.hidden = true;
+  ficha.classList.remove('ampliada');
   vaciarFicha();
   document.body.classList.remove('con-ficha');
   actualizarSeleccion();
-  if (location.search) history.replaceState(null, '', location.pathname);
-  document.title = t('app');
+  if (direccion && (location.search || location.pathname !== RAIZ.pathname)) history.replaceState(null, '', RAIZ.pathname);
+  ponerTitulo();
+}
+function ponerTecho() {
+  const techo = Math.round(finDeLaBarra() + FRANJA_MAPA);
+  $('ficha').style.setProperty('--techo', `${techo}px`);
+  return techo;
+}
+function ampliarFicha() {
+  if (estado.ampliada || !estado.seleccion) return;
+  ponerAmpliada(true);
+  if (estado.ampliada) ponerDireccion({ nueva: true });
+}
+function encogerFicha() {
+  if (!estado.ampliada) return;
+  if (history.state && history.state.ampliada) {
+    history.back();
+  } else {
+    ponerAmpliada(false);
+    ponerDireccion();
+  }
+}
+function ponerAmpliada(ampliada) {
+  const ficha = $('ficha');
+  const textos = [...ficha.querySelectorAll('.texto-cuerpo')];
+  estado.ampliada = ampliada && textos.length > 0;
+  const techo = ponerTecho();
+  const altosAntes = textos.map((texto) => texto.getBoundingClientRect().height);
+  const contenidoAntes = ficha.scrollHeight;
+  ficha.classList.toggle('ampliada', estado.ampliada);
+  pintarLeerMas();
+  if (!textos.length) return;
+  let cambio = 0;
+  textos.forEach((texto, indice) => {
+    texto.style.maxHeight = `${altosAntes[indice]}px`;
+    texto.getBoundingClientRect();
+    let altoDespues;
+    if (estado.ampliada) {
+      altoDespues = texto.scrollHeight;
+      texto.style.maxHeight = `${altoDespues}px`;
+    } else {
+      texto.style.maxHeight = '';
+      const estilo = getComputedStyle(texto);
+      altoDespues = parseFloat(estilo.fontSize) * 1.5 * (parseFloat(estilo.getPropertyValue('--lineas')) || 3);
+    }
+    cambio += altoDespues - altosAntes[indice];
+  });
+  const espera = sinAnimaciones.matches ? 0 : DURACION_AMPLIAR + 30;
+  clearTimeout(ponerAmpliada.temporizador);
+  ponerAmpliada.temporizador = setTimeout(() => {
+    for (const texto of textos) texto.style.maxHeight = '';
+    if (!textos[0].isConnected) return;
+    const suave = sinAnimaciones.matches ? 'auto' : 'smooth';
+    if (estado.ampliada) textos[0].closest('.texto-ficha').scrollIntoView({ block: 'nearest', behavior: suave });
+    else ficha.scrollTo({ top: 0, behavior: suave });
+  }, espera);
+  if (!pantallaAncha.matches && estado.seleccion) {
+    const contenido = contenidoAntes + cambio;
+    const maximo = estado.ampliada ? window.innerHeight - techo : window.innerHeight * 0.62;
+    centrarEn(estado.seleccion, {
+      acercar: false,
+      techoFicha: window.innerHeight - Math.min(contenido, maximo),
+      duracion: DURACION_AMPLIAR,
+    });
+  }
 }
 function pintarFicha() {
   const fuente = estado.seleccion;
@@ -703,8 +874,10 @@ function pintarFicha() {
   partes.push(el('div', { clase: 'cabecera' },
     insignia(fuente, 'grande'),
     el('div', {},
-      el('h2', { texto: titulo(fuente) }),
+      el('h1', { texto: titulo(fuente) }),
       el('p', { clase: 'suave', texto: [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · ') }))));
+  const bloques = bloquesDe(fuente);
+  bloques.forEach((bloque, indice) => partes.push(bloqueTexto(bloque, indice ? null : paginaComun(fuente))));
   const zona = [fuente.barrio, fuente.distrito].filter(Boolean).join(' · ');
   const lugar = [detalle(fuente), zona].filter(Boolean);
   if (lugar.length) partes.push(dato('lugar', lugar));
@@ -723,10 +896,52 @@ function pintarFicha() {
   }
   const ficha = $('ficha');
   ficha.classList.toggle('con-fotos', fuente.fotos.length > 0);
+  ficha.classList.toggle('ampliada', estado.ampliada && bloques.length > 0);
   vaciarFicha();
   ficha.prepend(...partes);
   const anuncio = anuncioFicha(t('anuncio'));
   if (anuncio && !anuncio.isConnected) ficha.append(anuncio);
+}
+function bloqueTexto({ clase, texto, referencias = {} }, comun = null) {
+  const origenes = Object.entries(referencias);
+  const enlace = el('a', {
+    clase: 'leer-mas',
+    'aria-controls': `texto-${clase}`,
+    onclick: (evento) => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.button) return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      if (estado.ampliada) encogerFicha();
+      else ampliarFicha();
+    },
+  }, el('span'), icono('desplegar'));
+  const bloque = el('section', {
+    clase: `texto-ficha ${clase}`,
+    onclick: (evento) => { if (!estado.ampliada && !evento.target.closest('a')) ampliarFicha(); },
+  },
+    el('div', { clase: 'texto-cabecera' }, el('h2', { texto: t(clase) }), enlace),
+    el('div', { clase: 'texto-cuerpo', id: `texto-${clase}` },
+      texto.map((parrafo) => el('p', { texto: parrafo })),
+      comun ? el('p', { clase: 'mas' }, el('a', { href: comun.ruta, texto: comun.enlace }, icono('desplegar'))) : null,
+      origenes.length
+        ? el('p', { clase: 'referencias' }, t('referencias'),
+          origenes.flatMap(([nombre, direccion], indice) => [
+            indice ? ' · ' : ' ',
+            el('a', { href: direccion, target: '_blank', rel: 'noopener', texto: nombre }),
+          ]))
+        : null));
+  pintarLeerMas(bloque);
+  return bloque;
+}
+function pintarLeerMas(dentro = $('ficha')) {
+  if (!estado.seleccion) return;
+  const fuente = estado.seleccion;
+  for (const enlace of dentro.querySelectorAll('.leer-mas')) {
+    enlace.firstChild.textContent = estado.ampliada ? t('leer_menos') : t('leer_mas');
+    enlace.href = !estado.ampliada && tienePagina(fuente) ? rutaPagina(fuente) : rutaFicha(fuente);
+    enlace.setAttribute('aria-expanded', String(estado.ampliada));
+  }
+  for (const enlaces of dentro.querySelectorAll('.referencias, .mas')) enlaces.inert = !estado.ampliada;
 }
 function vaciarFicha() {
   for (const hijo of [...$('ficha').children]) {
@@ -789,7 +1004,7 @@ function enlaceApp(fuente) {
 }
 function enlaceWeb(fuente) {
   if (fuente.recibida) return fuente.enlace;
-  return `${location.origin}${location.pathname}?id=${encodeURIComponent(fuente.id)}`;
+  return new URL(`?id=${encodeURIComponent(fuente.id)}`, RAIZ).href;
 }
 async function compartir(fuente) {
   const url = enlaceWeb(fuente);

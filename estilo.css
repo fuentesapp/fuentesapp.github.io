@@ -16,6 +16,8 @@
   --aviso-texto: #eff0f7;
   --error: #ba1a1a;
   --sobre-error: #ffffff;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --duracion: 0.45s;
   color-scheme: only light;
 }
 * { box-sizing: border-box; }
@@ -193,6 +195,10 @@ button.icono:hover { background: var(--resalte); }
   flex-direction: column;
   gap: 14px;
   padding: 20px 24px 24px;
+  animation: entrar-ficha 0.3s var(--curva);
+}
+@keyframes entrar-ficha {
+  from { opacity: 0; transform: translateY(20px); }
 }
 .ficha:not(.con-fotos) .cabecera { padding-right: 36px; }
 .cerrar-ficha {
@@ -285,7 +291,7 @@ button.icono:hover { background: var(--resalte); }
 .credito a { text-decoration: none; }
 .credito a:hover { text-decoration: underline; }
 .cabecera { display: flex; align-items: center; gap: 16px; }
-.cabecera h2 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25; }
+.cabecera h1 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25; }
 .suave { margin: 2px 0 0; color: var(--suave); font-size: 14px; }
 .dato { display: flex; align-items: flex-start; gap: 16px; }
 .dato svg { margin: 0 14px; color: var(--suave); }
@@ -293,6 +299,70 @@ button.icono:hover { background: var(--resalte); }
 .dato p:not(.etiqueta):first-of-type, .dato .etiqueta + p { color: var(--texto); }
 .dato .etiqueta { font-size: 12px; font-weight: 500; }
 .dato.distancia p { color: var(--primario) !important; }
+.texto-ficha {
+  --fondo-texto: color-mix(in srgb, var(--primario) 7%, var(--tarjeta));
+  padding: 12px 16px 14px;
+  border-radius: 16px;
+  background: var(--fondo-texto);
+}
+.ficha:not(.ampliada) .texto-ficha { cursor: pointer; }
+.ficha:not(.ampliada) .texto-ficha:hover { --fondo-texto: color-mix(in srgb, var(--primario) 11%, var(--tarjeta)); }
+.texto-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; }
+.texto-ficha h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--primario); }
+.leer-mas {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: -6px -8px -6px 0;
+  padding: 6px 4px 6px 10px;
+  border-radius: 18px;
+  color: var(--primario);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.leer-mas:hover { background: color-mix(in srgb, var(--primario) 10%, transparent); }
+.leer-mas svg { width: 20px; height: 20px; transition: transform var(--duracion) var(--curva); }
+.ficha.ampliada .leer-mas svg { transform: rotate(180deg); }
+.texto-cuerpo {
+  position: relative;
+  margin-top: 6px;
+  --lineas: 3;
+  max-height: calc(var(--lineas) * 1.5em);
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: max-height var(--duracion) var(--curva);
+}
+.texto-ficha.horarios .texto-cuerpo { --lineas: 4.4; }
+.ficha.ampliada .texto-cuerpo { max-height: none; }
+.texto-cuerpo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.25em;
+  background: linear-gradient(to bottom, transparent, var(--fondo-texto));
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.ficha.ampliada .texto-cuerpo::after { opacity: 0; }
+.texto-cuerpo p { margin: 0; }
+.texto-cuerpo p + p { margin-top: 0.6em; }
+.texto-cuerpo .mas a { display: inline-flex; align-items: center; gap: 2px; font-weight: 500; text-decoration: none; }
+.texto-cuerpo .mas a:hover { text-decoration: underline; }
+.texto-cuerpo .mas svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+.texto-cuerpo .referencias { font-size: 13px; color: var(--suave); }
+.texto-cuerpo .referencias a { text-decoration: none; }
+.texto-cuerpo .referencias a:hover { text-decoration: underline; }
+.estatica { display: contents; }
+.pie-estatico { margin: 0; font-size: 13px; line-height: 1.7; color: var(--suave); }
+@media (prefers-reduced-motion: reduce) {
+  .ficha { animation: none; }
+  .ficha, .texto-cuerpo, .texto-cuerpo::after, .leer-mas svg { transition: none !important; }
+}
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .boton {
   flex: 1 1 0;
@@ -429,7 +499,9 @@ body.con-panel .invitacion { display: none; }
     max-height: 62dvh;
     border-radius: 28px 28px 0 0;
     padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    transition: max-height var(--duracion) var(--curva);
   }
+  .ficha.ampliada { max-height: calc(100dvh - var(--techo, 190px)); }
   body.con-ficha .fab,
   body.con-panel #boton-ubicacion { display: none; }
   dialog {
