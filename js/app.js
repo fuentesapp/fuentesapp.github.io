@@ -22,7 +22,6 @@ const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const pantallaAncha = matchMedia('(min-width: 760px)');
-const temaOscuro = matchMedia('(prefers-color-scheme: dark)');
 const esAndroid = /Android/i.test(navigator.userAgent);
 const esIos = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -170,9 +169,6 @@ function aplicarIdioma(idioma) {
   ponerAtribucion();
   traducirEtiquetas();
 }
-function urlEstilo() {
-  return temaOscuro.matches ? 'mapa/oscuro.json' : 'mapa/claro.json';
-}
 function crearMapa() {
   if (typeof maplibregl === 'undefined') {
     aviso(t('sin_mapa'), { fijo: true });
@@ -181,7 +177,7 @@ function crearMapa() {
   try {
     mapa = new maplibregl.Map({
       container: 'mapa',
-      style: urlEstilo(),
+      style: 'mapa/claro.json',
       center: CENTRO_BARCELONA,
       zoom: ZOOM_INICIAL,
       attributionControl: false,
@@ -208,10 +204,6 @@ function crearMapa() {
     mapa.on('mouseenter', capa, () => { mapa.getCanvas().style.cursor = 'pointer'; });
     mapa.on('mouseleave', capa, () => { mapa.getCanvas().style.cursor = ''; });
   }
-  temaOscuro.addEventListener('change', () => {
-    estiloListo = false;
-    mapa.setStyle(urlEstilo(), { diff: false });
-  });
 }
 let atribucion = null;
 function ponerAtribucion() {
@@ -349,9 +341,8 @@ function traducirEtiquetas() {
     : ['match', ['get', 'class'], ['continent', 'country', 'state', 'ocean', 'sea'], traducido, local];
   for (const capa of mapa.getStyle().layers) {
     if (capa.type !== 'symbol' || CAPAS_PROPIAS.has(capa.id)) continue;
-    const clave = urlEstilo() + ' ' + capa.id;
-    if (!etiquetasOriginales.has(clave)) etiquetasOriginales.set(clave, mapa.getLayoutProperty(capa.id, 'text-field'));
-    const original = etiquetasOriginales.get(clave);
+    if (!etiquetasOriginales.has(capa.id)) etiquetasOriginales.set(capa.id, mapa.getLayoutProperty(capa.id, 'text-field'));
+    const original = etiquetasOriginales.get(capa.id);
     if (original == null || !JSON.stringify(original).includes('name')) continue;
     mapa.setLayoutProperty(capa.id, 'text-field', idioma === 'en' ? original : nombre);
   }
