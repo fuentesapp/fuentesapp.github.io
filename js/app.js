@@ -6,7 +6,7 @@ import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConse
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn,
-  metrosHasta, formatearDistancia, minutosAPie, aguaNoPotable,
+  metrosHasta, formatearDistancia, minutosAPie, aguaNoPotable, aguaPotable,
 } from './fuentes.js';
 const CENTRO_BARCELONA = [2.1686, 41.3874];
 const ZOOM_INICIAL = 12;
@@ -1007,7 +1007,8 @@ function pintarFicha() {
   }
   const modelo = fuente.modelo && fuente.modelo[estado.idioma];
   if (modelo) partes.push(dato('info', [modelo], { etiqueta: t('modelo') }));
-  if (aguaNoPotable(fuente)) partes.push(dato('no_potable', [t('no_potable'), t('no_potable_nota')], { clase: 'no-potable' }));
+  if (aguaNoPotable(fuente)) partes.push(dato('no_potable', [t('no_potable')], { clase: 'no-potable' }));
+  if (aguaPotable(fuente)) partes.push(dato('gota', [t('potable')], { clase: 'potable' }));
   if (fuente.notas) partes.push(dato('editar', [fuente.notas], { etiqueta: t('notas') }));
   partes.push(el('div', { clase: 'botones' },
     el('a', { clase: 'boton principal', href: enlaceComoLlegar(fuente), target: '_blank', rel: 'noopener' }, icono('como_llegar'), t('como_llegar')),
