@@ -626,6 +626,8 @@ button.enlace {
 .invitacion button.icono { flex: none; }
 svg.icono.en-linea { width: 18px; height: 18px; vertical-align: -3px; color: var(--primario); }
 body.con-panel .invitacion { display: none; }
+:root { --escudo-abajo: 104px; }
+body.con-ficha, body.con-panel { --escudo-visibilidad: hidden; }
 .aviso {
   position: fixed;
   z-index: 10;

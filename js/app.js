@@ -2,7 +2,7 @@ import { TEXTOS, IDIOMAS, NOMBRES_IDIOMA } from './textos.js';
 import { Buscador } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
-import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento } from './publicidad.js';
+import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn,
@@ -72,6 +72,7 @@ async function iniciar() {
   aplicarIdioma(idiomaGuardado() || (pagina && pagina.idioma) || idiomaDelNavegador());
   crearMapa();
   conectarControles();
+  colocarEscudo();
   aviso(t('cargando'), { fijo: true });
   try {
     const [respuesta] = await Promise.all([fetch('fuentes.json'), cargarTextos(estado.idioma)]);
