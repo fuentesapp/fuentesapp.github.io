@@ -1,29 +1,3 @@
-  const colocar = () => {
-    let colocado = false;
-    for (const elemento of document.body.children) {
-      const sombra = elemento.shadowRoot;
-      if (!sombra || !sombra.querySelector('.ft-container')) continue;
-      if (!sombra.querySelector('style[data-fuentes]')) {
-        const hoja = document.createElement('style');
-        hoja.dataset.fuentes = '';
-        hoja.textContent = estilo;
-        sombra.append(hoja);
-      }
-      colocado = true;
-    }
-    return colocado;
-  };
-  let reloj = null;
-  let intentos = 0;
-  const vigilar = () => {
-    intentos = 0;
-    if (reloj === null) reloj = setInterval(() => {
-      if (colocar() || ++intentos > 60) { clearInterval(reloj); reloj = null; }
-    }, 1000);
-  };
-  new MutationObserver(vigilar).observe(document.body, { childList: true });
-  if (!colocar()) vigilar();
-}
 export const CLIENTE = 'ca-pub-4511734722878254';
 export const BLOQUE_FICHA = '2118797108';
 let anuncio = null;
