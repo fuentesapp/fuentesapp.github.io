@@ -13,10 +13,17 @@ export function crearMarcadores(mapa) {
     mapa.addImage(PREFIJO + tipo, dibujarMarcador(ICONO_TIPO[tipo], COLORES[tipo], escala), { pixelRatio: escala });
   }
   mapa.addImage(MARCADOR_PROPIA, dibujarMarcador('chincheta', COLOR_PROPIA, escala), { pixelRatio: escala });
+  for (const tipo of TIPOS) {
+    mapa.addImage(PREFIJO + tipo + ELEGIDO, dibujarMarcador(ICONO_TIPO[tipo], COLORES[tipo], escala, true), { pixelRatio: escala });
+  }
+  mapa.addImage(MARCADOR_PROPIA + ELEGIDO, dibujarMarcador('chincheta', COLOR_PROPIA, escala, true), { pixelRatio: escala });
 }
+export const ELEGIDO = '-elegido';
+const COLOR_CONTORNO = '#0f1c2b';
 const grados = (g) => (g * Math.PI) / 180;
-function dibujarMarcador(nombreIcono, color, dp) {
-  const margen = 3 * dp;
+function dibujarMarcador(nombreIcono, color, dp, elegido = false) {
+  const contorno = elegido ? 2.5 * dp : 0;
+  const margen = 3 * dp + contorno;
   const radio = 15 * dp;
   const punta = 9 * dp;
   const ancho = 2 * (radio + margen);
@@ -32,15 +39,28 @@ function dibujarMarcador(nombreIcono, color, dp) {
   lienzo.width = ancho;
   lienzo.height = alto;
   const ctx = lienzo.getContext('2d');
+  if (elegido) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+    ctx.shadowBlur = 3 * dp;
+    ctx.shadowOffsetY = dp;
+    ctx.strokeStyle = COLOR_CONTORNO;
+    ctx.lineWidth = 2.5 * dp + 2 * contorno;
+    ctx.lineJoin = 'round';
+    ctx.stroke(forma);
+    ctx.restore();
+  }
   ctx.save();
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.33)';
-  ctx.shadowBlur = 2 * dp;
-  ctx.shadowOffsetY = dp;
+  if (!elegido) {
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.33)';
+    ctx.shadowBlur = 2 * dp;
+    ctx.shadowOffsetY = dp;
+  }
   ctx.fillStyle = color;
   ctx.fill(forma);
   ctx.restore();
   ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2 * dp;
+  ctx.lineWidth = (elegido ? 2.5 : 2) * dp;
   ctx.lineJoin = 'round';
   ctx.stroke(forma);
   const { v, d } = ICONOS[nombreIcono];

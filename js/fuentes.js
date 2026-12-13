@@ -9,9 +9,9 @@ export const COLORES = {
 export const COLOR_PROPIA = '#00796b';
 export const ICONO_TIPO = {
   beber: 'gota',
-  beber_singular: 'estrella',
-  ornamental: 'aspersor',
-  coreografia: 'nota',
+  beber_singular: 'gota_estrella',
+  ornamental: 'fuente',
+  coreografia: 'destellos',
   juegos_agua: 'piscina',
 };
 export const colorDe = (fuente) => (fuente.propia ? COLOR_PROPIA : COLORES[fuente.tipo]);

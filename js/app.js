@@ -1,7 +1,7 @@
 import { TEXTOS, IDIOMAS, NOMBRES_IDIOMA } from './textos.js';
 import { Buscador } from './buscador.js';
 import { icono } from './iconos.js';
-import { crearMarcadores, marcadorDe, ordenDe } from './marcadores.js';
+import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import {
@@ -19,7 +19,7 @@ const CERCANAS_EN_BUSQUEDA = 8;
 const PREFIJO_PROPIAS = 'p-';
 const CLAVE_IDIOMA = 'idioma';
 const CLAVE_UBICACION = 'ubicacion';
-const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion']);
+const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion-onda', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const RAIZ = new URL('../', import.meta.url);
 const CARPETA_PAGINAS = { es: 'fuente/', ca: 'ca/font/', en: 'en/fountain/' };
@@ -31,6 +31,11 @@ const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
 const MINIMO_PORTADA = 900;
 const ESPERA_MAPA_PORTADA = 2500;
 const PORTADA_DE_PRUEBA = location.hash === '#portada';
+const TAMANO_ELEGIDA = 1.5;
+const OPACIDAD_DE_LAS_DEMAS = 0.4;
+const LATIDOS_ONDA = 2;
+const DURACION_LATIDO = 900;
+const RADIO_ONDA = 46;
 document.head.prepend(Object.assign(document.createElement('base'), { href: RAIZ.href }));
 const pantallaAncha = matchMedia('(min-width: 760px)');
 const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,6 +112,7 @@ async function quitarPortada({ esperar = true } = {}) {
   portada.classList.add('fuera');
   setTimeout(() => portada.remove(), 600);
   pedirAnuncioFicha();
+  latirOnda();
 }
 async function leerJson(ruta) {
   try {
@@ -361,7 +367,7 @@ const coleccion = (fuentes) => ({
   features: fuentes.map((f) => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: [f.lon, f.lat] },
-    properties: { id: f.id, marcador: marcadorDe(f), orden: ordenDe(f) },
+    properties: { id: f.id, marcador: marcadorDe(f), orden: ordenDe(f), color: colorDe(f) },
   })),
 });
 const TAMANO_MARCADOR = ['interpolate', ['linear'], ['zoom'], 11, 0.6, 15, 0.8, 17, 1];
@@ -442,18 +448,37 @@ function prepararCapas() {
     paint: { 'circle-radius': 7, 'circle-color': '#1a73e8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 },
   });
   mapa.addSource('seleccion', { type: 'geojson', data: coleccion(estado.seleccion ? [estado.seleccion] : []) });
+  const sinTransicion = { duration: 0, delay: 0 };
+  mapa.addLayer({
+    id: 'seleccion-onda',
+    type: 'circle',
+    source: 'seleccion',
+    paint: {
+      'circle-radius': 0,
+      'circle-color': ['get', 'color'],
+      'circle-opacity': 0,
+      'circle-stroke-color': ['get', 'color'],
+      'circle-stroke-width': 2.5,
+      'circle-stroke-opacity': 0,
+      'circle-radius-transition': sinTransicion,
+      'circle-opacity-transition': sinTransicion,
+      'circle-stroke-opacity-transition': sinTransicion,
+    },
+  });
   mapa.addLayer({
     id: 'seleccion',
     type: 'symbol',
     source: 'seleccion',
     layout: {
-      'icon-image': ['get', 'marcador'],
+      'icon-image': ['concat', ['get', 'marcador'], ELEGIDO],
       'icon-anchor': 'bottom',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
-      'icon-size': 1.35,
+      'icon-size': TAMANO_ELEGIDA,
     },
   });
+  difuminarLasDemas();
+  latirOnda();
   traducirEtiquetas();
 }
 function ponerDatos(origen, datos) {
@@ -462,7 +487,44 @@ function ponerDatos(origen, datos) {
 }
 const actualizarMapa = () => ponerDatos('fuentes', coleccion(fuentesVisibles()));
 const actualizarCompartida = () => ponerDatos('compartida', coleccion(estado.compartida ? [estado.compartida] : []));
-const actualizarSeleccion = () => ponerDatos('seleccion', coleccion(estado.seleccion ? [estado.seleccion] : []));
+function actualizarSeleccion() {
+  ponerDatos('seleccion', coleccion(estado.seleccion ? [estado.seleccion] : []));
+  difuminarLasDemas();
+  latirOnda();
+}
+function difuminarLasDemas() {
+  if (!mapa || !estiloListo || !mapa.getLayer('puntos')) return;
+  const apagar = !!estado.seleccion;
+  mapa.setPaintProperty('puntos', 'icon-opacity', apagar ? OPACIDAD_DE_LAS_DEMAS : 1);
+  mapa.setPaintProperty('grupos', 'circle-opacity', apagar ? OPACIDAD_DE_LAS_DEMAS : 0.92);
+  mapa.setPaintProperty('grupos', 'circle-stroke-opacity', apagar ? OPACIDAD_DE_LAS_DEMAS : 1);
+  mapa.setPaintProperty('grupos-numero', 'text-opacity', apagar ? 0.6 : 1);
+}
+let ondaEnMarcha = 0;
+function latirOnda() {
+  cancelAnimationFrame(ondaEnMarcha);
+  if (!mapa || !estiloListo || !mapa.getLayer('seleccion-onda')) return;
+  const pintar = (radio, relleno, borde) => {
+    mapa.setPaintProperty('seleccion-onda', 'circle-radius', radio);
+    mapa.setPaintProperty('seleccion-onda', 'circle-opacity', relleno);
+    mapa.setPaintProperty('seleccion-onda', 'circle-stroke-opacity', borde);
+  };
+  pintar(0, 0, 0);
+  if (!estado.seleccion || enPortada || sinAnimaciones.matches) return;
+  const inicio = performance.now();
+  const paso = (ahora) => {
+    const latidos = (ahora - inicio) / DURACION_LATIDO;
+    if (latidos >= LATIDOS_ONDA || !mapa.getLayer('seleccion-onda')) {
+      pintar(0, 0, 0);
+      return;
+    }
+    const fase = latidos % 1;
+    const avance = 1 - (1 - fase) ** 3;
+    pintar(6 + (RADIO_ONDA - 6) * avance, 0.3 * (1 - fase), 0.9 * (1 - fase));
+    ondaEnMarcha = requestAnimationFrame(paso);
+  };
+  ondaEnMarcha = requestAnimationFrame(paso);
+}
 function puntoDelUsuario() {
   const p = estado.posicion;
   return {
