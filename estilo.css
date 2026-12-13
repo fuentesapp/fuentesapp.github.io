@@ -76,7 +76,8 @@ svg.icono { width: 24px; height: 24px; fill: currentColor; flex: none; }
 }
 .busqueda input::placeholder { color: var(--suave); }
 .busqueda input::-webkit-search-cancel-button { display: none; }
-button.icono {
+button.icono,
+a.icono {
   width: 48px;
   height: 48px;
   flex: none;
@@ -88,7 +89,8 @@ button.icono {
   align-items: center;
   justify-content: center;
 }
-button.icono:hover { background: var(--resalte); }
+button.icono:hover,
+a.icono:hover { background: var(--resalte); }
 .chips {
   display: flex;
   gap: 8px;
@@ -453,6 +455,19 @@ button.icono:hover { background: var(--resalte); }
   color: var(--sobre-primario);
   font-weight: 500;
 }
+.maplibregl-ctrl-bottom-right > .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  box-sizing: border-box;
+  max-width: min(560px, calc(100vw - 86px));
+  margin-bottom: calc(112px + env(safe-area-inset-bottom));
+  padding: 10px 40px 10px 14px;
+  border-radius: 16px;
+  background: var(--tarjeta);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  font: 13px/1.55 system-ui, sans-serif;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { top: 8px; right: 8px; }
+.maplibregl-ctrl-attrib.maplibregl-compact-show a { color: var(--texto); }
 dialog {
   width: min(560px, calc(100% - 32px));
   max-height: min(760px, calc(100dvh - 48px));

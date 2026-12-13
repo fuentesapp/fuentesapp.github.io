@@ -307,6 +307,9 @@ function aplicarIdioma(idioma) {
   consulta.placeholder = t('buscar_sugerencia');
   consulta.setAttribute('aria-label', t('buscar_sugerencia'));
   $('borrar').setAttribute('aria-label', t('buscar_borrar'));
+  $('boton-historias').href = RUTA_INDICE[idioma];
+  $('boton-historias').setAttribute('aria-label', t('historias'));
+  $('boton-historias').title = t('historias');
   $('boton-filtros').title = t('filtros');
   $('boton-ajustes').setAttribute('aria-label', t('ajustes'));
   $('boton-ajustes').title = t('ajustes');
@@ -366,10 +369,9 @@ function ponerAtribucion() {
   if (!mapa) return;
   if (atribucion) mapa.removeControl(atribucion);
   const enlace = (ruta, texto) => `<a href="${ruta}/#${estado.idioma}">${texto}</a>`;
-  const historias = `<a href="${RUTA_INDICE[estado.idioma]}">${t('historias')}</a>`;
   atribucion = new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: `${historias} · ${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
+    customAttribution: `${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
   });
   mapa.addControl(atribucion, 'bottom-right');
 }
@@ -740,6 +742,7 @@ function posicionCambiada() {
 }
 function conectarControles() {
   $('borrar').append(icono('cerrar'));
+  $('boton-historias').append(icono('historias'));
   $('boton-ajustes').append(icono('ajustes'));
   $('boton-ubicacion').append(icono('mi_ubicacion'));
   const consulta = $('consulta');
