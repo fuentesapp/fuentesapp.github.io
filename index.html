@@ -29,6 +29,35 @@
           crossorigin="anonymous"></script>
 </head>
 <body>
+  <div class="portada" id="portada" hidden>
+    <svg class="portada-gota" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z"/></svg>
+    <div class="portada-textos">
+      <p class="portada-nombre">Fuentes Barcelona</p>
+      <p class="portada-lema">Agua cerca de ti</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var portada = document.getElementById('portada');
+      var textos = { ca: ['Fonts Barcelona', 'Aigua a prop teu'], en: ['Barcelona Fountains', 'Water near you'] };
+      var vale = function (codigo) { return codigo === 'es' || !!textos[codigo]; };
+      var idioma = null;
+      try { idioma = localStorage.getItem('idioma'); } catch (error) { idioma = null; }
+      if (!vale(idioma)) {
+        idioma = null;
+        var preferidos = navigator.languages || [navigator.language];
+        for (var i = 0; i < preferidos.length && !idioma; i++) {
+          var codigo = (preferidos[i] || '').slice(0, 2).toLowerCase();
+          if (vale(codigo)) idioma = codigo;
+        }
+      }
+      if (textos[idioma]) {
+        portada.querySelector('.portada-nombre').textContent = textos[idioma][0];
+        portada.querySelector('.portada-lema').textContent = textos[idioma][1];
+      }
+      portada.hidden = false;
+    })();
+</script>
   <div id="mapa"></div>
   <div class="columna" id="columna">
     <header class="barra">
@@ -49,6 +78,8 @@
   <button class="fab extendido" id="boton-lista" type="button"></button>
   <dialog id="dialogo-filtros"></dialog>
   <dialog id="dialogo-ajustes"></dialog>
+  <dialog id="dialogo-error"></dialog>
+  <dialog id="visor"></dialog>
   <div class="aviso" id="aviso" role="status" hidden></div>
   <noscript><p class="sin-js">Fuentes Barcelona necesita JavaScript para mostrar el mapa.
     <a href="historias/">Historias de las fuentes</a> · <a href="acerca/">Quiénes somos y contacto</a> · <a href="privacidad/">Política de privacidad</a></p></noscript>

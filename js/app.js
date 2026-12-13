@@ -27,6 +27,10 @@ const RUTA_INDICE = { es: 'historias/', ca: 'ca/histories/', en: 'en/stories/' }
 const CLASES_DE_TEXTO = ['horarios', 'historia'];
 const FRANJA_MAPA = 76;
 const DURACION_AMPLIAR = 450;
+const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
+const MINIMO_PORTADA = 900;
+const ESPERA_MAPA_PORTADA = 2500;
+const PORTADA_DE_PRUEBA = location.hash === '#portada';
 document.head.prepend(Object.assign(document.createElement('base'), { href: RAIZ.href }));
 const pantallaAncha = matchMedia('(min-width: 760px)');
 const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,7 +58,11 @@ const estado = {
 };
 let mapa = null;
 let estiloListo = false;
+let mapaPintado = Promise.resolve();
+let enPortada = false;
 async function iniciar() {
+  const portada = $('portada');
+  enPortada = !!portada && !portada.hidden;
   const pagina = paginaDeLaDireccion();
   aplicarIdioma(idiomaGuardado() || (pagina && pagina.idioma) || idiomaDelNavegador());
   crearMapa();
@@ -67,6 +75,7 @@ async function iniciar() {
   } catch (error) {
     console.error(error);
     aviso(t('fallo_carga'), { fijo: true });
+    quitarPortada({ esperar: false });
     return;
   }
   ocultarAviso();
@@ -77,9 +86,27 @@ async function iniciar() {
   actualizarMapa();
   pintarVista();
   atenderEnlace();
+  await quitarPortada();
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
+}
+const pausa = (milisegundos) => new Promise((resolver) => setTimeout(resolver, Math.max(0, milisegundos)));
+async function quitarPortada({ esperar = true } = {}) {
+  const portada = $('portada');
+  if (!portada || !enPortada) return;
+  if (PORTADA_DE_PRUEBA) {
+    portada.classList.add('fija');
+    return;
+  }
+  if (esperar) {
+    await Promise.race([mapaPintado, pausa(ESPERA_MAPA_PORTADA)]);
+    await pausa(MINIMO_PORTADA - performance.now());
+  }
+  enPortada = false;
+  portada.classList.add('fuera');
+  setTimeout(() => portada.remove(), 600);
+  pedirAnuncioFicha();
 }
 async function leerJson(ruta) {
   try {
@@ -169,6 +196,7 @@ function atenderEnlace() {
   }
 }
 function alCambiarDireccion() {
+  if ($('visor').open) $('visor').close();
   const pagina = paginaDeLaDireccion();
   const id = pagina ? pagina.id : new URLSearchParams(location.search).get('id');
   const fuente = id ? estado.porId.get(id) : null;
@@ -301,6 +329,7 @@ function crearMapa() {
     return;
   }
   mapa.touchZoomRotate.disableRotation();
+  mapaPintado = new Promise((resolver) => mapa.once('load', resolver));
   ponerAtribucion();
   if (matchMedia('(pointer: fine)').matches) {
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -628,7 +657,10 @@ function conectarControles() {
   consulta.addEventListener('input', () => {
     $('borrar').hidden = !consulta.value;
     if (estado.vista !== 'busqueda') abrirVista('busqueda');
-    else pintarVista();
+    else {
+      pintarVista();
+      $('panel').scrollTop = 0;
+    }
   });
   consulta.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') consulta.blur();
@@ -638,6 +670,7 @@ function conectarControles() {
     $('borrar').hidden = true;
     consulta.focus();
     pintarVista();
+    $('panel').scrollTop = 0;
   });
   $('boton-buscar').addEventListener('click', () => {
     if (estado.vista === 'busqueda') cerrarVista();
@@ -650,9 +683,16 @@ function conectarControles() {
     if (estado.vista === 'lista') cerrarVista();
     else abrirVista('lista');
   });
-  for (const dialogo of [$('dialogo-filtros'), $('dialogo-ajustes')]) {
+  for (const dialogo of [$('dialogo-filtros'), $('dialogo-ajustes'), $('dialogo-error')]) {
     dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
   }
+  const visor = $('visor');
+  visor.addEventListener('close', alCerrarVisor);
+  visor.addEventListener('keydown', (e) => {
+    const pista = visor.querySelector('.visor-fotos');
+    const sentido = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (pista && sentido) pista.scrollBy({ left: sentido * pista.clientWidth, behavior: 'smooth' });
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     if (estado.ampliada) encogerFicha();
@@ -793,7 +833,7 @@ function abrirFicha(fuente, { acercar = true, saltar = false, ampliada = false, 
   ficha.hidden = false;
   ficha.scrollTop = 0;
   document.body.classList.add('con-ficha');
-  pedirAnuncioFicha();
+  if (!enPortada) pedirAnuncioFicha();
   actualizarSeleccion();
   centrarEn(fuente, { acercar, saltar });
   if (direccion) ponerDireccion();
@@ -909,9 +949,13 @@ function pintarFicha() {
   partes.push(el('div', { clase: 'botones' },
     el('a', { clase: 'boton principal', href: enlaceComoLlegar(fuente), target: '_blank', rel: 'noopener' }, icono('como_llegar'), t('como_llegar')),
     el('button', { clase: 'boton tonal', type: 'button', onclick: () => compartir(fuente) }, icono('compartir'), t('compartir'))));
-  if (esAndroid) {
-    partes.push(el('a', { clase: 'boton texto', href: enlaceApp(fuente) }, t('abrir_app')));
+  const enlaces = [];
+  if (esAndroid) enlaces.push(el('a', { clase: 'boton texto', href: enlaceApp(fuente) }, t('abrir_app')));
+  if (!fuente.propia) {
+    enlaces.push(el('button', { clase: 'boton texto comunicar', type: 'button', onclick: () => abrirError(fuente) },
+      icono('bandera'), t('comunicar_error')));
   }
+  if (enlaces.length) partes.push(el('div', { clase: 'enlaces-ficha' }, enlaces));
   const ficha = $('ficha');
   ficha.classList.toggle('con-fotos', fuente.fotos.length > 0);
   ficha.classList.toggle('ampliada', estado.ampliada && bloques.length > 0);
@@ -973,15 +1017,37 @@ function dato(nombreIcono, lineas, { etiqueta = null, clase = '' } = {}) {
       etiqueta ? el('p', { clase: 'etiqueta', texto: etiqueta }) : null,
       lineas.map((linea) => el('p', { texto: linea }))));
 }
+const rutaFoto = (foto) => 'fotos/' + encodeURIComponent(foto.archivo);
 function carrusel(fuente) {
   const fotos = fuente.fotos;
-  const pista = el('div', { clase: 'fotos' }, fotos.map((foto) =>
+  const pista = el('div', { clase: 'fotos' }, fotos.map((foto, indice) =>
     el('div', { clase: 'foto' },
-      el('img', { src: 'fotos/' + encodeURIComponent(foto.archivo), alt: t('foto_de', titulo(fuente)), loading: 'lazy', decoding: 'async' }))));
+      el('img', {
+        src: rutaFoto(foto),
+        alt: t('foto_de', titulo(fuente)),
+        loading: 'lazy',
+        decoding: 'async',
+        onclick: () => abrirVisor(fuente, indice),
+      }))));
+  const { pie, actual } = pieDeFotos(fotos, pista);
+  const partes = [pista];
+  if (fotos.length > 1) partes.push(...flechasDe(pista));
+  partes.push(el('button', {
+    clase: 'ampliar-foto',
+    type: 'button',
+    'aria-label': t('ver_foto'),
+    title: t('ver_foto'),
+    onclick: () => abrirVisor(fuente, actual()),
+  }, icono('ampliar')));
+  return el('div', { clase: 'carrusel' }, el('div', { clase: 'marco' }, partes), pie);
+}
+function pieDeFotos(fotos, pista) {
   const credito = el('div', { clase: 'credito' });
   const contador = el('span', { clase: 'contador-fotos' });
   let mostrada = -1;
-  const actual = () => Math.min(fotos.length - 1, Math.max(0, Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth))));
+  const actual = () => (pista.clientWidth
+    ? Math.min(fotos.length - 1, Math.max(0, Math.round(pista.scrollLeft / pista.clientWidth)))
+    : Math.max(0, mostrada));
   function pintarCredito() {
     const indice = actual();
     if (indice === mostrada) return;
@@ -1000,14 +1066,72 @@ function carrusel(fuente) {
   }
   pista.addEventListener('scroll', () => requestAnimationFrame(pintarCredito), { passive: true });
   pintarCredito();
-  const partes = [pista];
-  if (fotos.length > 1) {
-    const pasar = (sentido) => pista.scrollBy({ left: sentido * pista.clientWidth, behavior: 'smooth' });
-    partes.push(
-      el('button', { clase: 'flecha anterior', type: 'button', 'aria-label': t('foto_anterior'), onclick: () => pasar(-1) }, icono('atras')),
-      el('button', { clase: 'flecha siguiente', type: 'button', 'aria-label': t('foto_siguiente'), onclick: () => pasar(1) }, icono('atras')));
-  }
-  return el('div', { clase: 'carrusel' }, el('div', { clase: 'marco' }, partes), el('div', { clase: 'pie-foto' }, credito, contador));
+  return { pie: el('div', { clase: 'pie-foto' }, credito, contador), actual };
+}
+function flechasDe(pista) {
+  const pasar = (sentido) => pista.scrollBy({ left: sentido * pista.clientWidth, behavior: 'smooth' });
+  return [
+    el('button', { clase: 'flecha anterior', type: 'button', 'aria-label': t('foto_anterior'), onclick: () => pasar(-1) }, icono('atras')),
+    el('button', { clase: 'flecha siguiente', type: 'button', 'aria-label': t('foto_siguiente'), onclick: () => pasar(1) }, icono('atras')),
+  ];
+}
+function abrirVisor(fuente, indice = 0) {
+  const visor = $('visor');
+  const fotos = fuente.fotos;
+  if (!fotos.length || visor.open) return;
+  const pista = el('div', {
+    clase: 'visor-fotos',
+    onclick: (evento) => { if (evento.target.tagName !== 'IMG') visor.close(); },
+  }, fotos.map((foto) =>
+    el('div', { clase: 'visor-foto' },
+      el('img', { src: rutaFoto(foto), alt: t('foto_de', titulo(fuente)), decoding: 'async' }))));
+  const { pie, actual } = pieDeFotos(fotos, pista);
+  visor.setAttribute('aria-label', t('foto_de', titulo(fuente)));
+  visor.replaceChildren(
+    pista,
+    el('button', { clase: 'icono visor-cerrar', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => visor.close() }, icono('cerrar')),
+    ...(fotos.length > 1 ? flechasDe(pista) : []),
+    pie);
+  visor.fotoActual = actual;
+  visor.showModal();
+  pista.scrollLeft = indice * pista.clientWidth;
+  history.pushState({ ...(history.state || {}), visor: true }, '');
+}
+function alCerrarVisor() {
+  const visor = $('visor');
+  const pista = $('ficha').querySelector('.fotos');
+  if (pista && visor.fotoActual) pista.scrollTo({ left: visor.fotoActual() * (pista.clientWidth + 8), behavior: 'instant' });
+  visor.fotoActual = null;
+  visor.replaceChildren();
+  if (history.state && history.state.visor) history.back();
+}
+function abrirError(fuente) {
+  const dialogo = $('dialogo-error');
+  const referencia = referenciaDe(fuente);
+  dialogo.replaceChildren(
+    el('div', { clase: 'dialogo-cabecera' },
+      el('h2', { texto: t('comunicar_error') }),
+      el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => dialogo.close() }, icono('cerrar'))),
+    el('div', { clase: 'dialogo-cuerpo error-cuerpo' },
+      el('p', { clase: 'cual', texto: [titulo(fuente), fuente.codigo].filter(Boolean).join(' · ') }),
+      el('p', { texto: t('error_que') }),
+      el('a', { clase: 'boton principal', href: enlaceError(fuente) }, icono('editar'), t('error_escribir')),
+      el('p', { clase: 'menor' },
+        t('error_sin_correo'), ' ', el('span', { clase: 'correo', texto: CORREO_CONTACTO }), ' ', t('error_di_cual', referencia)),
+      el('p', { clase: 'menor', texto: t('error_averia') })));
+  dialogo.showModal();
+}
+const referenciaDe = (fuente) => [titulo(fuente), fuente.codigo ? `(${fuente.codigo})` : ''].filter(Boolean).join(' ');
+function enlaceError(fuente) {
+  const datos = [
+    titulo(fuente),
+    [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · '),
+    [detalle(fuente), fuente.barrio, fuente.distrito].filter(Boolean).join(' · '),
+    `${fuente.lat.toFixed(5)}, ${fuente.lon.toFixed(5)}`,
+    enlaceWeb(fuente),
+  ].filter(Boolean);
+  const cuerpo = [t('error_pregunta'), '', '', '', '---', ...datos].join('\r\n');
+  return `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent(t('error_asunto', referenciaDe(fuente)))}&body=${encodeURIComponent(cuerpo)}`;
 }
 function enlaceComoLlegar(fuente) {
   const destino = `${fuente.lat},${fuente.lon}`;

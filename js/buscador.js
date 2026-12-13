@@ -5,6 +5,7 @@ export function normalizar(texto) {
     .normalize('NFD')
     .replace(/\p{Mn}+/gu, '')
     .replace(/·/g, '')
+    .replace(/\bmª/g, 'maria')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
@@ -38,6 +39,11 @@ export function palabras(texto) {
     .filter((p) => p)
     .map((p) => SINONIMOS.get(p) || p);
 }
+const FONT = 'font';
+const FORMAS_DE_FONT = [FONT, ...[...SINONIMOS].filter(([, forma]) => forma === FONT).map(([variante]) => variante)];
+const MINIMO_A_MEDIAS = 3;
+const esFontAMedias = (escrito) =>
+  escrito.length >= MINIMO_A_MEDIAS && FORMAS_DE_FONT.some((forma) => forma.startsWith(escrito));
 const TERMINOS_DE_CATEGORIA = {
   beber: 'beber beure drinking aigua bebedero',
   beber_singular: 'beber beure drinking aigua singular singulares singulars historica historic',
@@ -52,6 +58,7 @@ const PESO_DIRECCION = 2;
 const PESO_ZONA = 1.5;
 const PESO_RESTO = 1;
 const PESO_MODELO = 0.5;
+const PARECIDO_PRINCIPIO = 0.9;
 export class Buscador {
   constructor(fuentes) {
     this.entradas = fuentes.map(indexar);
@@ -86,9 +93,8 @@ export class Buscador {
   }
   buscarPorTexto(consulta, origen) {
     const todas = palabras(consulta);
-    const sinVacias = todas.filter((p) => !PALABRAS_VACIAS.has(p));
-    const buscadas = sinVacias.length ? sinVacias : todas;
-    if (!buscadas.length) return [];
+    const buscadas = todas.filter((p) => !PALABRAS_VACIAS.has(p));
+    if (!buscadas.length) return this.buscarPorNombre([...new Set(todas)], origen);
     const encontradas = [];
     for (const entrada of this.entradas) {
       let total = 0;
@@ -96,6 +102,10 @@ export class Buscador {
         let mejor = 0;
         for (let i = 0; i < entrada.palabras.length; i++) {
           const puntos = parecido(buscada, entrada.palabras[i]) * entrada.pesos[i];
+          if (puntos > mejor) mejor = puntos;
+        }
+        if (esFontAMedias(buscada)) {
+          const puntos = PARECIDO_PRINCIPIO * (entrada.vaciasDelNombre.get(FONT) || 0);
           if (puntos > mejor) mejor = puntos;
         }
         if (mejor === 0) {
@@ -106,13 +116,33 @@ export class Buscador {
       }
       if (total > 0) encontradas.push({ entrada, total });
     }
-    const desempate = origen
-      ? (a, b) => metrosHasta(origen, a.entrada.fuente) - metrosHasta(origen, b.entrada.fuente)
-      : (a, b) => comparar(a.entrada.fuente.nombre, b.entrada.fuente.nombre);
-    return encontradas
-      .sort((a, b) => b.total - a.total || desempate(a, b))
-      .map((e) => e.entrada.fuente);
+    return ordenar(encontradas, origen);
   }
+  buscarPorNombre(buscadas, origen) {
+    if (!buscadas.length) return [];
+    const encontradas = [];
+    for (const entrada of this.entradas) {
+      let total = 0;
+      for (const buscada of buscadas) {
+        const peso = entrada.vaciasDelNombre.get(buscada);
+        if (!peso) {
+          total = 0;
+          break;
+        }
+        total += peso;
+      }
+      if (total > 0) encontradas.push({ entrada, total });
+    }
+    return ordenar(encontradas, origen);
+  }
+}
+function ordenar(encontradas, origen) {
+  const desempate = origen
+    ? (a, b) => metrosHasta(origen, a.entrada.fuente) - metrosHasta(origen, b.entrada.fuente)
+    : (a, b) => comparar(a.entrada.fuente.nombre, b.entrada.fuente.nombre);
+  return encontradas
+    .sort((a, b) => b.total - a.total || desempate(a, b))
+    .map((e) => e.entrada.fuente);
 }
 const comparar = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 function indexar(fuente) {
@@ -132,17 +162,27 @@ function indexar(fuente) {
   anadir(fuente.notas, PESO_RESTO);
   anadir(TERMINOS_DE_CATEGORIA[fuente.tipo], PESO_RESTO);
   if (fuente.modelo) anadir(`${fuente.modelo.ca} ${fuente.modelo.es} ${fuente.modelo.en}`, PESO_MODELO);
+  const vacias = new Map();
+  function nombrar(texto, peso) {
+    for (const palabra of palabras(texto)) {
+      if (PALABRAS_VACIAS.has(palabra) && peso > (vacias.get(palabra) || 0)) vacias.set(palabra, peso);
+    }
+  }
+  nombrar(fuente.nombre, tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
+  nombrar(fuente.nombreEs, PESO_NOMBRE);
+  if (!tieneNombrePropio) nombrar(fuente.direccion, PESO_DIRECCION);
   return {
     fuente,
     palabras: [...pesos.keys()],
     pesos: [...pesos.values()],
+    vaciasDelNombre: vacias,
     serie: (fuente.codigo[1] || '').toLowerCase(),
     cifras: fuente.codigo.replace(/\D/g, ''),
   };
 }
 export function parecido(buscada, palabra) {
   if (palabra === buscada) return 1;
-  if (palabra.startsWith(buscada)) return 0.9;
+  if (palabra.startsWith(buscada)) return PARECIDO_PRINCIPIO;
   if (buscada.length >= 3 && palabra.includes(buscada)) return 0.6;
   if (buscada.length < 4) return 0;
   const margen = buscada.length < 8 ? 1 : 2;
