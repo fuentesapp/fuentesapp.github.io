@@ -24,9 +24,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fuentes BCN">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
-        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../maplibre-gl-5.24.1.css">
   <link rel="stylesheet" href="../../estilo.css">
+  <link rel="modulepreload" href="../../js/app.js">
+  <link rel="modulepreload" href="../../js/textos.js">
+  <link rel="modulepreload" href="../../js/buscador.js">
+  <link rel="modulepreload" href="../../js/iconos.js">
+  <link rel="modulepreload" href="../../js/marcadores.js">
+  <link rel="modulepreload" href="../../js/publicidad.js">
+  <link rel="modulepreload" href="../../js/invitacion.js">
+  <link rel="modulepreload" href="../../js/fuentes.js">
+  <link rel="preload" href="../../fuentes.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../mapa/claro.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../textos/es.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <meta name="google-adsense-account" content="ca-pub-4511734722878254">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254"
           crossorigin="anonymous"></script>
@@ -48,7 +59,7 @@
     <section class="panel" id="panel" hidden></section>
     <section class="ficha ampliada con-fotos" id="ficha">
       <article class="estatica">
-        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../fotos/libre_b-02-225_1.webp" alt="Foto de Fuente al Doctor Robert. Monumento al Doctor Robert" decoding="async"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Monument_Doctor_Robert1.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></div></div></div>
+        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../fotos/libre_b-02-225_1.webp" alt="Foto de Fuente al Doctor Robert. Monumento al Doctor Robert" decoding="async" fetchpriority="high"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Monument_Doctor_Robert1.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></div></div></div>
         <div class="cabecera"><span class="insignia grande" style="--color: #7b1fa2"><svg viewBox="0 0 24 24" class="icono" aria-hidden="true"><path d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z M12,9.6L13.12,12.66L16.38,12.78L13.81,14.79L14.7,17.92L12,16.1L9.3,17.92L10.19,14.79L7.62,12.78L10.88,12.66Z"/></svg></span><div><h1>Fuente al Doctor Robert. Monumento al Doctor Robert</h1><p class="suave">Fuente de beber singular · FB 02-225</p></div></div>
         <section class="texto-ficha historia"><div class="texto-cabecera"><h2>Historia</h2></div><div class="texto-cuerpo"><p>El monumento al doctor Robert, de Josep Llimona: se inauguró en 1910, se desmontó en 1940 y volvió en 1985.</p><p>Tiene una base de piedra con tres balsas, grupos de bronce y de piedra, y el busto de Robert arriba. Se creyó que el bronce se había fundido, pero en los años setenta las figuras aparecieron en un almacén.</p><p>Es bien cultural de interés local.</p><p class="referencias">Referencias: <a href="http://w10.bcn.cat/APPS/gmocataleg_monum/FitxaMonumentAc.do?idioma=CA&amp;codiMonumIntern=354" target="_blank" rel="noopener">Art Públic</a> · <a href="https://ajuntament.barcelona.cat/informaciourbanistica/cerca/ca/fitxa/1598/--/--/cp/" target="_blank" rel="noopener">Catàleg de Patrimoni</a></p></div></section>
         <div class="dato"><svg viewBox="0 0 960 960" class="icono" aria-hidden="true"><path d="M480,853Q466,853 452,848Q438,843 427,833Q362,773 312,716Q262,659 228.5,605.5Q195,552 177.5,502.5Q160,453 160,408Q160,258 256.5,169Q353,80 480,80Q607,80 703.5,169Q800,258 800,408Q800,453 782.5,502.5Q765,552 731.5,605.5Q698,659 648,716Q598,773 533,833Q522,843 508,848Q494,853 480,853ZM480,480Q513,480 536.5,456.5Q560,433 560,400Q560,367 536.5,343.5Q513,320 480,320Q447,320 423.5,343.5Q400,367 400,400Q400,433 423.5,456.5Q447,480 480,480Z"/></svg><div><p>Jardins Doctor Robert, 30</p><p>la Dreta de l'Eixample · Eixample</p></div></div>

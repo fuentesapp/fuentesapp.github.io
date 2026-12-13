@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/picasso/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/picasso/portada.webp" srcset="../imagenes/picasso/portada-1200.webp 1200w, ../imagenes/picasso/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/homenatge-a-picasso/" hreflang="ca" lang="ca">Català</a> · <a href="../en/homage-to-picasso/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/picasso/portada.webp" alt="El «Homenatge a Picasso», con el agua bajando por el vidrio, en enero de 2024. A la izquierda, el Umbracle."><figcaption>El «Homenatge a Picasso», con el agua bajando por el vidrio, en enero de 2024. A la izquierda, el Umbracle. <a href="https://commons.wikimedia.org/wiki/File:023_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies,_pg._Picasso_%28Barcelona%29.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/picasso/portada.webp" srcset="../imagenes/picasso/portada-1200.webp 1200w, ../imagenes/picasso/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="El «Homenatge a Picasso», con el agua bajando por el vidrio, en enero de 2024. A la izquierda, el Umbracle."><figcaption>El «Homenatge a Picasso», con el agua bajando por el vidrio, en enero de 2024. A la izquierda, el Umbracle. <a href="https://commons.wikimedia.org/wiki/File:023_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies,_pg._Picasso_%28Barcelona%29.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>El «Homenatge a Picasso» de Antoni Tàpies</h1>
       <p class="entrada">En el passeig de Picasso, junto al Parc de la Ciutadella, hay un cubo de vidrio en medio de un estanque. El agua baja por sus cuatro caras y dentro se adivinan un sofá viejo, unas sillas atadas y unas vigas blancas. Es el monumento de Barcelona a Picasso, y lo hizo Antoni Tàpies.</p>
@@ -85,12 +85,12 @@
       <p>El lugar era el paseo que separa el parque del barrio del Born, que lleva el nombre de Picasso desde diciembre de 1979. Lo reformaron al mismo tiempo los arquitectos Roser Amadó y Lluís Domènech i Girbau, que dirigieron también la instalación de la escultura.</p>
       <p>El monumento y el paseo se inauguraron juntos en marzo de 1983, con Pasqual Maragall de alcalde.</p>
       <h2 class="limpio">Lo que hay dentro del cubo</h2>
-      <figure class="ancha"><img src="../imagenes/picasso/dentro.webp" alt="El monumento sin agua, en marzo de 2023: así se ve lo que hay dentro." loading="lazy"><figcaption>El monumento sin agua, en marzo de 2023: así se ve lo que hay dentro. <a href="https://commons.wikimedia.org/wiki/File:322_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies,_i_Hivernacle_de_la_Ciutadella_%28Barcelona%29.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="ancha"><img src="../imagenes/picasso/dentro.webp" width="1200" height="900" decoding="async" alt="El monumento sin agua, en marzo de 2023: así se ve lo que hay dentro." loading="lazy"><figcaption>El monumento sin agua, en marzo de 2023: así se ve lo que hay dentro. <a href="https://commons.wikimedia.org/wiki/File:322_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies,_i_Hivernacle_de_la_Ciutadella_%28Barcelona%29.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>El cubo es de vidrio laminado y mide cuatro metros de lado. Está en el centro de un estanque cuadrado de once metros y protege la escultura de la intemperie.</p>
       <p>La escultura es un ensamblaje de objetos. Hay un mueble de principios del siglo XX, de la época en que Picasso vivió en Barcelona, que es a la vez sofá, espejo y armario. Lo atraviesan unas vigas de hierro pintadas de blanco, que forman una X.</p>
       <p>Al lado hay tres sillas amontonadas y atadas con cuerdas. Desde lo alto de las vigas caen unas mantas blancas, con una mancha roja en el centro.</p>
       <h2 class="limpio">Las frases</h2>
-      <figure class="lado"><img src="../imagenes/picasso/dedicatoria.webp" alt="La dedicatoria, en el borde del estanque." loading="lazy"><figcaption>La dedicatoria, en el borde del estanque. <a href="https://commons.wikimedia.org/wiki/File:183_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies.JPG" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/picasso/dedicatoria.webp" width="740" height="556" decoding="async" alt="La dedicatoria, en el borde del estanque." loading="lazy"><figcaption>La dedicatoria, en el borde del estanque. <a href="https://commons.wikimedia.org/wiki/File:183_Homenatge_a_Picasso,_d%27Antoni_T%C3%A0pies.JPG" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>En las mantas hay dos frases de Picasso, escritas a mano por Tàpies. El Museu Tàpies avisa de que no son citas literales.</p>
       <p>La primera dice, en catalán, que cuando no tiene blanco pone rojo. Picasso había dicho «azul», según recogió el poeta Paul Éluard: Tàpies lo cambió por el blanco.</p>
       <p>La segunda es la más conocida: «No, la pintura no està feta per decorar apartaments, sinó que és una arma ofensiva i defensiva contra l'enemic». La pintura no está hecha para decorar apartamentos: es un arma ofensiva y defensiva contra el enemigo.</p>
@@ -105,13 +105,13 @@
       <p>Sigue siendo una pieza difícil de mantener, por el circuito del agua y por los golpes que reciben los vidrios, que tienen cinco centímetros de grueso.</p>
       <p>Con la sequía, las fuentes ornamentales de Barcelona se pararon en noviembre de 2022. En marzo de 2023 el estanque estaba vacío; a finales de ese año el agua volvía a correr por el vidrio, con agua del subsuelo.</p>
       <h2 class="limpio">El paseo</h2>
-      <figure class="lado"><img src="../imagenes/picasso/sitio.webp" alt="El cubo, delante del Umbracle." loading="lazy"><figcaption>El cubo, delante del Umbracle. <a href="https://commons.wikimedia.org/wiki/File:330_Homenatge_a_Picasso,_de_T%C3%A0p%C3%ACes,_i_Umbracle_de_la_Ciutadella.JPG" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/picasso/sitio.webp" width="740" height="556" decoding="async" alt="El cubo, delante del Umbracle." loading="lazy"><figcaption>El cubo, delante del Umbracle. <a href="https://commons.wikimedia.org/wiki/File:330_Homenatge_a_Picasso,_de_T%C3%A0p%C3%ACes,_i_Umbracle_de_la_Ciutadella.JPG" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 4.0</a></figcaption></figure>
       <p>La reforma del passeig de Picasso fue una de las primeras del Ajuntament democrático. Amadó y Domènech lo repartieron en dos franjas, una para los coches y otra para los peatones, recuperaron los porches que Josep Fontserè había proyectado en 1872 y abrieron una puerta nueva al parque, frente al Umbracle.</p>
       <p>El monumento está en el cruce de dos ejes: el del paseo y el que une el antiguo mercado del Born con el Umbracle, que es el fondo oscuro de casi todas sus fotos.</p>
       <h2 class="limpio">El canal del paseo</h2>
       <p>La reforma puso agua también a lo largo del paseo. El nombre lleva a su ficha en el mapa.</p>
       <h3><a href="../?id=o-01-029">Canal del passeig de Picasso</a></h3>
-      <figure class="lado estrecha"><img src="../imagenes/picasso/canal.webp" alt="El canal del paseo, con agua, en 2009." loading="lazy"><figcaption>El canal del paseo, con agua, en 2009. <a href="https://commons.wikimedia.org/wiki/File:Barcelona_-_Passeig_de_Picasso_-_View_SE_II.jpg" target="_blank" rel="noopener">Foto: Txllxt TxllxT · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/picasso/canal.webp" width="600" height="900" decoding="async" alt="El canal del paseo, con agua, en 2009." loading="lazy"><figcaption>El canal del paseo, con agua, en 2009. <a href="https://commons.wikimedia.org/wiki/File:Barcelona_-_Passeig_de_Picasso_-_View_SE_II.jpg" target="_blank" rel="noopener">Foto: Txllxt TxllxT · CC BY-SA 4.0</a></figcaption></figure>
       <p>Un canal de agua largo y estrecho, a ras de suelo, entre los plátanos del passeig de Picasso y la calzada. Es parte de la reforma del paseo que hicieron los arquitectos Roser Amadó y Lluís Domènech entre 1981 y 1983.</p>
       <p>Lo pusieron para separar a los peatones de los coches. Está en línea con el estanque del «Homenatge a Picasso» de Tàpies, que se inauguró a la vez que el paseo.</p>
       <p>Pasó mucho tiempo seco: a finales de 2023, según La Vanguardia, el Ajuntament estudiaba quitarlo. En abril de 2025 anunció que el paseo volvería a tener canales de agua antes del verano de 2026, y desde ese año este tramo, el del lado del mar, figura en su inventario de fuentes ornamentales.</p>

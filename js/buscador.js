@@ -192,11 +192,14 @@ export function parecido(buscada, palabra) {
   }
   return errores <= margen ? 0.75 - 0.15 * errores : 0;
 }
+let filasDeLaCuenta = [new Int32Array(64), new Int32Array(64), new Int32Array(64)];
 export function distanciaDeEdicion(a, b, maximo) {
   if (Math.abs(a.length - b.length) > maximo) return maximo + 1;
-  let anteanterior = new Array(b.length + 1).fill(0);
-  let anterior = Array.from({ length: b.length + 1 }, (_, i) => i);
-  let actual = new Array(b.length + 1).fill(0);
+  if (filasDeLaCuenta[0].length < b.length + 1) {
+    filasDeLaCuenta = filasDeLaCuenta.map(() => new Int32Array(2 * (b.length + 1)));
+  }
+  let [anteanterior, anterior, actual] = filasDeLaCuenta;
+  for (let j = 0; j <= b.length; j++) anterior[j] = j;
   for (let i = 1; i <= a.length; i++) {
     actual[0] = i;
     let minimoDeLaFila = actual[0];

@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/palau-de-pedralbes/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/palau-de-pedralbes/portada.webp" srcset="../../imagenes/palau-de-pedralbes/portada-1200.webp 1200w, ../../imagenes/palau-de-pedralbes/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../palau-de-pedralbes/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/palau-de-pedralbes/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/palau-de-pedralbes/portada.webp" alt="L'estany de l'entrada, amb «Mediterrània» i la cascada al darrere, el 2011."><figcaption>L'estany de l'entrada, amb «Mediterrània» i la cascada al darrere, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)5.jpg" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/palau-de-pedralbes/portada.webp" srcset="../../imagenes/palau-de-pedralbes/portada-1200.webp 1200w, ../../imagenes/palau-de-pedralbes/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="L'estany de l'entrada, amb «Mediterrània» i la cascada al darrere, el 2011."><figcaption>L'estany de l'entrada, amb «Mediterrània» i la cascada al darrere, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)5.jpg" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Les fonts del Palau de Pedralbes</h1>
       <p class="entrada">A la Diagonal, darrere d'un mur cobert de buguenvíl·lees, hi ha els jardins del Palau de Pedralbes. Van ser el jardí d'una finca dels Güell i després el d'un palau reial, i avui són un parc públic. Tenen deu fonts ornamentals i una més, de Gaudí, que va passar molts anys amagada entre bambús.</p>
@@ -99,7 +99,7 @@
       <p>Entre els arbres hi ha nus femenins de Joan Borrell i Nicolau, Enric Casanovas i Eulàlia Fàbregas de Sentmenat. Davant del palau, una barana amb bustos de marbre tanca l'esplanada.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, el jardí fa 7,28 hectàrees.</p>
       <h2 class="limpio">La font de Gaudí</h2>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/hercules.webp" alt="La Font d'Hèrcules, de Gaudí, entre els bambús, el 2008." loading="lazy"><figcaption>La Font d'Hèrcules, de Gaudí, entre els bambús, el 2008. <a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d%27H%C3%A8rcules.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/hercules.webp" width="740" height="556" decoding="async" alt="La Font d'Hèrcules, de Gaudí, entre els bambús, el 2008." loading="lazy"><figcaption>La Font d'Hèrcules, de Gaudí, entre els bambús, el 2008. <a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d%27H%C3%A8rcules.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>En un racó del bosquet de bambús hi ha la Font d'Hèrcules, que Antoni Gaudí va fer el 1884 per a la finca Güell. Té un banc corb de pedra i un pilar amb un bust. A sota, un drac de ferro forjat aboca l'aigua en una pica amb l'escut de les quatre barres.</p>
       <p>Els bambús la van tapar del tot. Rubió i Tudurí no la va veure quan va refer el jardí. La va trobar l'arquitecte Ignasi Serra Goday el 8 de setembre de 1983. Es va restaurar i el 1984 va tornar a rajar, cent anys després de fer-se.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, el drac és el del jardí de les Hespèrides. És el mateix mite de la porta del drac dels pavellons Güell.</p>
@@ -112,14 +112,14 @@
       <h2 class="limpio">Les fonts, una per una</h2>
       <p>El nom de cadascuna porta a la seva fitxa al mapa.</p>
       <h3><a href="../../?id=o-04-006">Font exterior del costat Llobregat</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-006.webp" alt="Font exterior del costat Llobregat" loading="lazy"><figcaption>Font exterior del costat Llobregat <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(5).jpg" target="_blank" rel="noopener">Foto: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-006.webp" width="740" height="556" decoding="async" alt="Font exterior del costat Llobregat" loading="lazy"><figcaption>Font exterior del costat Llobregat <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(5).jpg" target="_blank" rel="noopener">Foto: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
       <p>Una de les dues fonts de l'esplanada de la Diagonal, fora de la reixa dels jardins del Palau de Pedralbes. N'hi ha una a cada costat de la porta. És un estany baix, amb la vora de pedra en trams rectes i corbs, i un brollador al centre.</p>
       <p>Aquesta és la del costat Llobregat de la porta; l'altra és la del costat Besòs. A Barcelona és costum orientar-se pels dos rius, el mar i la muntanya, i així es distingeixen dues fonts iguals: pel costat cap al qual queda cadascuna.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, la Diagonal interromp aquí els seus jardins laterals. Així queda una esplanada plana al llarg de tota la façana del jardí.</p>
       <p>Fora del parc també hi ha diverses figures de pedra del 1928 i el 1929, de Josep Llimona, Enric Casanovas i Eusebi Arnau, entre altres escultors.</p>
       <p>Com que són fora de la reixa, es veuen encara que els jardins siguin tancats.</p>
       <h3><a href="../../?id=o-04-007">Font exterior del costat Besòs</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-007.webp" alt="Font exterior del costat Besòs" loading="lazy"><figcaption>Font exterior del costat Besòs <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(4).jpg" target="_blank" rel="noopener">Foto: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-007.webp" width="740" height="556" decoding="async" alt="Font exterior del costat Besòs" loading="lazy"><figcaption>Font exterior del costat Besòs <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(4).jpg" target="_blank" rel="noopener">Foto: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
       <p>Una de les dues fonts de l'esplanada de la Diagonal, fora de la reixa dels jardins del Palau de Pedralbes. N'hi ha una a cada costat de la porta. És un estany baix, amb la vora de pedra en trams rectes i corbs, i un brollador al centre.</p>
       <p>Aquesta és la del costat Besòs de la porta; l'altra és la del costat Llobregat. A Barcelona és costum orientar-se pels dos rius, el mar i la muntanya, i així es distingeixen dues fonts iguals: pel costat cap al qual queda cadascuna.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, la Diagonal interromp aquí els seus jardins laterals. Així queda una esplanada plana al llarg de tota la façana del jardí.</p>
@@ -131,7 +131,7 @@
       <p>L'escultura va ser un encàrrec de l'Ajuntament. Segons el seu catàleg d'art públic, la figura fa 1,41 metres i segueix el classicisme mediterrani que va obrir Josep Clarà.</p>
       <p>Segons el mateix catàleg, és una de les primeres obres de Fàbregas, que va néixer el 1906 i va començar a esculpir als cinquanta anys.</p>
       <h3><a href="../../?id=o-04-009">Octogonal Besòs</a> · <a href="../../?id=o-04-010">Octogonal Llobregat</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/octogonal.webp" alt="Una de les dues fonts octogonals, el 2011." loading="lazy"><figcaption>Una de les dues fonts octogonals, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Palau_de_Pedralbes_-_Jardins_-_Brollador.jpg" target="_blank" rel="noopener">Foto: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/octogonal.webp" width="740" height="556" decoding="async" alt="Una de les dues fonts octogonals, el 2011." loading="lazy"><figcaption>Una de les dues fonts octogonals, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Palau_de_Pedralbes_-_Jardins_-_Brollador.jpg" target="_blank" rel="noopener">Foto: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>Una de les dues fonts bessones dels jardins del Palau de Pedralbes, una a cada costat del passeig central de til·lers. És un estany de vuit costats, de marbre blanc. Al centre té un plat de pedra, també octogonal, d'on surt una rotllana de brolladors.</p>
       <p>És al jardí que Nicolau M. Rubió i Tudurí va projectar a partir del 1925. Les fonts del jardí es van encarregar a l'enginyer Carles Buïgas, que hi va fer tres fonts lluminoses abans que les de Montjuïc. El que s'ha publicat no diu quines són.</p>
       <p>«Besòs» i «Llobregat» no són noms propis. A Barcelona és costum orientar-se pels dos rius, el mar i la muntanya, i així es distingeixen dues fonts iguals: pel costat cap al qual queda cadascuna.</p>
@@ -139,17 +139,17 @@
       <p>Un estany petit dels jardins del Palau de Pedralbes, tancat per una barana amb volutes, entre pilars. A l'inventari municipal de fonts és l'«Estany de la Barana».</p>
       <p>És a la meitat dels jardins que cau cap al Llobregat, a prop de la font octogonal d'aquell costat.</p>
       <h3><a href="../../?id=o-04-021">Llac del Palau de Pedralbes</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/llac.webp" alt="El llac, amb els papirs, el 2013." loading="lazy"><figcaption>El llac, amb els papirs, el 2013. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Pedralbes3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/llac.webp" width="740" height="556" decoding="async" alt="El llac, amb els papirs, el 2013." loading="lazy"><figcaption>El llac, amb els papirs, el 2013. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Pedralbes3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>L'estany gran dels jardins del Palau de Pedralbes: una làmina d'aigua de vores rectes, amb papirs i altres plantes a dins. L'inventari municipal de fonts en diu «llac» i el dona per font naturalitzada.</p>
       <p>Segons betevé, un estany naturalitzat és el que es cuida com un ecosistema: sense clor, amb plantes i animals autòctons que mantenen neta l'aigua.</p>
       <p>L'Inventari del Patrimoni Arquitectònic compta, entre el que Rubió i Tudurí va posar al seu jardí, «una simple bassa a manera de llac».</p>
       <p>A prop hi ha la font d'Hèrcules de Gaudí, que va estar molts anys amagada entre els bambús, fins al 1983.</p>
       <h3><a href="../../?id=o-04-011">Octogonal Merlets</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/merlets.webp" alt="L'Octogonal Merlets, el 2011." loading="lazy"><figcaption>L'Octogonal Merlets, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)2.jpg" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/merlets.webp" width="740" height="556" decoding="async" alt="L'Octogonal Merlets, el 2011." loading="lazy"><figcaption>L'Octogonal Merlets, el 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)2.jpg" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
       <p>Una font petita entre palmeres, als jardins del Palau de Pedralbes. És una pica de vuit costats, amb un pilar a cada cantonada i un brollador al centre.</p>
       <p>És a prop del palau, al costat de la pèrgola d'Antoni Gaudí que es conserva de l'antiga finca Güell.</p>
       <h3><a href="../../?id=o-04-012">Estany dels Geranis</a></h3>
-      <figure class="lado estrecha"><img src="../../imagenes/palau-de-pedralbes/o-04-012.webp" alt="Estany dels Geranis" loading="lazy"><figcaption>Estany dels Geranis <a href="https://commons.wikimedia.org/wiki/File:33_Palau_de_Pedralbes_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../../imagenes/palau-de-pedralbes/o-04-012.webp" width="600" height="800" decoding="async" alt="Estany dels Geranis" loading="lazy"><figcaption>Estany dels Geranis <a href="https://commons.wikimedia.org/wiki/File:33_Palau_de_Pedralbes_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>L'estany ovalat que hi ha davant de la façana principal del Palau de Pedralbes, al centre de l'esplanada. Hi acaba el passeig de til·lers que puja en línia recta des de l'estany de l'entrada.</p>
       <p>Una barana en semicercle, amb bustos de marbre blanc, separa l'esplanada de la resta dels jardins. El catàleg d'art públic de l'Ajuntament diu que els bustos venen de dues torres de Sant Gervasi. Allà, segons explica, els soldats de Napoleó els van trencar el nas, i es van regalar el 1924, quan es va fer el palau. Pobles de Catalunya els dona per d'origen desconegut.</p>
       <p>A l'inventari municipal de fonts és l'«Estany dels Geranis». En una foto de l'octubre del 2017, la vora és envoltada de testos de geranis vermells.</p>

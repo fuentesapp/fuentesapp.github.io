@@ -36,6 +36,7 @@ const OPACIDAD_DE_LAS_DEMAS = 0.4;
 const LATIDOS_ONDA = 2;
 const DURACION_LATIDO = 900;
 const RADIO_ONDA = 46;
+const MOVIMIENTO_MINIMO = 2;
 document.head.prepend(Object.assign(document.createElement('base'), { href: RAIZ.href }));
 const pantallaAncha = matchMedia('(min-width: 760px)');
 const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,7 +76,8 @@ async function iniciar() {
   colocarEscudo();
   aviso(t('cargando'), { fijo: true });
   try {
-    const [respuesta] = await Promise.all([fetch('fuentes.json'), cargarTextos(estado.idioma)]);
+    const abreFicha = !!pagina || new URLSearchParams(location.search).has('id');
+    const [respuesta] = await Promise.all([fetch('fuentes.json'), abreFicha ? cargarTextos(estado.idioma) : null]);
     if (!respuesta.ok) throw new Error('fuentes.json: ' + respuesta.status);
     estado.fuentes = leerFuentes(await respuesta.json());
   } catch (error) {
@@ -86,18 +88,26 @@ async function iniciar() {
   }
   ocultarAviso();
   estado.porId = new Map(estado.fuentes.map((f) => [f.id, f]));
-  estado.buscador = new Buscador(estado.fuentes);
   estado.distritos = [...new Set(estado.fuentes.map((f) => f.distrito).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'ca'));
   actualizarMapa();
   pintarVista();
   atenderEnlace();
+  cuandoEsteLibre(crearBuscador);
   await quitarPortada();
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
 }
 const pausa = (milisegundos) => new Promise((resolver) => setTimeout(resolver, Math.max(0, milisegundos)));
+function cuandoEsteLibre(tarea, tope = 2000) {
+  if ('requestIdleCallback' in window) requestIdleCallback(() => tarea(), { timeout: tope });
+  else setTimeout(tarea, 200);
+}
+function crearBuscador() {
+  if (!estado.buscador && estado.fuentes.length) estado.buscador = new Buscador(estado.fuentes);
+  return estado.buscador;
+}
 async function quitarPortada({ esperar = true } = {}) {
   const portada = $('portada');
   if (!portada || !enPortada) return;
@@ -620,14 +630,15 @@ function filtrosCambiados() {
   if (estado.vista === 'lista') pintarVista();
   if ($('dialogo-filtros').open) pintarFiltros();
 }
+const ORDEN_CATALAN = new Intl.Collator('ca', { sensitivity: 'base' });
 function ordenar(fuentes) {
   const posicion = estado.posicion;
   const conDistancia = fuentes.map((fuente) => ({ fuente, metros: posicion ? metrosHasta(posicion, fuente) : null }));
   if (estado.filtros.orden === 'cercania' && posicion) {
     return conDistancia.sort((a, b) => a.metros - b.metros);
   }
-  const porNombre = (x) => tituloEn(x.fuente, 'ca');
-  return conDistancia.sort((a, b) => porNombre(a).localeCompare(porNombre(b), 'ca', { sensitivity: 'base' }));
+  for (const x of conDistancia) x.nombre = tituloEn(x.fuente, 'ca');
+  return conDistancia.sort((a, b) => ORDEN_CATALAN.compare(a.nombre, b.nombre));
 }
 function ubicar({ centrar = true, avisar = true } = {}) {
   if (!('geolocation' in navigator)) {
@@ -639,10 +650,13 @@ function ubicar({ centrar = true, avisar = true } = {}) {
     else estado.centrarAlUbicar = true;
   }
   if (estado.vigilancia != null) return;
+  avisarVigilancia = avisar;
   estado.vigilancia = navigator.geolocation.watchPosition(
     (lectura) => {
-      guardarRespuestaUbicacion('concedida');
-      estado.posicion = { lat: lectura.coords.latitude, lon: lectura.coords.longitude };
+      const nueva = { lat: lectura.coords.latitude, lon: lectura.coords.longitude };
+      if (estado.posicion && !estado.centrarAlUbicar && metrosHasta(estado.posicion, nueva) < MOVIMIENTO_MINIMO) return;
+      if (!estado.posicion) guardarRespuestaUbicacion('concedida');
+      estado.posicion = nueva;
       $('boton-ubicacion').setAttribute('aria-pressed', 'true');
       ponerDatos('yo', puntoDelUsuario());
       if (estado.centrarAlUbicar) {
@@ -666,6 +680,19 @@ function ubicar({ centrar = true, avisar = true } = {}) {
     },
     { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 },
   );
+}
+let avisarVigilancia = false;
+let vigilanciaEnPausa = false;
+function alCambiarVisibilidad() {
+  if (document.hidden) {
+    if (estado.vigilancia == null) return;
+    navigator.geolocation.clearWatch(estado.vigilancia);
+    estado.vigilancia = null;
+    vigilanciaEnPausa = true;
+  } else if (vigilanciaEnPausa) {
+    vigilanciaEnPausa = false;
+    ubicar({ centrar: false, avisar: avisarVigilancia });
+  }
 }
 async function ubicarAlEntrar() {
   if (!('geolocation' in navigator)) return;
@@ -717,12 +744,17 @@ function conectarControles() {
   $('boton-ubicacion').append(icono('mi_ubicacion'));
   const consulta = $('consulta');
   consulta.addEventListener('focus', () => abrirVista('busqueda'));
+  let busquedaPedida = 0;
   consulta.addEventListener('input', () => {
     $('borrar').hidden = !consulta.value;
     if (estado.vista !== 'busqueda') abrirVista('busqueda');
-    else {
-      pintarVista();
-      $('panel').scrollTop = 0;
+    else if (!busquedaPedida) {
+      busquedaPedida = requestAnimationFrame(() => {
+        busquedaPedida = 0;
+        if (estado.vista !== 'busqueda') return;
+        pintarVista();
+        $('panel').scrollTop = 0;
+      });
     }
   });
   consulta.addEventListener('keydown', (e) => {
@@ -764,6 +796,7 @@ function conectarControles() {
   });
   window.addEventListener('popstate', alCambiarDireccion);
   pantallaAncha.addEventListener('change', pintarBotonLista);
+  document.addEventListener('visibilitychange', alCambiarVisibilidad);
 }
 function pintarBotonBuscar() {
   const boton = $('boton-buscar');
@@ -800,6 +833,7 @@ function chipTipo(tipo) {
 const iconoDeTipo = (tipo) => iconoDe({ tipo, propia: false });
 function abrirVista(vista) {
   if (estado.seleccion) cerrarFicha();
+  fichaEnEspera = null;
   estado.vista = vista;
   document.body.classList.add('con-panel');
   $('panel').hidden = false;
@@ -829,9 +863,7 @@ function pintarLista() {
     el('div', { clase: 'envoltura' },
       chipOrden('cercania', t('orden_cercania')),
       chipOrden('nombre', t('orden_nombre'))));
-  const cuerpo = lista.length
-    ? el('div', { clase: 'filas' }, lista.map(({ fuente, metros }) => filaFuente(fuente, metros)))
-    : el('p', { clase: 'consejo', texto: t('lista_vacia') });
+  const cuerpo = lista.length ? filas(lista) : el('p', { clase: 'consejo', texto: t('lista_vacia') });
   $('panel').replaceChildren(cabecera, cuerpo);
 }
 function chipOrden(orden, texto) {
@@ -850,7 +882,7 @@ function chipOrden(orden, texto) {
 function pintarBusqueda() {
   const consulta = $('consulta').value.trim();
   const panel = $('panel');
-  if (!estado.buscador) {
+  if (!crearBuscador()) {
     panel.replaceChildren(el('p', { clase: 'consejo', texto: t('cargando') }));
     return;
   }
@@ -861,20 +893,29 @@ function pintarBusqueda() {
         .map((fuente) => ({ fuente, metros: metrosHasta(estado.posicion, fuente) }))
         .sort((a, b) => a.metros - b.metros)
         .slice(0, CERCANAS_EN_BUSQUEDA);
-      partes.push(el('h3', { clase: 'subtitulo', texto: t('buscar_cerca') }),
-        el('div', { clase: 'filas' }, cercanas.map(({ fuente, metros }) => filaFuente(fuente, metros))));
+      partes.push(el('h3', { clase: 'subtitulo', texto: t('buscar_cerca') }), filas(cercanas));
     }
     panel.replaceChildren(...partes);
     return;
   }
   const encontradas = estado.buscador.buscar(consulta, estado.posicion);
   panel.replaceChildren(encontradas.length
-    ? el('div', { clase: 'filas' }, encontradas.map((f) => filaFuente(f, estado.posicion ? metrosHasta(estado.posicion, f) : null)))
+    ? filas(encontradas.map((fuente) => ({ fuente, metros: estado.posicion ? metrosHasta(estado.posicion, fuente) : null })))
     : el('p', { clase: 'consejo', texto: t('buscar_sin_resultados', consulta) }));
+}
+function filas(lista) {
+  return el('div', {
+    clase: 'filas',
+    onclick: (evento) => {
+      const fila = evento.target.closest('.fila');
+      const fuente = fila ? fuentePorId(fila.dataset.id) : null;
+      if (fuente) abrirFicha(fuente, { acercar: true });
+    },
+  }, lista.map(({ fuente, metros }) => filaFuente(fuente, metros)));
 }
 function filaFuente(fuente, metros) {
   const sub = detalle(fuente) || (fuente.barrio ? fuente.barrio : t('tipos')[fuente.tipo]);
-  return el('button', { clase: 'fila', type: 'button', onclick: () => abrirFicha(fuente, { acercar: true }) },
+  return el('button', { clase: 'fila', type: 'button', 'data-id': fuente.id },
     insignia(fuente),
     el('span', { clase: 'textos' },
       el('span', { clase: 'titulo', texto: titulo(fuente) }),
@@ -886,7 +927,19 @@ function insignia(fuente, clase = '') {
   elemento.style.setProperty('--color', colorDe(fuente));
   return elemento;
 }
-function abrirFicha(fuente, { acercar = true, saltar = false, ampliada = false, direccion = true } = {}) {
+let fichaEnEspera = null;
+function abrirFicha(fuente, opciones = {}) {
+  if (!fuente.propia && !estado.textos[estado.idioma]) {
+    const espera = (fichaEnEspera = fuente);
+    cargarTextos(estado.idioma).then(() => {
+      if (fichaEnEspera !== espera) return;
+      fichaEnEspera = null;
+      abrirFicha(fuente, opciones);
+    });
+    return;
+  }
+  fichaEnEspera = null;
+  const { acercar = true, saltar = false, ampliada = false, direccion = true } = opciones;
   if (estado.vista !== 'mapa') cerrarVista();
   estado.seleccion = fuente;
   estado.ampliada = ampliada && bloquesDe(fuente).length > 0;
@@ -903,6 +956,7 @@ function abrirFicha(fuente, { acercar = true, saltar = false, ampliada = false, 
   else ponerTitulo();
 }
 function cerrarFicha({ direccion = true } = {}) {
+  fichaEnEspera = null;
   estado.seleccion = null;
   estado.ampliada = false;
   const ficha = $('ficha');
@@ -1090,7 +1144,8 @@ function carrusel(fuente) {
       el('img', {
         src: rutaFoto(foto),
         alt: t('foto_de', titulo(fuente)),
-        loading: 'lazy',
+        loading: indice ? 'lazy' : null,
+        fetchpriority: indice ? null : 'high',
         decoding: 'async',
         onclick: () => abrirVisor(fuente, indice),
       }))));

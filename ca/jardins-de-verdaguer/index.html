@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/jardins-de-verdaguer/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/jardins-de-verdaguer/portada.webp" srcset="../../imagenes/jardins-de-verdaguer/portada-1200.webp 1200w, ../../imagenes/jardins-de-verdaguer/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../jardins-de-verdaguer/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/jardins-de-verdaguer/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/jardins-de-verdaguer/portada.webp" alt="L'escalinata dels safareigs de plantes aquàtiques, vista des de dalt, el novembre del 2012."><figcaption>L'escalinata dels safareigs de plantes aquàtiques, vista des de dalt, el novembre del 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_al_parc_de_Montjuic.JPG" target="_blank" rel="noopener">Foto: Lcfcaf · CC BY-SA 3.0 es</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/jardins-de-verdaguer/portada.webp" srcset="../../imagenes/jardins-de-verdaguer/portada-1200.webp 1200w, ../../imagenes/jardins-de-verdaguer/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1066" fetchpriority="high" alt="L'escalinata dels safareigs de plantes aquàtiques, vista des de dalt, el novembre del 2012."><figcaption>L'escalinata dels safareigs de plantes aquàtiques, vista des de dalt, el novembre del 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_al_parc_de_Montjuic.JPG" target="_blank" rel="noopener">Foto: Lcfcaf · CC BY-SA 3.0 es</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Les fonts dels Jardins de Mossèn Cinto Verdaguer</h1>
       <p class="entrada">Al peu del castell de Montjuïc, sobre una antiga pedrera, hi ha un jardí dedicat a les plantes de bulb i a les aquàtiques. A dalt té un estany amb rocalla i una escalinata amb una trentena de safareigs de nenúfars. A baix, un llac enmig de la gespa.</p>
@@ -86,7 +86,7 @@
       <p>Els va projectar l'arquitecte Joaquim M. Casamor, amb el jardiner Joan Pañella, sobre una antiga pedrera al peu del castell. Ocupen 4,3 hectàrees.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, segueixen el model del jardí anglès: un llac sinuós, pocs grups d'arbres i una gespa que ho uneix tot.</p>
       <h2 class="limpio">Bulbs i plantes d'aigua</h2>
-      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/agapantos.webp" alt="El llac, amb agapants florits a la vora, el juny del 2012." loading="lazy"><figcaption>El llac, amb agapants florits a la vora, el juny del 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_22.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/agapantos.webp" width="740" height="556" decoding="async" alt="El llac, amb agapants florits a la vora, el juny del 2012." loading="lazy"><figcaption>El llac, amb agapants florits a la vora, el juny del 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_22.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
       <p>És un jardí de col·lecció, dedicat a les plantes de bulb, a les de rizoma i a les aquàtiques. Hi ha tulipes, narcisos, jacints, nenúfars i lliris d'aigua.</p>
       <p>Segons Parcs i Jardins, cada any s'hi planten uns 80.000 bulbs en 2.800 metres quadrats de parterres. Hi ha dues èpoques de molta flor: març i abril, i de finals de juliol a principis de setembre.</p>
       <p>Les aquàtiques són a dalt, en una trentena de safareigs petits connectats entre si, a banda i banda d'una escalinata llarga. L'aigua hi baixa des d'un estany allargat, davant d'una paret de rocalla amb una petita cascada.</p>
@@ -102,19 +102,19 @@
       <h2 class="limpio">Les fonts, una per una</h2>
       <p>El nom de cadascuna porta a la seva fitxa al mapa. Van de dalt a baix.</p>
       <h3><a href="../../?id=o-03-005">Estany Superior</a></h3>
-      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/estany.webp" alt="L'estany de dalt i el pont de fusta." loading="lazy"><figcaption>L'estany de dalt i el pont de fusta. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/estany.webp" width="740" height="556" decoding="async" alt="L'estany de dalt i el pont de fusta." loading="lazy"><figcaption>L'estany de dalt i el pont de fusta. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>L'estany de dalt dels Jardins de Mossèn Cinto Verdaguer, a Montjuïc. És allargat i és davant d'una paret de rocalla amb una petita cascada. El travessa un pont de fusta.</p>
       <p>D'ell baixa l'aigua a la trentena de safareigs de l'escalinata, on hi ha la col·lecció de plantes aquàtiques del jardí.</p>
       <p>Té les vores corbes, amb roques, i una illeta amb arbres. Al costat del pont hi ha una de les entrades dels jardins.</p>
       <p>L'inventari municipal l'anomena Estany Superior perquè l'altre, el llac, queda escales avall. Els jardins són del 1970, de l'arquitecte Joaquim M. Casamor.</p>
       <h3><a href="../../?id=o-03-113">Cascades</a></h3>
-      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/pilas.webp" alt="Els safareigs, amb nenúfars, vistos des de baix." loading="lazy"><figcaption>Els safareigs, amb nenúfars, vistos des de baix. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_08.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/pilas.webp" width="740" height="556" decoding="async" alt="Els safareigs, amb nenúfars, vistos des de baix." loading="lazy"><figcaption>Els safareigs, amb nenúfars, vistos des de baix. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_08.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
       <p>Una escalinata llarga amb una trentena de safareigs petits a banda i banda, pels quals l'aigua baixa de l'un a l'altre. És a la part alta dels Jardins de Mossèn Cinto Verdaguer, a Montjuïc.</p>
       <p>Els safareigs són de pedra i estan connectats entre si. L'inventari municipal en compta 29. Hi ha la col·lecció de plantes aquàtiques del jardí: nenúfars, lotus i lliris d'aigua.</p>
       <p>L'aigua arriba d'un estany allargat que hi ha a dalt, davant d'una paret de rocalla. Escales avall hi ha el llac i una gran praderia.</p>
       <p>Segons Parcs i Jardins, als safareigs hi viu una colònia d'amfibis: granotes verdes, reinetes meridionals i larves de libèl·lula.</p>
       <h3><a href="../../?id=o-03-004">Estany Inferior</a></h3>
-      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/llac.webp" alt="El llac, amb el brollador en marxa, el març del 2014." loading="lazy"><figcaption>El llac, amb el brollador en marxa, el març del 2014. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Verdaguer2.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/jardins-de-verdaguer/llac.webp" width="740" height="556" decoding="async" alt="El llac, amb el brollador en marxa, el març del 2014." loading="lazy"><figcaption>El llac, amb el brollador en marxa, el març del 2014. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Verdaguer2.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>El llac dels Jardins de Mossèn Cinto Verdaguer, a Montjuïc. Té les vores corbes i un brollador al centre, i l'envolten la gespa i grans arbres.</p>
       <p>Queda escales avall de l'estany de la rocalla i dels safareigs de plantes aquàtiques. Al seu costat comença una gran praderia que arriba fins als Jardins de Joan Brossa.</p>
       <p>A prop del llac hi ha la «Noia dels lliris», un bronze de Ramon Sabí, del 1970, en homenatge a Verdaguer. És una noia que camina amb un pom de lliris sota el braç.</p>

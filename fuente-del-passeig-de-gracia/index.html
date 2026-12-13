@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,18 +71,18 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/fuente-del-passeig-de-gracia/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/fuente-del-passeig-de-gracia/portada.webp" srcset="../imagenes/fuente-del-passeig-de-gracia/portada-1200.webp 1200w, ../imagenes/fuente-del-passeig-de-gracia/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/font-del-passeig-de-gracia/" hreflang="ca" lang="ca">Català</a> · <a href="../en/passeig-de-gracia-fountain/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/fuente-del-passeig-de-gracia/portada.webp" alt="La fuente del passeig de Gràcia con la Gran Via, de noche, en diciembre de 2012."><figcaption>La fuente del passeig de Gràcia con la Gran Via, de noche, en diciembre de 2012. <a href="https://commons.wikimedia.org/wiki/File:14_Font_a_Gran_Via_-_passeig_de_Gr%C3%A0cia.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/fuente-del-passeig-de-gracia/portada.webp" srcset="../imagenes/fuente-del-passeig-de-gracia/portada-1200.webp 1200w, ../imagenes/fuente-del-passeig-de-gracia/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="La fuente del passeig de Gràcia con la Gran Via, de noche, en diciembre de 2012."><figcaption>La fuente del passeig de Gràcia con la Gran Via, de noche, en diciembre de 2012. <a href="https://commons.wikimedia.org/wiki/File:14_Font_a_Gran_Via_-_passeig_de_Gr%C3%A0cia.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
     <div class="cuerpo">
       <h1>La fuente del passeig de Gràcia con la Gran Via</h1>
       <p class="entrada">En el cruce del passeig de Gràcia con la Gran Via hay un gran surtidor redondo, rodeado de césped y sin una sola escultura. Se inauguró el 15 de mayo de 1952, pocos días antes del Congreso Eucarístico Internacional.</p>
       <p class="entrada">Iba a ser una fuente monumental, con esculturas elegidas por concurso. Acabó siendo, sobre todo, una rotonda.</p>
       <p><a class="boton" href="../?id=o-02-001">Verla en el mapa</a></p>
       <h2 class="limpio">Un surtidor sin esculturas</h2>
-      <figure class="lado"><img src="../imagenes/fuente-del-passeig-de-gracia/dia.webp" alt="La fuente, en abril de 2013." loading="lazy"><figcaption>La fuente, en abril de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_ornamental_del_passeig_de_Gr%C3%A0cia.JPG" target="_blank" rel="noopener">Foto: Herodotptlomeu · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/fuente-del-passeig-de-gracia/dia.webp" width="740" height="556" decoding="async" alt="La fuente, en abril de 2013." loading="lazy"><figcaption>La fuente, en abril de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_ornamental_del_passeig_de_Gr%C3%A0cia.JPG" target="_blank" rel="noopener">Foto: Herodotptlomeu · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>El catálogo de arte público del Ajuntament la llama «Font Ornamental del Passeig de Gràcia». Donde otras fichas dicen piedra o bronce, la suya dice que el material es agua.</p>
       <p>Según ese catálogo, es un gran vaso con un surtidor central. Podía dar dos chorros de agua emulsionada, uno de diecisiete metros y otro de quince. Lo rodean dieciocho surtidores pequeños.</p>
       <p>Alrededor del vaso hay un talud de césped. Esconde las luces y la recogida del agua, y separa la fuente de la calzada. La ficha da dos medidas: 21,80 metros de diámetro en la cabecera y un vaso de trece metros y medio en el comentario.</p>
@@ -99,7 +99,7 @@
       <p>Entre sus proyectos están el estadio del Futbol Club Barcelona y el Palau d'Esports. Colaboró a menudo con los arquitectos Francesc Mitjans y Lorenzo García-Barbón.</p>
       <p>Proyectó también las viviendas del Congreso Eucarístico, el mismo congreso que metió prisa a la fuente. Murió el 11 de marzo de 1989.</p>
       <h2 class="limpio">El cruce de 1952</h2>
-      <figure class="lado estrecha"><img src="../imagenes/fuente-del-passeig-de-gracia/rascacielos.webp" alt="La fuente y el antiguo Banco Rural y Mediterráneo, en enero de 2016." loading="lazy"><figcaption>La fuente y el antiguo Banco Rural y Mediterráneo, en enero de 2016. <a href="https://commons.wikimedia.org/wiki/File:163_Antic_Banc_Rural_i_Mediterrani,_pg._de_Gr%C3%A0cia_-_Gran_Via_(Barcelona)_i_font_ornamental.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/fuente-del-passeig-de-gracia/rascacielos.webp" width="600" height="800" decoding="async" alt="La fuente y el antiguo Banco Rural y Mediterráneo, en enero de 2016." loading="lazy"><figcaption>La fuente y el antiguo Banco Rural y Mediterráneo, en enero de 2016. <a href="https://commons.wikimedia.org/wiki/File:163_Antic_Banc_Rural_i_Mediterrani,_pg._de_Gr%C3%A0cia_-_Gran_Via_(Barcelona)_i_font_ornamental.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>El XXXV Congreso Eucarístico Internacional se celebró en Barcelona del 27 de mayo al 1 de junio de 1952. Fue el primero después de la Segunda Guerra Mundial. Según la Enciclopèdia Catalana, las autoridades municipales emprendieron una operación de «cosmética urbana», para esconder a los congresistas la miseria de la posguerra.</p>
       <p>La fuente fue parte de la reforma de este rincón. Según el catálogo de arte público, entonces se levantó el Hotel Avenida Palace y se rehicieron los jardincillos de delante. En una esquina del cruce estaba ya acabado el rascacielos del Banco Vitalicio, que se había empezado en 1942.</p>
       <p>El otro rascacielos, también de trece pisos, se empezó en 1957 para el Banco Rural y Mediterráneo. En su último piso estuvo, de 1961 a 1980, la «Terraza Martini».</p>

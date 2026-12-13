@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/turo-parc/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/turo-parc/portada.webp" srcset="../../imagenes/turo-parc/portada-1200.webp 1200w, ../../imagenes/turo-parc/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Map</a> · <a href="../../en/stories/">Stories</a> · <a href="../../turo-parc/" hreflang="es" lang="es">Castellano</a> · <a href="../../ca/turo-parc/" hreflang="ca" lang="ca">Català</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/turo-parc/portada.webp" alt="The Estany dels Nenúfars in the Turó Parc, in March 2021."><figcaption>The Estany dels Nenúfars in the Turó Parc, in March 2021. <a href="https://commons.wikimedia.org/wiki/File:040_Tur%C3%B3_Parc,_o_jardins_del_Poeta_Eduard_Marquina_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/turo-parc/portada.webp" srcset="../../imagenes/turo-parc/portada-1200.webp 1200w, ../../imagenes/turo-parc/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="The Estany dels Nenúfars in the Turó Parc, in March 2021."><figcaption>The Estany dels Nenúfars in the Turó Parc, in March 2021. <a href="https://commons.wikimedia.org/wiki/File:040_Tur%C3%B3_Parc,_o_jardins_del_Poeta_Eduard_Marquina_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>The fountains of the Turó Parc</h1>
       <p class="entrada">The Turó Parc is a park in Sant Gervasi, opened in 1934 on the grounds of an amusement park. It was designed by Nicolau M. Rubió i Tudurí. It has five fountains. There is a pond covered with water lilies, two smaller ones and the bronze horses of a dismantled fountain. At the entrance stands the monument to Pau Casals.</p>
@@ -110,7 +110,7 @@
       <p>According to the magazine Barcelona Metropolitan, that amusement park had a lake with gondolas like those of Venice. There is no record that it is this pond.</p>
       <p>The same magazine says that it is surrounded by poplars and that fish, frogs and insects live in it.</p>
       <h3><a href="../../?id=o-05-005">Biga de la Font de l'Aurora</a></h3>
-      <figure class="lado"><img src="../../imagenes/turo-parc/biga.webp" alt="Helios and his two horses, in April 2013." loading="lazy"><figcaption>Helios and his two horses, in April 2013. <a href="https://commons.wikimedia.org/wiki/File:H%C3%A9lios%2C_biga_de_la_font_de_l'aurora_P1430025.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/turo-parc/biga.webp" width="740" height="556" decoding="async" alt="Helios and his two horses, in April 2013." loading="lazy"><figcaption>Helios and his two horses, in April 2013. <a href="https://commons.wikimedia.org/wiki/File:H%C3%A9lios%2C_biga_de_la_font_de_l'aurora_P1430025.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>Two rearing bronze horses pull the chariot of Helios, the sun god, who stands behind them. They are by Joan Borrell i Nicolau, from 1929, and preside over the magnolia parterre of the Turó Parc.</p>
       <p>They come from the Font de l'Aurora, a monumental fountain that closed off the passeig de Gràcia, in the Jardinets. It was inaugurated on 13 July 1929 and dismantled in 1931. It was very bulky, and the residents of Gràcia complained that it turned its back on them.</p>
       <p>Nicolau M. Rubió i Tudurí reused the group in 1934, when he made the park. According to the City Council's public art catalogue, it was damaged in the war and put back, restored, in 1940. That is the date on the inscription.</p>
@@ -120,7 +120,7 @@
       <p>According to the City Council, this parterre combines Anglo-Saxon and Arab elements: it has a rill of water, sixteen large magnolias and stone benches. On its axis stands the Biga de la Font de l'Aurora, the bronze horses by Joan Borrell i Nicolau.</p>
       <p>The park was designed by Nicolau M. Rubió i Tudurí and opened in 1934.</p>
       <h3><a href="../../?id=o-05-006">Monument a Pau Casals</a></h3>
-      <figure class="lado"><img src="../../imagenes/turo-parc/casals.webp" alt="The bronze by Apel·les Fenosa, in its pond." loading="lazy"><figcaption>The bronze by Apel·les Fenosa, in its pond. <a href="https://commons.wikimedia.org/wiki/File:050_Monument_a_Pau_Casals,_d%27Apel%C2%B7les_Fenosa.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/turo-parc/casals.webp" width="740" height="556" decoding="async" alt="The bronze by Apel·les Fenosa, in its pond." loading="lazy"><figcaption>The bronze by Apel·les Fenosa, in its pond. <a href="https://commons.wikimedia.org/wiki/File:050_Monument_a_Pau_Casals,_d%27Apel%C2%B7les_Fenosa.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>Barcelona's monument to the cellist Pau Casals: a bronze more than seven metres tall, by Apel·les Fenosa, in the middle of a pond. It stands at the entrance to the Turó Parc. Angel musicians, with trumpets and violins, emerge from the abstract form.</p>
       <p>Fenosa made the work in 1976. One side bears a poem by Salvador Espriu dedicated to Casals. According to the City Council's public art catalogue, it weighs eight tonnes and was cast in Valls, in the workshops of Ramon Vilà.</p>
       <p>It was inaugurated on 6 June 1982, with the musician's widow and brother present. The project is by the architects Miquel Espinet, Antoni Ubach and Ramon Maria Puig. The avenue had recovered the name of Pau Casals in 1977.</p>

@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/palau-de-pedralbes/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/palau-de-pedralbes/portada.webp" srcset="../../imagenes/palau-de-pedralbes/portada-1200.webp 1200w, ../../imagenes/palau-de-pedralbes/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Map</a> · <a href="../../en/stories/">Stories</a> · <a href="../../palau-de-pedralbes/" hreflang="es" lang="es">Castellano</a> · <a href="../../ca/palau-de-pedralbes/" hreflang="ca" lang="ca">Català</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/palau-de-pedralbes/portada.webp" alt="The entrance pond, with “Mediterrània” and the cascade behind it, in 2011."><figcaption>The entrance pond, with “Mediterrània” and the cascade behind it, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)5.jpg" target="_blank" rel="noopener">Photo: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/palau-de-pedralbes/portada.webp" srcset="../../imagenes/palau-de-pedralbes/portada-1200.webp 1200w, ../../imagenes/palau-de-pedralbes/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="The entrance pond, with “Mediterrània” and the cascade behind it, in 2011."><figcaption>The entrance pond, with “Mediterrània” and the cascade behind it, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)5.jpg" target="_blank" rel="noopener">Photo: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>The fountains of the Palau de Pedralbes</h1>
       <p class="entrada">On the Diagonal, behind a wall covered in bougainvillea, lie the gardens of the Palau de Pedralbes. They were the garden of a Güell family estate and then of a royal palace, and today they are a public park. They have ten ornamental fountains and one more, by Gaudí, which spent many years hidden among bamboo.</p>
@@ -99,7 +99,7 @@
       <p>Among the trees there are female nudes by Joan Borrell i Nicolau, Enric Casanovas and Eulàlia Fàbregas de Sentmenat. In front of the palace, a balustrade with marble busts closes off the forecourt.</p>
       <p>According to the City Council's public art catalogue, the garden covers 7.28 hectares.</p>
       <h2 class="limpio">Gaudí's fountain</h2>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/hercules.webp" alt="Gaudí's Font d'Hèrcules, among the bamboo, in 2008." loading="lazy"><figcaption>Gaudí's Font d'Hèrcules, among the bamboo, in 2008. <a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d%27H%C3%A8rcules.jpg" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/hercules.webp" width="740" height="556" decoding="async" alt="Gaudí's Font d'Hèrcules, among the bamboo, in 2008." loading="lazy"><figcaption>Gaudí's Font d'Hèrcules, among the bamboo, in 2008. <a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d%27H%C3%A8rcules.jpg" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>In a corner of the bamboo grove stands the Font d'Hèrcules (Hercules Fountain), which Antoni Gaudí made in 1884 for the Güell estate. It has a curved stone bench and a pillar with a bust. Below it, a wrought-iron dragon pours the water into a basin bearing the coat of arms with the four bars.</p>
       <p>The bamboo covered it completely. Rubió i Tudurí did not see it when he remade the garden. The architect Ignasi Serra Goday found it on 8 September 1983. It was restored, and in 1984 water flowed from it again, a hundred years after it was made.</p>
       <p>According to the City Council's public art catalogue, the dragon is the one from the garden of the Hesperides. It is the same myth as the dragon gate of the Güell pavilions.</p>
@@ -112,14 +112,14 @@
       <h2 class="limpio">The fountains, one by one</h2>
       <p>Each name leads to its entry on the map.</p>
       <h3><a href="../../?id=o-04-006">Font exterior del costat Llobregat</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-006.webp" alt="Font exterior del costat Llobregat" loading="lazy"><figcaption>Font exterior del costat Llobregat <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(5).jpg" target="_blank" rel="noopener">Photo: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-006.webp" width="740" height="556" decoding="async" alt="Font exterior del costat Llobregat" loading="lazy"><figcaption>Font exterior del costat Llobregat <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(5).jpg" target="_blank" rel="noopener">Photo: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
       <p>One of the two fountains on the esplanade along the Diagonal, outside the railings of the gardens of the Palau de Pedralbes. There is one on each side of the gate. It is a low pond, with a stone edge of straight and curved sections, and a water jet in the centre.</p>
       <p>This is the one on the Llobregat side of the gate; the other is on the Besòs side. In Barcelona people get their bearings by the two rivers, the sea and the mountain, and that is how two identical fountains are told apart: by the side each one faces.</p>
       <p>According to the City Council's public art catalogue, the Diagonal interrupts its side gardens here. This leaves a level esplanade along the whole front of the garden.</p>
       <p>Outside the park there are also several stone figures from 1928 and 1929, by Josep Llimona, Enric Casanovas and Eusebi Arnau, among other sculptors.</p>
       <p>As they are outside the railings, they can be seen even when the gardens are closed.</p>
       <h3><a href="../../?id=o-04-007">Font exterior del costat Besòs</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-007.webp" alt="Font exterior del costat Besòs" loading="lazy"><figcaption>Font exterior del costat Besòs <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(4).jpg" target="_blank" rel="noopener">Photo: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/o-04-007.webp" width="740" height="556" decoding="async" alt="Font exterior del costat Besòs" loading="lazy"><figcaption>Font exterior del costat Besòs <a href="https://commons.wikimedia.org/wiki/File:Fuente_-_panoramio_(4).jpg" target="_blank" rel="noopener">Photo: Ricardo Ricote Rodrí… · CC BY 3.0</a></figcaption></figure>
       <p>One of the two fountains on the esplanade along the Diagonal, outside the railings of the gardens of the Palau de Pedralbes. There is one on each side of the gate. It is a low pond, with a stone edge of straight and curved sections, and a water jet in the centre.</p>
       <p>This is the one on the Besòs side of the gate; the other is on the Llobregat side. In Barcelona people get their bearings by the two rivers, the sea and the mountain, and that is how two identical fountains are told apart: by the side each one faces.</p>
       <p>According to the City Council's public art catalogue, the Diagonal interrupts its side gardens here. This leaves a level esplanade along the whole front of the garden.</p>
@@ -131,7 +131,7 @@
       <p>The sculpture was commissioned by the City Council. According to its public art catalogue, the figure is 1.41 metres high and follows the Mediterranean classicism pioneered by Josep Clarà.</p>
       <p>According to the same catalogue, it is one of the first works by Fàbregas, who was born in 1906 and took up sculpture at the age of fifty.</p>
       <h3><a href="../../?id=o-04-009">Octogonal Besòs</a> · <a href="../../?id=o-04-010">Octogonal Llobregat</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/octogonal.webp" alt="One of the two octagonal fountains, in 2011." loading="lazy"><figcaption>One of the two octagonal fountains, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Palau_de_Pedralbes_-_Jardins_-_Brollador.jpg" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/octogonal.webp" width="740" height="556" decoding="async" alt="One of the two octagonal fountains, in 2011." loading="lazy"><figcaption>One of the two octagonal fountains, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Palau_de_Pedralbes_-_Jardins_-_Brollador.jpg" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>One of the two twin fountains in the gardens of the Palau de Pedralbes, one on each side of the central avenue of lime trees. It is an eight-sided pond of white marble. In the centre is a stone dish, also octagonal, from which a ring of water jets rises.</p>
       <p>It stands in the garden that Nicolau M. Rubió i Tudurí designed from 1925 onwards. The garden's fountains were commissioned from the engineer Carles Buïgas, who made three illuminated fountains here before those on Montjuïc. Published sources do not say which ones they are.</p>
       <p>“Besòs” and “Llobregat” are not proper names. In Barcelona people get their bearings by the two rivers, the sea and the mountain, and that is how two identical fountains are told apart: by the side each one faces.</p>
@@ -139,17 +139,17 @@
       <p>A small pond in the gardens of the Palau de Pedralbes, enclosed by a railing with scrolls, set between pillars. In the municipal inventory of fountains it is the “Estany de la Barana” (Railing Pond).</p>
       <p>It is in the half of the gardens on the Llobregat side, near the octagonal fountain on that side.</p>
       <h3><a href="../../?id=o-04-021">Llac del Palau de Pedralbes</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/llac.webp" alt="The lake, with its papyrus, in 2013." loading="lazy"><figcaption>The lake, with its papyrus, in 2013. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Pedralbes3.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/llac.webp" width="740" height="556" decoding="async" alt="The lake, with its papyrus, in 2013." loading="lazy"><figcaption>The lake, with its papyrus, in 2013. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Pedralbes3.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>The large pond in the gardens of the Palau de Pedralbes: a sheet of water with straight edges, with papyrus and other plants growing in it. The municipal inventory of fountains calls it a “lake” and classes it as a naturalised fountain.</p>
       <p>According to betevé, a naturalised pond is one that is looked after as an ecosystem: without chlorine, with native plants and animals that keep the water clean.</p>
       <p>The Inventari del Patrimoni Arquitectònic lists, among the things Rubió i Tudurí put in his garden, “a simple pool in the manner of a lake”.</p>
       <p>Close by is Gaudí's Hercules fountain, which lay hidden among the bamboo for many years, until 1983.</p>
       <h3><a href="../../?id=o-04-011">Octogonal Merlets</a></h3>
-      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/merlets.webp" alt="The Octogonal Merlets fountain, in 2011." loading="lazy"><figcaption>The Octogonal Merlets fountain, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)2.jpg" target="_blank" rel="noopener">Photo: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/palau-de-pedralbes/merlets.webp" width="740" height="556" decoding="async" alt="The Octogonal Merlets fountain, in 2011." loading="lazy"><figcaption>The Octogonal Merlets fountain, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Jardins_i_brolladors_(Palau_de_Pedralbes)2.jpg" target="_blank" rel="noopener">Photo: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
       <p>A small fountain among palm trees, in the gardens of the Palau de Pedralbes. It is an eight-sided basin, with a pillar at each corner and a water jet in the centre.</p>
       <p>It is near the palace, beside the pergola by Antoni Gaudí that survives from the old Güell estate.</p>
       <h3><a href="../../?id=o-04-012">Estany dels Geranis</a></h3>
-      <figure class="lado estrecha"><img src="../../imagenes/palau-de-pedralbes/o-04-012.webp" alt="Estany dels Geranis" loading="lazy"><figcaption>Estany dels Geranis <a href="https://commons.wikimedia.org/wiki/File:33_Palau_de_Pedralbes_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../../imagenes/palau-de-pedralbes/o-04-012.webp" width="600" height="800" decoding="async" alt="Estany dels Geranis" loading="lazy"><figcaption>Estany dels Geranis <a href="https://commons.wikimedia.org/wiki/File:33_Palau_de_Pedralbes_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>The oval pond in front of the main façade of the Palau de Pedralbes, in the centre of the forecourt. It is where the avenue of lime trees, which runs straight up from the entrance pond, comes to an end.</p>
       <p>A semicircular balustrade with white marble busts separates the forecourt from the rest of the gardens. The City Council's public art catalogue says the busts come from two country houses in Sant Gervasi. There, by its account, Napoleon's soldiers broke their noses, and they were donated in 1924, when the palace was built. Pobles de Catalunya gives their origin as unknown.</p>
       <p>In the municipal inventory of fountains it is the “Estany dels Geranis” (Geranium Pond). In a photo from October 2017, its edge is lined with pots of red geraniums.</p>

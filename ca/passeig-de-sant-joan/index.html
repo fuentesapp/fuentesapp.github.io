@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/passeig-de-sant-joan/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/passeig-de-sant-joan/portada.webp" srcset="../../imagenes/passeig-de-sant-joan/portada-1200.webp 1200w, ../../imagenes/passeig-de-sant-joan/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../passeig-de-sant-joan/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/passeig-de-sant-joan/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/passeig-de-sant-joan/portada.webp" alt="La Font d'Hèrcules, al passeig de Sant Joan, el juny del 2011."><figcaption>La Font d'Hèrcules, al passeig de Sant Joan, el juny del 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_d'H%C3%A8rcules5.JPG" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/passeig-de-sant-joan/portada.webp" srcset="../../imagenes/passeig-de-sant-joan/portada-1200.webp 1200w, ../../imagenes/passeig-de-sant-joan/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="La Font d'Hèrcules, al passeig de Sant Joan, el juny del 2011."><figcaption>La Font d'Hèrcules, al passeig de Sant Joan, el juny del 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_d'H%C3%A8rcules5.JPG" target="_blank" rel="noopener">Foto: Carles Paredes · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>La Font d'Hèrcules i el passeig de Sant Joan</h1>
       <p class="entrada">A la part alta del passeig de Sant Joan, entre la Diagonal i la Travessera de Gràcia, el mig del carrer és un jardí. Allà hi ha la font ornamental més antiga de Barcelona: un Hèrcules del 1802, que s'hi va portar a finals dels anys vint des dels voltants de la Ciutadella. Una mica més amunt hi ha dues fonts bessones.</p>
@@ -87,7 +87,7 @@
       <p>El passeig va tenir dues fonts més, la d'un tritó i la d'una nereida. De totes quatre només queda la d'Hèrcules.</p>
       <p>D'allà ve també el nom. Segons el catàleg, a mitjan segle XIX es va agafar el costum de reunir-s'hi la nit de Sant Joan. Des d'aleshores se'n va dir així.</p>
       <h2 class="limpio">La font</h2>
-      <figure class="lado estrecha"><img src="../../imagenes/passeig-de-sant-joan/hercules.webp" alt="La Font d'Hèrcules, amb els dos lleons i el medalló del pedestal." loading="lazy"><figcaption>La Font d'Hèrcules, amb els dos lleons i el medalló del pedestal. <a href="https://commons.wikimedia.org/wiki/File:Font_d'H%C3%A8rcules.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../../imagenes/passeig-de-sant-joan/hercules.webp" width="600" height="800" decoding="async" alt="La Font d'Hèrcules, amb els dos lleons i el medalló del pedestal." loading="lazy"><figcaption>La Font d'Hèrcules, amb els dos lleons i el medalló del pedestal. <a href="https://commons.wikimedia.org/wiki/File:Font_d'H%C3%A8rcules.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
       <p>Hèrcules està dret sobre un pilar, nu, recolzat a la maça i amb la pell del lleó de Nemea. A cada costat, un lleó aguanta una esfera amb les potes del davant i treu aigua per la boca.</p>
       <p>L'aigua surt també d'un dofí alat i baixa per quatre piques en cascada fins a l'estany rodó de la base. A mitja alçada del pilar hi ha dues serps entrellaçades.</p>
       <p>Al pedestal hi ha dos medallons ovalats de marbre blanc: un amb els retrats de Carles IV i Maria Lluïsa, i un altre amb l'escut de Barcelona.</p>
@@ -99,7 +99,7 @@
       <p>Segons el catàleg i l'inventari, el 1928, amb les obres que preparaven l'Exposició Internacional, es va traslladar a la cruïlla del passeig de Sant Joan amb el carrer de Còrsega. El catàleg diu que s'hi va inaugurar el 26 de novembre d'aquell any; NacióDigital i El Debate diuen que hi va arribar el 1929.</p>
       <p>L'última restauració es va acabar el gener del 2021. Segons l'Ajuntament, es van treure les taques i es van reparar la pedra i el marbre. També es va impermeabilitzar el vas i es va canviar la bomba de l'aigua. Va costar 72.000 euros.</p>
       <h2 class="limpio">El jardí del 1930 i els bancs biblioteca</h2>
-      <figure class="lado"><img src="../../imagenes/passeig-de-sant-joan/banco.webp" alt="Un dels bancs biblioteca del passeig, el 1930." loading="lazy"><figcaption>Un dels bancs biblioteca del passeig, el 1930. <a href="https://commons.wikimedia.org/wiki/File:Banco_biblioteca_(1930).png" target="_blank" rel="noopener">Foto: Autor desconocido · domini públic</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/passeig-de-sant-joan/banco.webp" width="500" height="360" decoding="async" alt="Un dels bancs biblioteca del passeig, el 1930." loading="lazy"><figcaption>Un dels bancs biblioteca del passeig, el 1930. <a href="https://commons.wikimedia.org/wiki/File:Banco_biblioteca_(1930).png" target="_blank" rel="noopener">Foto: Autor desconocido · domini públic</a></figcaption></figure>
       <p>Ildefons Cerdà ja preveia allargar el passeig de Sant Joan en el seu pla de l'Eixample, aprovat el 1859. Però el tram de sobre de la Diagonal no es va urbanitzar fins al 1929, l'any de l'Exposició.</p>
       <p>L'Ajuntament hi va fer uns jardins que van ser una novetat a la ciutat. Es van inaugurar el 9 de febrer de 1930.</p>
       <p>El més comentat van ser dos bancs de pedra amb una biblioteca al respatller: unes fornícules amb portes de vidre on es guardaven els llibres. Els va projectar l'arquitecte municipal Félix de Azúa, el juliol del 1929.</p>

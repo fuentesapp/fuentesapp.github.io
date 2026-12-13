@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/vila-olimpica/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/vila-olimpica/portada.webp" srcset="../../imagenes/vila-olimpica/portada-1200.webp 1200w, ../../imagenes/vila-olimpica/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../vila-olimpica/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/vila-olimpica/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/vila-olimpica/portada.webp" alt="El llac del Parc de la Nova Icària i un dels ponts de fusta, el setembre del 2020."><figcaption>El llac del Parc de la Nova Icària i un dels ponts de fusta, el setembre del 2020. <a href="https://commons.wikimedia.org/wiki/File:043_Parc_de_la_Nova_Ic%C3%A0ria_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/vila-olimpica/portada.webp" srcset="../../imagenes/vila-olimpica/portada-1200.webp 1200w, ../../imagenes/vila-olimpica/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="El llac del Parc de la Nova Icària i un dels ponts de fusta, el setembre del 2020."><figcaption>El llac del Parc de la Nova Icària i un dels ponts de fusta, el setembre del 2020. <a href="https://commons.wikimedia.org/wiki/File:043_Parc_de_la_Nova_Ic%C3%A0ria_(Barcelona),_estany.jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>L'aigua de la Vila Olímpica</h1>
       <p class="entrada">La Vila Olímpica es va construir per allotjar els esportistes dels Jocs del 1992, sobre un barri industrial del Poblenou. Amb ella van arribar cinc parcs nous. En dos hi mana l'aigua: un canal llarg al Parc de Carles I i un llac al de la Nova Icària. Hi ha dos estanys més en uns jardins del barri.</p>
@@ -98,7 +98,7 @@
       <p>Cinc grans ponts de fusta per a vianants i un per a vehicles travessen la Ronda del Litoral i uneixen la Vila Olímpica amb les platges.</p>
       <p>L'entrada del parc és la plaça dels Campions, amb plaques dedicades als campions olímpics del 1992 i a altres esportistes. Es van haver de retirar i guardar quan van començar a «desaparèixer».</p>
       <h2 class="limpio">Els Jardins de Mercè Plantada</h2>
-      <figure class="lado"><img src="../../imagenes/vila-olimpica/plantada.webp" alt="Un dels estanys dels Jardins de Mercè Plantada, el febrer del 2019." loading="lazy"><figcaption>Un dels estanys dels Jardins de Mercè Plantada, el febrer del 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Merc%C3%A8_Plantada.jpg" target="_blank" rel="noopener">Foto: Wikiwiki · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/vila-olimpica/plantada.webp" width="740" height="556" decoding="async" alt="Un dels estanys dels Jardins de Mercè Plantada, el febrer del 2019." loading="lazy"><figcaption>Un dels estanys dels Jardins de Mercè Plantada, el febrer del 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Merc%C3%A8_Plantada.jpg" target="_blank" rel="noopener">Foto: Wikiwiki · CC BY-SA 4.0</a></figcaption></figure>
       <p>L'inventari municipal compta dues fonts més als Jardins de Mercè Plantada, entre els blocs de la Vila Olímpica: una de quadrada i una de rectangular.</p>
       <p>Són estanys de vora baixa, entre arbres i parterres.</p>
       <h2 class="limpio">Les fonts, una per una</h2>
@@ -113,7 +113,7 @@
       <p>Tram del canal del Parc de Carles I, el parc del 1992 que fa de porta de la Vila Olímpica. Aquí l'aigua cau en cascada per un mur de pedra i segueix per un canal llarg i recte.</p>
       <p>Els carrers que travessen el parc tallen el canal en tres trams. Segons Parcs i Jardins, la cascada marca el final de la part elevada del parc, i a prop del final del canal hi ha tres bellaombres.</p>
       <h3><a href="../../?id=o-10-009">Llac de la Nova Icària</a></h3>
-      <figure class="lado"><img src="../../imagenes/vila-olimpica/icaria.webp" alt="El llac, amb el brollador en marxa, el 2013." loading="lazy"><figcaption>El llac, amb el brollador en marxa, el 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_Nova_Ic%C3%A0ria.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/vila-olimpica/icaria.webp" width="740" height="556" decoding="async" alt="El llac, amb el brollador en marxa, el 2013." loading="lazy"><figcaption>El llac, amb el brollador en marxa, el 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_Nova_Ic%C3%A0ria.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>Llac del Parc de la Nova Icària, un dels parcs que es van fer el 1992 amb la Vila Olímpica. Segons Parcs i Jardins, la seva vora dibuixa el perfil de l'illa grega d'Icària, que dona nom al parc.</p>
       <p>Comença cap a la meitat del parc i arriba més enllà del carrer de Jaume Vicens i Vives. Els turons de gespa baixen fins a la vora, on hi ha desmais i un gran pollancre.</p>
       <p>Per sobre hi passa un dels ponts de fusta que travessen la Ronda del Litoral i uneixen la Vila Olímpica amb les platges.</p>

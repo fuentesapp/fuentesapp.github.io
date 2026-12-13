@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/villa-cecilia-amelia/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/villa-cecilia-amelia/portada.webp" srcset="../../imagenes/villa-cecilia-amelia/portada-1200.webp 1200w, ../../imagenes/villa-cecilia-amelia/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Map</a> · <a href="../../en/stories/">Stories</a> · <a href="../../villa-cecilia-amelia/" hreflang="es" lang="es">Castellano</a> · <a href="../../ca/villa-cecilia-amelia/" hreflang="ca" lang="ca">Català</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/villa-cecilia-amelia/portada.webp" alt="“Ofèlia ofegada”, in the channel of the Jardins de la Vil·la Cecília, in May 2022."><figcaption>“Ofèlia ofegada”, in the channel of the Jardins de la Vil·la Cecília, in May 2022. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_la_Vil%C2%B7la_Am%C3%A8lia_20220529_DSC_0209.jpg" target="_blank" rel="noopener">Photo: Aniol · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/villa-cecilia-amelia/portada.webp" srcset="../../imagenes/villa-cecilia-amelia/portada-1200.webp 1200w, ../../imagenes/villa-cecilia-amelia/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1066" fetchpriority="high" alt="“Ofèlia ofegada”, in the channel of the Jardins de la Vil·la Cecília, in May 2022."><figcaption>“Ofèlia ofegada”, in the channel of the Jardins de la Vil·la Cecília, in May 2022. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_la_Vil%C2%B7la_Am%C3%A8lia_20220529_DSC_0209.jpg" target="_blank" rel="noopener">Photo: Aniol · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>The fountains of the Vil·la Cecília and the Vil·la Amèlia</h1>
       <p class="entrada">In Sarrià there are two public gardens separated only by a street, carrer de Santa Amèlia. They were the gardens of two grand estates. In the Vil·la Cecília garden, a bronze woman lies face down in a channel: she is Ophelia, drowned. In the Vil·la Amèlia garden, a bronze nymph stands on an island in the middle of a pond.</p>
@@ -87,7 +87,7 @@
       <p>When the gardens were made, carrer de Santa Amèlia was opened between them. A piece of the Quinta Amèlia was left on the other side, inside the Jardins de la Vil·la Cecília.</p>
       <p>Eduardo Conde's house still stands: it is the Centre Cívic Casal de Sarrià.</p>
       <h2 class="limpio">The Vil·la Amèlia garden</h2>
-      <figure class="lado"><img src="../../imagenes/villa-cecilia-amelia/estany.webp" alt="The pond of the Jardins de la Vil·la Amèlia, with the “Dríade” on its island." loading="lazy"><figcaption>The pond of the Jardins de la Vil·la Amèlia, with the “Dríade” on its island. <a href="https://commons.wikimedia.org/wiki/File:Dr%C3%ADade_P1430671.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/villa-cecilia-amelia/estany.webp" width="740" height="556" decoding="async" alt="The pond of the Jardins de la Vil·la Amèlia, with the “Dríade” on its island." loading="lazy"><figcaption>The pond of the Jardins de la Vil·la Amèlia, with the “Dríade” on its island. <a href="https://commons.wikimedia.org/wiki/File:Dr%C3%ADade_P1430671.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>It was inaugurated on 23 November 1970. According to the City Council's public art catalogue, it was a year of many new parks. The Putget park and three gardens on Montjuïc also opened.</p>
       <p>According to Parcs i Jardins, it is an almost perfect square, traditional in conception and French in style. It has nearly fifty plant species. Fifteen Canary Island palms and a eucalyptus were planted in the late 19th century.</p>
       <p>The pond is round and lies within a large parterre, with low myrtle hedges that draw patterns on the lawn. Near the carrer de Santa Amèlia entrance there is a cypress arbour on a mound of stones. It used to be a cascade.</p>
@@ -103,13 +103,13 @@
       <h2 class="limpio">The fountains, one by one</h2>
       <p>Each name leads to its entry on the map.</p>
       <h3><a href="../../?id=o-05-001">Ofèlia ofegada</a></h3>
-      <figure class="lado"><img src="../../imagenes/villa-cecilia-amelia/ofelia.webp" alt="The figure rests her face on her crossed arms." loading="lazy"><figcaption>The figure rests her face on her crossed arms. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_la_Vil%C2%B7la_Am%C3%A8lia_20220529_DSC_0254.jpg" target="_blank" rel="noopener">Photo: Aniol · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/villa-cecilia-amelia/ofelia.webp" width="740" height="494" decoding="async" alt="The figure rests her face on her crossed arms." loading="lazy"><figcaption>The figure rests her face on her crossed arms. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_la_Vil%C2%B7la_Am%C3%A8lia_20220529_DSC_0254.jpg" target="_blank" rel="noopener">Photo: Aniol · CC BY-SA 4.0</a></figcaption></figure>
       <p>A long, narrow channel beside the entrance to the Jardins de la Vil·la Cecília, in Sarrià. A bronze woman lies face down in the middle of the water: this is “Ofèlia ofegada” (Drowned Ophelia), by the sculptor Francisco López Hernández, from 1964.</p>
       <p>She is the Ophelia of Shakespeare's “Hamlet”, who drowns in a river. The figure is life-size and rests her face on her crossed arms. According to the City Council's public art catalogue, her face cannot be seen from any angle, deliberately.</p>
       <p>The channel is by the architects Elías Torres and José Antonio Martínez Lapeña, who made the garden between 1980 and 1986. They asked López for the sculpture. A pergola of giant metal ginkgo leaves comes down over the water. A cypress hedge half hides the figure.</p>
       <p>It was inaugurated with the garden on 11 October 1986, in the middle of Sarrià's annual festival.</p>
       <h3><a href="../../?id=o-05-020">Estany de la Dríade</a></h3>
-      <figure class="lado estrecha"><img src="../../imagenes/villa-cecilia-amelia/driade.webp" alt="“Dríade”, by Ricard Sala." loading="lazy"><figcaption>“Dríade”, by Ricard Sala. <a href="https://commons.wikimedia.org/wiki/File:Dr%C3%ADade_P1430663.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../../imagenes/villa-cecilia-amelia/driade.webp" width="600" height="800" decoding="async" alt="“Dríade”, by Ricard Sala." loading="lazy"><figcaption>“Dríade”, by Ricard Sala. <a href="https://commons.wikimedia.org/wiki/File:Dr%C3%ADade_P1430663.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>A round pond in the Jardins de la Vil·la Amèlia, in Sarrià, with an island of rocks and plants in the centre. On the island stands “Dríade”, a bronze by Ricard Sala: a naked adolescent girl, the nymph who protects the woods.</p>
       <p>The City Council bought the sculpture in 1970 to decorate the garden, on the initiative of Joaquim M. Casamor, the architect who headed Parcs i Jardins. The garden was inaugurated on 23 November that year. According to the City Council, it is considered one of Sala's best sculptures.</p>
       <p>The figure, small and slender, stands on one foot, with her arms thrown back. According to the City Council's public art catalogue, she seems about to leap.</p>

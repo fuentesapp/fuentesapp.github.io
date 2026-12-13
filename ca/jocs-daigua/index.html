@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/juegos-de-agua/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/juegos-de-agua/portada.webp" srcset="../../imagenes/juegos-de-agua/portada-1200.webp 1200w, ../../imagenes/juegos-de-agua/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../juegos-de-agua/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/water-play/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/juegos-de-agua/portada.webp" alt="Els sortidors del Parc d'Antoni Santiburcio, a Sant Andreu, on hi ha una de les zones de jocs d'aigua (2022)."><figcaption>Els sortidors del Parc d'Antoni Santiburcio, a Sant Andreu, on hi ha una de les zones de jocs d'aigua (2022). <a href="https://commons.wikimedia.org/wiki/File:Parc_Antoni_Santiburcio_(9).jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/juegos-de-agua/portada.webp" srcset="../../imagenes/juegos-de-agua/portada-1200.webp 1200w, ../../imagenes/juegos-de-agua/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1196" fetchpriority="high" alt="Els sortidors del Parc d'Antoni Santiburcio, a Sant Andreu, on hi ha una de les zones de jocs d'aigua (2022)."><figcaption>Els sortidors del Parc d'Antoni Santiburcio, a Sant Andreu, on hi ha una de les zones de jocs d'aigua (2022). <a href="https://commons.wikimedia.org/wiki/File:Parc_Antoni_Santiburcio_(9).jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Jocs d'aigua de Barcelona</h1>
       <p class="entrada">Barcelona té zones de jocs d'aigua a l'aire lliure per refrescar-se a l'estiu. Funcionen amb un polsador i amb aigua potable.</p>
@@ -85,7 +85,7 @@
       <p>Les dates canvien cada any. L'Ajuntament les anuncia a finals de maig o a principis de juny, i depenen de la sequera: el 2024 les zones no van obrir fins al juliol, quan es van relaxar les restriccions d'aigua.</p>
       <p>L'horari al dia de cada zona és a la xarxa de refugis climàtics d'Open Data BCN i a la seva fitxa de la Guia BCN.</p>
       <h2 class="limpio">Com funcionen</h2>
-      <figure class="lado"><img src="../../imagenes/juegos-de-agua/chorros.webp" alt="Sortidors arran de terra al Parc d'Antoni Santiburcio." loading="lazy"><figcaption>Sortidors arran de terra al Parc d'Antoni Santiburcio. <a href="https://commons.wikimedia.org/wiki/File:Parc_Antoni_Santiburcio_(10).jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/juegos-de-agua/chorros.webp" width="740" height="554" decoding="async" alt="Sortidors arran de terra al Parc d'Antoni Santiburcio." loading="lazy"><figcaption>Sortidors arran de terra al Parc d'Antoni Santiburcio. <a href="https://commons.wikimedia.org/wiki/File:Parc_Antoni_Santiburcio_(10).jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>Es posen en marxa amb un polsador. Cada pulsació dona un cicle de menys de cinc minuts, amb un o dos minuts d'aigua.</p>
       <p>L'aigua és potable, de la xarxa, i no es recircula.</p>
       <p>Fora de temporada estan aturades. Almenys algunes es desmunten després de l'estiu i es tornen a muntar al juny.</p>

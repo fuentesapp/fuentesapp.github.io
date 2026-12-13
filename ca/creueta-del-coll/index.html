@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/creueta-del-coll/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/creueta-del-coll/portada.webp" srcset="../../imagenes/creueta-del-coll/portada-1200.webp 1200w, ../../imagenes/creueta-del-coll/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../creueta-del-coll/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/creueta-del-coll/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/creueta-del-coll/portada.webp" alt="El llac del parc, el desembre del 2021, fora de la temporada de bany. Al fons, les parets de la pedrera."><figcaption>El llac del parc, el desembre del 2021, fora de la temporada de bany. Al fons, les parets de la pedrera. <a href="https://commons.wikimedia.org/wiki/File:Parc_de_la_Creueta_del_Coll_-_Llac.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/creueta-del-coll/portada.webp" srcset="../../imagenes/creueta-del-coll/portada-1200.webp 1200w, ../../imagenes/creueta-del-coll/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1196" fetchpriority="high" alt="El llac del parc, el desembre del 2021, fora de la temporada de bany. Al fons, les parets de la pedrera."><figcaption>El llac del parc, el desembre del 2021, fora de la temporada de bany. Al fons, les parets de la pedrera. <a href="https://commons.wikimedia.org/wiki/File:Parc_de_la_Creueta_del_Coll_-_Llac.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>El Parc de la Creueta del Coll</h1>
       <p class="entrada">Al barri del Coll, a la part alta de Gràcia, hi ha un parc ficat dins del forat d'una pedrera. Té un llac que a l'estiu és piscina i, al fons, una escultura de formigó de 54 tones penjada damunt d'un estany. Els veïns el van reclamar durant deu anys.</p>
@@ -90,14 +90,14 @@
       <p>Segons betevé, el parc era acabat i obert el 1986. Es va inaugurar el 2 de maig de 1987, amb l'alcalde Pasqual Maragall, quan l'escultura de Chillida ja era penjada.</p>
       <p>A l'entrada principal hi ha una altra escultura: «Tòtem», d'Ellsworth Kelly, un monòlit de ferro alt i esvelt. Segons betevé, fa deu metres.</p>
       <h2 class="limpio">L'«Elogi de l'aigua»</h2>
-      <figure class="lado"><img src="../../imagenes/creueta-del-coll/elogi.webp" alt="L'«Elogi de l'aigua», penjat damunt del seu estany, el maig del 2013." loading="lazy"><figcaption>L'«Elogi de l'aigua», penjat damunt del seu estany, el maig del 2013. <a href="https://commons.wikimedia.org/wiki/File:Elogi_de_l%27aigua_01.JPG" target="_blank" rel="noopener">Foto: Xaxat · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/creueta-del-coll/elogi.webp" width="740" height="556" decoding="async" alt="L'«Elogi de l'aigua», penjat damunt del seu estany, el maig del 2013." loading="lazy"><figcaption>L'«Elogi de l'aigua», penjat damunt del seu estany, el maig del 2013. <a href="https://commons.wikimedia.org/wiki/File:Elogi_de_l%27aigua_01.JPG" target="_blank" rel="noopener">Foto: Xaxat · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>Al fons del llac hi ha un estany a part, més petit i una mica elevat. Queda entre les parets de la pedrera i un muret de formigó. Al damunt hi penja l'«Elogi de l'aigua», d'Eduardo Chillida.</p>
       <p>És un bloc de formigó de 54 tones, subjectat amb quatre cables d'acer ancorats a la roca.</p>
       <p>Segons el catàleg d'art públic de l'Ajuntament, a Chillida li van oferir de fer una escultura gegant per a Barcelona. Va triar el lloc només de veure'l. La va fer allà mateix, amb l'enginyer José Antonio Fernández Ordóñez: es va omplir de formigó un encofrat i després es va retirar.</p>
       <p>L'escultor deia que ell feia la meitat de l'obra, i que l'altra meitat la feia l'aigua. La peça s'emmiralla a l'estany, com Narcís en el mite.</p>
       <p>Segons el mateix catàleg, es va inaugurar l'endemà que Chillida rebés el premi Príncipe de Asturias.</p>
       <h2 class="limpio">La caiguda del 1998</h2>
-      <figure class="lado"><img src="../../imagenes/creueta-del-coll/reflejo.webp" alt="L'escultura i el seu reflex el 1995, tres anys abans de la caiguda." loading="lazy"><figcaption>L'escultura i el seu reflex el 1995, tres anys abans de la caiguda. <a href="https://commons.wikimedia.org/wiki/File:Chillida_-_Elogio_del_agua.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/creueta-del-coll/reflejo.webp" width="740" height="490" decoding="async" alt="L'escultura i el seu reflex el 1995, tres anys abans de la caiguda." loading="lazy"><figcaption>L'escultura i el seu reflex el 1995, tres anys abans de la caiguda. <a href="https://commons.wikimedia.org/wiki/File:Chillida_-_Elogio_del_agua.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>El divendres 1 de maig de 1998, a la tarda, l'escultura es va deixar anar i va caure. Segons El País, hi va haver tres ferits. El més greu es va trencar un turmell amb una de les pedres que es van desprendre.</p>
       <p>Els tècnics municipals van apuntar a un defecte de l'ancoratge, que era amagat dins de la peça. No hi van veure rovell.</p>
       <p>Segons el catàleg d'art públic, al cap de poques setmanes tornava a ser al seu lloc. Ja penjava de cables, en lloc de les barres d'abans. L'estructura nova la va dissenyar l'enginyeria IDEAM.</p>

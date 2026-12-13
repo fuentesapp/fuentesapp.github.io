@@ -24,9 +24,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fuentes BCN">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
-        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../../maplibre-gl-5.24.1.css">
   <link rel="stylesheet" href="../../../estilo.css">
+  <link rel="modulepreload" href="../../../js/app.js">
+  <link rel="modulepreload" href="../../../js/textos.js">
+  <link rel="modulepreload" href="../../../js/buscador.js">
+  <link rel="modulepreload" href="../../../js/iconos.js">
+  <link rel="modulepreload" href="../../../js/marcadores.js">
+  <link rel="modulepreload" href="../../../js/publicidad.js">
+  <link rel="modulepreload" href="../../../js/invitacion.js">
+  <link rel="modulepreload" href="../../../js/fuentes.js">
+  <link rel="preload" href="../../../fuentes.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../../mapa/claro.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../../textos/ca.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <meta name="google-adsense-account" content="ca-pub-4511734722878254">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254"
           crossorigin="anonymous"></script>
@@ -48,7 +59,7 @@
     <section class="panel" id="panel" hidden></section>
     <section class="ficha ampliada con-fotos" id="ficha">
       <article class="estatica">
-        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../../fotos/libre_o-03-117_1.webp" alt="Foto de Font Ornamental Cobriment de Sants" decoding="async"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Barcelona_Pla%C3%A7a_de_Sants_(36327849723).jpg" target="_blank" rel="noopener">Foto: Jorge Franganillo · CC BY 2.0</a></div></div></div>
+        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../../fotos/libre_o-03-117_1.webp" alt="Foto de Font Ornamental Cobriment de Sants" decoding="async" fetchpriority="high"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Barcelona_Pla%C3%A7a_de_Sants_(36327849723).jpg" target="_blank" rel="noopener">Foto: Jorge Franganillo · CC BY 2.0</a></div></div></div>
         <div class="cabecera"><span class="insignia grande" style="--color: #c2185b"><svg viewBox="0 0 24 24" class="icono" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg></span><div><h1>Font Ornamental Cobriment de Sants</h1><p class="suave">Font amb coreografia · FO 03-117</p></div></div>
         <section class="texto-ficha historia"><div class="texto-cabecera"><h2>Història</h2></div><div class="texto-cuerpo"><p>En diuen la «Palangana»: una font d'11 metres de diàmetre amb 82 nebulitzadors que aixequen un núvol d'aigua i 96 llums LED que canvien de color.</p><p>Té uns deu anys: es va fer amb la cobertura de les vies de Sants. Segons betevé, va estar uns tres anys sense aigua des de la sequera, li van robar cable i va perdre llums, i va tornar a funcionar el setembre del 2026.</p><p>No té cap horari publicat.</p><p class="referencias">Referències: <a href="https://beteve.cat/societat/palangana-font-ornamental-sants-recupera-aigua/" target="_blank" rel="noopener">betevé</a> · <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts-ornamentals" target="_blank" rel="noopener">Open Data BCN</a></p></div></section>
         <div class="dato"><svg viewBox="0 0 960 960" class="icono" aria-hidden="true"><path d="M480,853Q466,853 452,848Q438,843 427,833Q362,773 312,716Q262,659 228.5,605.5Q195,552 177.5,502.5Q160,453 160,408Q160,258 256.5,169Q353,80 480,80Q607,80 703.5,169Q800,258 800,408Q800,453 782.5,502.5Q765,552 731.5,605.5Q698,659 648,716Q598,773 533,833Q522,843 508,848Q494,853 480,853ZM480,480Q513,480 536.5,456.5Q560,433 560,400Q560,367 536.5,343.5Q513,320 480,320Q447,320 423.5,343.5Q400,367 400,400Q400,433 423.5,456.5Q447,480 480,480Z"/></svg><div><p>Placeta Ramon Torres Casanova</p><p>Sants · Sants-Montjuïc</p></div></div>

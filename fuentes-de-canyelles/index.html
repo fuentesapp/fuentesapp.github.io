@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/fuentes-de-canyelles/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/fuentes-de-canyelles/portada.webp" srcset="../imagenes/fuentes-de-canyelles/portada-1200.webp 1200w, ../imagenes/fuentes-de-canyelles/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/fonts-de-canyelles/" hreflang="ca" lang="ca">Català</a> · <a href="../en/canyelles-fountains/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/fuentes-de-canyelles/portada.webp" alt="La Font Manuel de Falla, con sus rocas y su caja de acero, en mayo de 2013."><figcaption>La Font Manuel de Falla, con sus rocas y su caja de acero, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_falla1.JPG" target="_blank" rel="noopener">Foto: Elessar p · CC BY-SA 3.0 es</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/fuentes-de-canyelles/portada.webp" srcset="../imagenes/fuentes-de-canyelles/portada-1200.webp 1200w, ../imagenes/fuentes-de-canyelles/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1070" fetchpriority="high" alt="La Font Manuel de Falla, con sus rocas y su caja de acero, en mayo de 2013."><figcaption>La Font Manuel de Falla, con sus rocas y su caja de acero, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_falla1.JPG" target="_blank" rel="noopener">Foto: Elessar p · CC BY-SA 3.0 es</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes de Canyelles</h1>
       <p class="entrada">Canyelles es un barrio de bloques altos al pie de Collserola, en Nou Barris. Fue el último polígono de viviendas de Barcelona, y casi todo lo demás lo consiguieron sus vecinos: escuelas, mercado, metro, un parque y una ronda cubierta. Tiene cuatro fuentes ornamentales, a pocos minutos una de otra.</p>
@@ -87,7 +87,7 @@
       <p>En 1964, el plan parcial de la Guineueta decidió sustituir las casitas por bloques de hasta catorce plantas. A los vecinos se les ofrecían 1.000 pesetas y un piso en Ciutat Meridiana.</p>
       <p>No aceptaron. Los encabezaba María Ángeles Rivas, líder vecinal. Consiguieron que se les ofreciera comprar un piso en el mismo sitio.</p>
       <h2 class="limpio">El último polígono de Barcelona</h2>
-      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/bloques.webp" alt="Bloques de Canyelles, en mayo de 2013." loading="lazy"><figcaption>Bloques de Canyelles, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Pol%C3%ADgon_Canyelles.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/bloques.webp" width="740" height="514" decoding="async" alt="Bloques de Canyelles, en mayo de 2013." loading="lazy"><figcaption>Bloques de Canyelles, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Pol%C3%ADgon_Canyelles.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>El barrio nuevo lo construyó el Patronat Municipal de l'Habitatge. Según betevé, las obras empezaron en 1972; el Nomenclàtor municipal las fecha entre 1973 y 1978.</p>
       <p>Fue el último polígono de viviendas de Barcelona. El Patronat le puso Canyelles por una fuente de ese nombre que hay cerca, en Collserola.</p>
       <p>Los primeros vecinos llegaron en 1977, según betevé. Solo una parte venía de la Guineueta Vella. Muchos eran expropiados de otros barrios, como el Carmel o el Poblenou.</p>
@@ -95,7 +95,7 @@
       <p>Sobre la inauguración no hay acuerdo ni en la web municipal. La página del barrio y el Institut Municipal d'Urbanisme dan 1978; la historia del distrito, 1974.</p>
       <p>A los vecinos no les gustaba la palabra «polígono». Según betevé, a mediados de los ochenta lograron que la Administración dijera «barrio de Canyelles».</p>
       <h2 class="limpio">La ronda, hundida y cubierta</h2>
-      <figure class="lado estrecha"><img src="../imagenes/fuentes-de-canyelles/ronda.webp" alt="Canyelles en agosto de 1990, durante las obras de la Ronda de Dalt y del parque, en una foto del Ajuntament." loading="lazy"><figcaption>Canyelles en agosto de 1990, durante las obras de la Ronda de Dalt y del parque, en una foto del Ajuntament. <a href="https://commons.wikimedia.org/wiki/File:Obres_del_Parc_Central_de_Canyelles_i_a_la_Ronda_de_Dalt_0001000ZDN0002.jpg" target="_blank" rel="noopener">Foto: Josep Gri Espinagosa (Ajuntament de Barcelona) · CC BY 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/fuentes-de-canyelles/ronda.webp" width="500" height="504" decoding="async" alt="Canyelles en agosto de 1990, durante las obras de la Ronda de Dalt y del parque, en una foto del Ajuntament." loading="lazy"><figcaption>Canyelles en agosto de 1990, durante las obras de la Ronda de Dalt y del parque, en una foto del Ajuntament. <a href="https://commons.wikimedia.org/wiki/File:Obres_del_Parc_Central_de_Canyelles_i_a_la_Ronda_de_Dalt_0001000ZDN0002.jpg" target="_blank" rel="noopener">Foto: Josep Gri Espinagosa (Ajuntament de Barcelona) · CC BY 4.0</a></figcaption></figure>
       <p>La Via Favència corre dos kilómetros entre la plaça de Karl Marx y la Meridiana. Según betevé, el Ajuntament reservó ese suelo a principios del siglo XX para una gran vía. La llamaban «los sesenta metros», por su anchura.</p>
       <p>Por ahí acabó pasando la Ronda de Dalt, que se hizo para los Juegos Olímpicos de 1992. Los vecinos no querían otra Meridiana: pedían que pasara hundida.</p>
       <p>Según betevé, las mujeres de Canyelles pararon las obras poniéndose delante de las excavadoras.</p>
@@ -103,7 +103,7 @@
       <p>Las protestas siguieron, por el ruido y los humos. Las obras para cubrirla empezaron en diciembre de 2006. En 2014 pasaba casi toda cubierta entre Canyelles y la Guineueta, con árboles, bancos y juegos encima.</p>
       <p>La plaça de Karl Marx es la gran rotonda ajardinada que la ronda forma al llegar aquí. También tiene su historia: los vecinos se manifestaron para que pusieran semáforos, después de varios atropellos.</p>
       <h2 class="limpio">El parque de 1998</h2>
-      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/alegrias.webp" alt="«Alegrías», de Ignasi Farreras, en mayo de 2013." loading="lazy"><figcaption>«Alegrías», de Ignasi Farreras, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:197_Alegr%C3%ADas,_d%27Ignasi_Farreras,_parc_Josep_M._Serra_Mart%C3%AD.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/alegrias.webp" width="740" height="506" decoding="async" alt="«Alegrías», de Ignasi Farreras, en mayo de 2013." loading="lazy"><figcaption>«Alegrías», de Ignasi Farreras, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:197_Alegr%C3%ADas,_d%27Ignasi_Farreras,_parc_Josep_M._Serra_Mart%C3%AD.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>En medio del barrio quedó un descampado de más de cuatro hectáreas, que lo partía en dos.</p>
       <p>Según el Nomenclàtor, el Ajuntament empezó a urbanizar y mejorar Canyelles en 1987, después de años de reivindicación. El proyecto del parque es de 1993, de los arquitectos Cinto Hom y Carles Casamor.</p>
       <p>Primero se llamó Parc de Canyelles. Desde diciembre de 1996 lleva el nombre de Josep Maria Serra Martí (1927-1991), ingeniero y concejal. Fue teniente de alcalde de Urbanismo en los años en que la ciudad se preparaba para los Juegos.</p>
@@ -119,7 +119,7 @@
       <h2 class="limpio">Las fuentes, una a una</h2>
       <p>El nombre de cada una lleva a su ficha en el mapa.</p>
       <h3><a href="../?id=o-08-015">Homenatge a Manuel de Falla</a></h3>
-      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/falla.webp" alt="La Font Manuel de Falla, con la caja de acero sobre las columnas, en mayo de 2013." loading="lazy"><figcaption>La Font Manuel de Falla, con la caja de acero sobre las columnas, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:184_Font_Manuel_de_Falla,_parc_Josep_M._Serra_Mart%C3%AD.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/fuentes-de-canyelles/falla.webp" width="740" height="494" decoding="async" alt="La Font Manuel de Falla, con la caja de acero sobre las columnas, en mayo de 2013." loading="lazy"><figcaption>La Font Manuel de Falla, con la caja de acero sobre las columnas, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:184_Font_Manuel_de_Falla,_parc_Josep_M._Serra_Mart%C3%AD.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>Una gran caja de acero sobre columnas inclinadas, dentro de un estanque rectangular, en el Parc de Josep Maria Serra Martí, en Canyelles. El agua cae de ella en cascada, sube en surtidores y se vaporiza junto a unas grandes rocas. La proyectó el arquitecto Pedro Barragán y está dedicada al músico Manuel de Falla.</p>
       <p>Según Parcs i Jardins, tiene un juego de luz, agua y sonido que la convierte en una fuente mágica. El catálogo de arte público del Ajuntament cree que el nombre quiere emparentarla con la de Carles Buïgas, en Montjuïc.</p>
       <p>La piedra negra que sobresale del estanque tiene su historia, según el mismo catálogo. El escultor Ignasi Farreras la eligió para tallarla allí mismo, pero las obras del parque se retrasaron. El diseño no gustó a los vecinos, que querían algo más monumental. La piedra acabó dentro de la fuente, y Farreras hizo la bailaora «Alegrías», que está al lado.</p>

@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/avenida-maria-cristina/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/avenida-maria-cristina/portada.webp" srcset="../imagenes/avenida-maria-cristina/portada-1200.webp 1200w, ../imagenes/avenida-maria-cristina/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/avinguda-maria-cristina/" hreflang="ca" lang="ca">Català</a> · <a href="../en/maria-cristina-avenue/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/avenida-maria-cristina/portada.webp" alt="La Cascada III, a los pies del Palau Nacional."><figcaption>La Cascada III, a los pies del Palau Nacional. <a href="https://commons.wikimedia.org/wiki/File:Placa_de_les_Cascades_-_panoramio.jpg" target="_blank" rel="noopener">Foto: Mister No · CC BY 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/avenida-maria-cristina/portada.webp" srcset="../imagenes/avenida-maria-cristina/portada-1200.webp 1200w, ../imagenes/avenida-maria-cristina/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1062" fetchpriority="high" alt="La Cascada III, a los pies del Palau Nacional."><figcaption>La Cascada III, a los pies del Palau Nacional. <a href="https://commons.wikimedia.org/wiki/File:Placa_de_les_Cascades_-_panoramio.jpg" target="_blank" rel="noopener">Foto: Mister No · CC BY 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes de la avenida de la Reina Maria Cristina</h1>
       <p class="entrada">De la plaça d'Espanya al Palau Nacional de Montjuïc hay una línea recta de agua: una fuente monumental, 44 surtidores a los lados de una avenida, la Font Màgica y cuatro cascadas. Es el eje de la Exposición Internacional de 1929.</p>
@@ -86,7 +86,7 @@
       <p>La dictadura de Primo de Rivera lo apartó del proyecto. Según el Inventari del Patrimoni Arquitectònic, las fuentes y las cascadas se construyeron cuando dirigía las obras Pere Domènech i Roura.</p>
       <p>Del agua y de la luz se encargó el ingeniero Carles Buïgas. Su obra mayor es la Font Màgica, que está en el centro del eje y tiene su propia página en esta web: «La Font Màgica de Montjuïc».</p>
       <h2 class="limpio">Los 44 surtidores de la avenida</h2>
-      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/surtidores.webp" alt="Los surtidores de la avenida, con el Palau Nacional al fondo." loading="lazy"><figcaption>Los surtidores de la avenida, con el Palau Nacional al fondo. <a href="https://commons.wikimedia.org/wiki/File:Fuente_M%C3%A1gica_de_Montjuic,_Barcelona_-_panoramio_(1).jpg" target="_blank" rel="noopener">Foto: Nikolai Karaneschev · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/surtidores.webp" width="740" height="556" decoding="async" alt="Los surtidores de la avenida, con el Palau Nacional al fondo." loading="lazy"><figcaption>Los surtidores de la avenida, con el Palau Nacional al fondo. <a href="https://commons.wikimedia.org/wiki/File:Fuente_M%C3%A1gica_de_Montjuic,_Barcelona_-_panoramio_(1).jpg" target="_blank" rel="noopener">Foto: Nikolai Karaneschev · CC BY 3.0</a></figcaption></figure>
       <p>A cada lado de la avenida hay una fila de 22 estanques con surtidor: 44 en total. El inventario municipal los llama «Llac» y los numera del 1 al 22, desde la Font Màgica hacia la plaça d'Espanya.</p>
       <p>Los de un lado llevan en el nombre «Llobregat» y los del otro, «Besòs». No tiene que ver con los ríos: en Barcelona es costumbre orientarse por los dos ríos, el mar y la montaña, y así se distinguen dos fuentes iguales.</p>
       <p>En 1929 flanqueaban la avenida dos filas de columnas luminosas. Los surtidores iluminados de hoy las sustituyen; según la guía del Ajuntament, porque son más fáciles de mantener.</p>
@@ -94,7 +94,7 @@
       <p>No está claro quién diseñó las columnas. El catálogo de arte público del Ajuntament las cuenta entre las obras de Buïgas. Barcelofília dice que las ideó el ingeniero Marià Rubió i Bellver y las dibujó el paisajista Forestier.</p>
       <p>Los 44 surtidores, las cuatro cascadas y la Font Màgica se manejan juntos, a distancia, desde un centro de control que está en el edificio de La Pèrgola.</p>
       <h2 class="limpio">Las cuatro cascadas</h2>
-      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/columnes.webp" alt="La Cascada II, al pie de las Quatre Columnes." loading="lazy"><figcaption>La Cascada II, al pie de las Quatre Columnes. <a href="https://commons.wikimedia.org/wiki/File:MNAC_desde_la_Fuente_Magica_(9336199733).jpg" target="_blank" rel="noopener">Foto: Pablo Alejandro Araujo Granda · CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/columnes.webp" width="740" height="556" decoding="async" alt="La Cascada II, al pie de las Quatre Columnes." loading="lazy"><figcaption>La Cascada II, al pie de las Quatre Columnes. <a href="https://commons.wikimedia.org/wiki/File:MNAC_desde_la_Fuente_Magica_(9336199733).jpg" target="_blank" rel="noopener">Foto: Pablo Alejandro Araujo Granda · CC BY-SA 2.0</a></figcaption></figure>
       <p>Entre la avenida y el Palau Nacional el agua baja por cuatro cascadas, con escalinatas a los lados, balaustradas con jarrones y setos recortados. El inventario municipal las numera de abajo arriba.</p>
       <p>La I está en la escalinata que sube de la avenida a la Font Màgica. La II, justo detrás de la fuente, cae al pie de las Quatre Columnes. La III y la IV salvan la cuesta hasta el mirador del Palau Nacional.</p>
       <p>Según el Ajuntament, la cascada 4 dejó de funcionar en 1972 y la 3, en 1975. Las cuatro se rehabilitaron para los Juegos Olímpicos de 1992. Las cascadas 4, 2 y 1 volvieron a ponerse en marcha en 2014, 2015 y 2016.</p>
@@ -110,7 +110,7 @@
       <h2 class="limpio">Las fuentes, una a una</h2>
       <p>El nombre de cada una lleva a su ficha en el mapa.</p>
       <h3><a href="../?id=o-03-039">Font de la plaça d'Espanya</a></h3>
-      <figure class="lado estrecha"><img src="../imagenes/avenida-maria-cristina/espanya.webp" alt="La fuente de la plaça d'Espanya, de Josep Maria Jujol." loading="lazy"><figcaption>La fuente de la plaça d'Espanya, de Josep Maria Jujol. <a href="https://commons.wikimedia.org/wiki/File:Font_de_l'Exposici%C3%B3_de_1929_by_Josep_Maria_Jujol.jpg" target="_blank" rel="noopener">Foto: Yair Haklai · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/avenida-maria-cristina/espanya.webp" width="600" height="800" decoding="async" alt="La fuente de la plaça d'Espanya, de Josep Maria Jujol." loading="lazy"><figcaption>La fuente de la plaça d'Espanya, de Josep Maria Jujol. <a href="https://commons.wikimedia.org/wiki/File:Font_de_l'Exposici%C3%B3_de_1929_by_Josep_Maria_Jujol.jpg" target="_blank" rel="noopener">Foto: Yair Haklai · CC BY-SA 4.0</a></figcaption></figure>
       <p>La fuente monumental del centro de la plaça d'Espanya, que el inventario municipal llama «Font dels Tres Mars». La proyectó el arquitecto Josep Maria Jujol para la Exposición Internacional de 1929, con esculturas de Miquel Blay y de Miquel y Llucià Oslé.</p>
       <p>Jujol la pensó como un homenaje al agua. Tres grupos de mármol de Blay representan los ríos que van a los tres mares de la península. El Ebro va al Mediterráneo; el Tajo y el Guadalquivir, al Atlántico, y los ríos cortos del norte, al Cantábrico. En las esquinas hay tres grupos de bronce de los Oslé: la Abundancia, la Navegación y la Salud.</p>
       <p>Se acabó con la Exposición ya abierta. Según el catálogo de arte público del Ajuntament, el 19 de mayo de 1929 faltaba por colocar el grupo del Cantábrico, y el agua no corrió hasta el 29 de junio.</p>
@@ -121,7 +121,7 @@
       <p>A los lados de la escalinata hay dos relieves de piedra de Antoni Parera, de 1928-1929. Según el catálogo de arte público del Ajuntament, sus figuras representan el comercio, la navegación y la industria.</p>
       <p>Según el Ajuntament, las cuatro cascadas se rehabilitaron para los Juegos Olímpicos de 1992, y esta volvió a ponerse en marcha en 2016.</p>
       <h3><a href="../?id=o-03-042">Cascada II</a></h3>
-      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/o-03-042.webp" alt="Cascada II" loading="lazy"><figcaption>Cascada II <a href="https://commons.wikimedia.org/wiki/File:Placa_de_les_Cascades_-_panoramio_(2).jpg" target="_blank" rel="noopener">Foto: Mister No · CC BY 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/avenida-maria-cristina/o-03-042.webp" width="740" height="416" decoding="async" alt="Cascada II" loading="lazy"><figcaption>Cascada II <a href="https://commons.wikimedia.org/wiki/File:Placa_de_les_Cascades_-_panoramio_(2).jpg" target="_blank" rel="noopener">Foto: Mister No · CC BY 3.0</a></figcaption></figure>
       <p>La segunda de las cuatro cascadas del eje de la Exposición Internacional de 1929, justo detrás de la Font Màgica. El agua cae en tres saltos al pie de las Quatre Columnes, entre dos filas de copas de piedra.</p>
       <p>Las Quatre Columnes son de Josep Puig i Cadafalch, de 1919, y estaban donde hoy está la Font Màgica. Se derribaron en 1928, durante la dictadura de Primo de Rivera, y se reconstruyeron en 2010, a pocos metros de su sitio.</p>
       <p>Según el Ajuntament, las cuatro cascadas se rehabilitaron para los Juegos Olímpicos de 1992, y esta volvió a ponerse en marcha en 2015.</p>

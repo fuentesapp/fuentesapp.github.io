@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/parc-central-nou-barris/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/parc-central-nou-barris/portada.webp" srcset="../imagenes/parc-central-nou-barris/portada-1200.webp 1200w, ../imagenes/parc-central-nou-barris/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/parc-central-nou-barris/" hreflang="ca" lang="ca">Català</a> · <a href="../en/parc-central-nou-barris/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/parc-central-nou-barris/portada.webp" alt="Los surtidores de la Font Triangular, el lago del lado mar del parque, junto al passeig de Fabra i Puig."><figcaption>Los surtidores de la Font Triangular, el lago del lado mar del parque, junto al passeig de Fabra i Puig. <a href="https://commons.wikimedia.org/wiki/File:Central_Nou_Barris4.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/parc-central-nou-barris/portada.webp" srcset="../imagenes/parc-central-nou-barris/portada-1200.webp 1200w, ../imagenes/parc-central-nou-barris/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="Los surtidores de la Font Triangular, el lago del lado mar del parque, junto al passeig de Fabra i Puig."><figcaption>Los surtidores de la Font Triangular, el lago del lado mar del parque, junto al passeig de Fabra i Puig. <a href="https://commons.wikimedia.org/wiki/File:Central_Nou_Barris4.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes del Parc Central de Nou Barris</h1>
       <p class="entrada">El Parc Central de Nou Barris baja de la plaça de Karl Marx a la sede del distrito, que fue un manicomio. Lo proyectaron los arquitectos Andreu Arriola y Carme Fiol y se abrió entre 1999 y 2003. Tiene seis fuentes: dos lagos grandes, el lago del Fòrum Nord y tres estanques triangulares.</p>
@@ -94,7 +94,7 @@
       <p>Para hacer el parque se derribó en los años noventa el pequeño barrio de Can Carreras. Eran unas decenas de casitas, levantadas desde 1947 en los campos de la masía del mismo nombre.</p>
       <p>El parque tiene casi 17 hectáreas. Según el Ajuntament, es el segundo espacio verde de la ciudad por superficie. Tiene más de mil árboles y el palmeral más grande de Barcelona.</p>
       <h2 class="limpio">Triángulos, palmas y diapasones</h2>
-      <figure class="lado estrecha"><img src="../imagenes/parc-central-nou-barris/palmes.webp" alt="«Palma i Diapasó» sobre uno de los estanques triangulares, junto a la calle del Doctor Pi i Molist." loading="lazy"><figcaption>«Palma i Diapasó» sobre uno de los estanques triangulares, junto a la calle del Doctor Pi i Molist. <a href="https://commons.wikimedia.org/wiki/File:255_Elements_ornamentals_del_parc_central_de_Nou_Barris.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/parc-central-nou-barris/palmes.webp" width="600" height="800" decoding="async" alt="«Palma i Diapasó» sobre uno de los estanques triangulares, junto a la calle del Doctor Pi i Molist." loading="lazy"><figcaption>«Palma i Diapasó» sobre uno de los estanques triangulares, junto a la calle del Doctor Pi i Molist. <a href="https://commons.wikimedia.org/wiki/File:255_Elements_ornamentals_del_parc_central_de_Nou_Barris.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></figcaption></figure>
       <p>El parque salva el desnivel con una serie de terrazas, separadas por taludes y unidas por rampas. Sus autores lo llaman un parque cubista.</p>
       <p>El triángulo es su figura. Según Parcs i Jardins, la tienen los parterres, los vasos de las fuentes y las tarimas de madera sobre el agua. También los taludes, revestidos de cerámica.</p>
       <p>En las entradas y en los sitios principales hay grupos de piezas muy altas, de madera, que se curvan como tallos. Se llaman «Palma i Diapasó». De día dan sombra y de noche, luz.</p>
@@ -127,7 +127,7 @@
       <p>Es uno de los dos lagos que el parque tiene a un lado y a otro del paseo. El agua se recircula y se depura, y la fuente tiene iluminación.</p>
       <p>El triángulo es la figura del parque. Según Parcs i Jardins, la tienen los parterres, los vasos de las fuentes y las tarimas de madera sobre el agua.</p>
       <h3><a href="../?id=o-08-008">Llac del Fòrum Nord</a></h3>
-      <figure class="lado"><img src="../imagenes/parc-central-nou-barris/forum.webp" alt="El lago del Fòrum Nord, con uno de los grupos de «Palma i Diapasó»." loading="lazy"><figcaption>El lago del Fòrum Nord, con uno de los grupos de «Palma i Diapasó». <a href="https://commons.wikimedia.org/wiki/File:Central_Nou_Barris3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/parc-central-nou-barris/forum.webp" width="740" height="556" decoding="async" alt="El lago del Fòrum Nord, con uno de los grupos de «Palma i Diapasó»." loading="lazy"><figcaption>El lago del Fòrum Nord, con uno de los grupos de «Palma i Diapasó». <a href="https://commons.wikimedia.org/wiki/File:Central_Nou_Barris3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>El lago que rodea el edificio del Fòrum Nord de la Tecnologia, en el Parc Central de Nou Barris. Tiene un surtidor, y a su orilla se alza uno de los grupos de «palmes» de madera del parque.</p>
       <p>El Fòrum Nord queda detrás de la sede del distrito. Es la sede del Parc Tecnològic de Barcelona Activa, que reúne empresas tecnológicas en 10.000 metros cuadrados.</p>
       <p>Junto al lago hay desde octubre de 2019 un área de juegos con dos grandes ballenas, del estudio Queralt Suau. Según el catálogo de arte público del Ajuntament, se diseñó después de preguntar a 84 niños y niñas del barrio.</p>

@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/font-de-ceres/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/font-de-ceres/portada.webp" srcset="../imagenes/font-de-ceres/portada-1200.webp 1200w, ../imagenes/font-de-ceres/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/font-de-ceres/" hreflang="ca" lang="ca">Català</a> · <a href="../en/font-de-ceres/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/font-de-ceres/portada.webp" alt="La Font de Ceres, en la plaça de Sant Jordi de Montjuïc, en febrero de 2014."><figcaption>La Font de Ceres, en la plaça de Sant Jordi de Montjuïc, en febrero de 2014. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres%2C_Celdoni_Guix%C3%A0.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/font-de-ceres/portada.webp" srcset="../imagenes/font-de-ceres/portada-1200.webp 1200w, ../imagenes/font-de-ceres/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="La Font de Ceres, en la plaça de Sant Jordi de Montjuïc, en febrero de 2014."><figcaption>La Font de Ceres, en la plaça de Sant Jordi de Montjuïc, en febrero de 2014. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres%2C_Celdoni_Guix%C3%A0.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>La Font de Ceres</h1>
       <p class="entrada">En Montjuïc, cerca del Poble Espanyol, hay una fuente de piedra coronada por Ceres, la diosa romana de la agricultura. Es de 1830 y no se hizo para este sitio. Antes estuvo en el passeig de Gràcia y en una plaza del Poble-sec, que todavía lleva su nombre.</p>
@@ -88,7 +88,7 @@
       <p>Alrededor había campos de cultivo, y por eso se eligió a Ceres. La gente la llamaba «el Sortidor», por el agua que salía de los delfines.</p>
       <p>La Gran Enciclopèdia Catalana fecha la obra en 1825, cinco años antes de la inauguración.</p>
       <h2 class="limpio">Celdoni Guixà</h2>
-      <figure class="lado"><img src="../imagenes/font-de-ceres/diosa.webp" alt="Ceres en lo alto de la columna, al anochecer, en febrero de 2016." loading="lazy"><figcaption>Ceres en lo alto de la columna, al anochecer, en febrero de 2016. <a href="https://commons.wikimedia.org/wiki/File:217_Font_de_Ceres,_de_Celdoni_Guix%C3%A0,_pl._Sant_Jordi_(Barcelona).jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/font-de-ceres/diosa.webp" width="740" height="556" decoding="async" alt="Ceres en lo alto de la columna, al anochecer, en febrero de 2016." loading="lazy"><figcaption>Ceres en lo alto de la columna, al anochecer, en febrero de 2016. <a href="https://commons.wikimedia.org/wiki/File:217_Font_de_Ceres,_de_Celdoni_Guix%C3%A0,_pl._Sant_Jordi_(Barcelona).jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>Celdoni Guixà i Alsina nació en Igualada en 1787 y murió allí en 1848. Se formó en la escuela de la Llotja, en Barcelona, con el escultor Salvador Gurri.</p>
       <p>Según el Inventari, eso explica el aire académico de la escultura.</p>
       <p>Según la Gran Enciclopèdia Catalana, colaboró en los relieves de los Porxos d'en Xifré. También hizo obras para Santa Maria del Mar, Montserrat y Tàrrega, y fue profesor de grabado en la Llotja.</p>
@@ -97,26 +97,26 @@
       <p>Protestó porque el monumento le estorbaba para bombardear. Según el catálogo de arte público del Ajuntament, el traslado se aprobó en noviembre de 1872.</p>
       <p>betevé lo cuenta de otro modo: los militares la quitaron ya en 1870, para reprimir mejor la revuelta.</p>
       <h2 class="limpio">El Sortidor del Poble-sec</h2>
-      <figure class="lado"><img src="../imagenes/font-de-ceres/sortidor-1900.webp" alt="La plaça de Blasco de Garay, con la fuente en el centro, el 22 de octubre de 1900." loading="lazy"><figcaption>La plaça de Blasco de Garay, con la fuente en el centro, el 22 de octubre de 1900. <a href="https://commons.wikimedia.org/wiki/File:La_pla%C3%A7a_Blasco_de_Garay_amb_una_font_al_centre_,_una_dona_i_dos_gossos_en_primer_terme_i_m%C3%A9s_gent_al_fons.jpeg" target="_blank" rel="noopener">Foto: Frederic Bordas Altarriba · dominio público</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/font-de-ceres/sortidor-1900.webp" width="480" height="482" decoding="async" alt="La plaça de Blasco de Garay, con la fuente en el centro, el 22 de octubre de 1900." loading="lazy"><figcaption>La plaça de Blasco de Garay, con la fuente en el centro, el 22 de octubre de 1900. <a href="https://commons.wikimedia.org/wiki/File:La_pla%C3%A7a_Blasco_de_Garay_amb_una_font_al_centre_,_una_dona_i_dos_gossos_en_primer_terme_i_m%C3%A9s_gent_al_fons.jpeg" target="_blank" rel="noopener">Foto: Frederic Bordas Altarriba · dominio público</a></figcaption></figure>
       <p>El Poble-sec era entonces un barrio nuevo. La plaça de Blasco de Garay, empezada en 1869, tenía que ser su centro.</p>
       <p>La fuente se inauguró allí el 14 de mayo de 1874, con la plaza todavía sin acabar. Hubo fiesta: un entoldado con baile y cohetes. El mismo día se estrenaron otras dos fuentes públicas.</p>
       <p>La llenaron con agua de Dosrius y pusieron dos grifos en el estanque, para que los vecinos llenaran sus cubos. Al barrio le faltaba agua, como dice su nombre.</p>
       <p>Quedaba grande para una plaza pequeña. Según betevé, mojaba a los que pasaban, y corrían rumores de niños que se habían caído dentro.</p>
       <p>También aquí la llamaron «el Sortidor». Estuvo en la plaza más de cuarenta años.</p>
       <h2 class="limpio">A Montjuïc</h2>
-      <figure class="lado"><img src="../imagenes/font-de-ceres/montjuic-1918.webp" alt="La fuente en Montjuïc, en una fotografía de Josep Salvany fechada en 1918." loading="lazy"><figcaption>La fuente en Montjuïc, en una fotografía de Josep Salvany fechada en 1918. <a href="https://commons.wikimedia.org/wiki/File:Font_a_la_pla%C3%A7a_de_les_Arts_de_Montju%C3%AFc.jpeg" target="_blank" rel="noopener">Foto: Josep Salvany i Blanch · dominio público</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/font-de-ceres/montjuic-1918.webp" width="480" height="440" decoding="async" alt="La fuente en Montjuïc, en una fotografía de Josep Salvany fechada en 1918." loading="lazy"><figcaption>La fuente en Montjuïc, en una fotografía de Josep Salvany fechada en 1918. <a href="https://commons.wikimedia.org/wiki/File:Font_a_la_pla%C3%A7a_de_les_Arts_de_Montju%C3%AFc.jpeg" target="_blank" rel="noopener">Foto: Josep Salvany i Blanch · dominio público</a></figcaption></figure>
       <p>Cuando se ajardinó Montjuïc, la fuente subió a la montaña. La pusieron en una plaza grande que se estaba haciendo de cara al río Llobregat.</p>
       <p>Sobre el año no hay acuerdo. La crónica del catálogo de arte público dice 1917; su ficha y el Inventari, 1918.</p>
       <p>betevé lo relaciona con el proyecto de la Exposición de 1929, con el que se empezó a urbanizar la montaña.</p>
       <p>Es la plaça de Sant Jordi, también llamada Mirador del Llobregat. La fuente tiene de vecino al «Sant Jordi» de Josep Llimona.</p>
       <h2 class="limpio">La plaza que se quedó con el nombre</h2>
-      <figure class="lado"><img src="../imagenes/font-de-ceres/placa-del-sortidor.webp" alt="La plaça del Sortidor, con su fuente de hierro, en enero de 2023." loading="lazy"><figcaption>La plaça del Sortidor, con su fuente de hierro, en enero de 2023. <a href="https://commons.wikimedia.org/wiki/File:771_Pla%C3%A7a_del_Sortidor_(Barcelona).jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/font-de-ceres/placa-del-sortidor.webp" width="740" height="556" decoding="async" alt="La plaça del Sortidor, con su fuente de hierro, en enero de 2023." loading="lazy"><figcaption>La plaça del Sortidor, con su fuente de hierro, en enero de 2023. <a href="https://commons.wikimedia.org/wiki/File:771_Pla%C3%A7a_del_Sortidor_(Barcelona).jpg" target="_blank" rel="noopener">Foto: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>El Poble-sec no la olvidó. Según betevé, nadie llamaba a la plaza por su nombre oficial: seguía siendo la del Sortidor.</p>
       <p>En 1982, unos vecinos pidieron que la fuente volviera o que, al menos, la plaza se llamara así. La fuente no volvió.</p>
       <p>El nombre sí: el Ajuntament aprobó el de plaça del Sortidor el 24 de julio de 1992.</p>
       <p>En la plaza hay hoy una fuente de hierro como la de Canaletes. Según betevé, estaba en el centro y pasó a un lado cuando se hizo el aparcamiento subterráneo.</p>
       <h2 class="limpio">Cómo es</h2>
-      <figure class="lado"><img src="../imagenes/font-de-ceres/delfines.webp" alt="Los delfines del pie de la columna, en 2011." loading="lazy"><figcaption>Los delfines del pie de la columna, en 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres_-_peixos.jpg" target="_blank" rel="noopener">Foto: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/font-de-ceres/delfines.webp" width="740" height="620" decoding="async" alt="Los delfines del pie de la columna, en 2011." loading="lazy"><figcaption>Los delfines del pie de la columna, en 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres_-_peixos.jpg" target="_blank" rel="noopener">Foto: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>Es de piedra de Montjuïc. Abajo hay un estanque redondo con surtidores, de 14,70 metros de diámetro.</p>
       <p>En el borde del estanque se apoyan unos animales fantásticos, que echan agua por la boca.</p>
       <p>En el centro se levanta una columna, con el fuste decorado con motivos vegetales. Al pie tiene cuatro delfines, y arriba, un capitel en forma de concha invertida.</p>

@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/parc-del-clot/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/parc-del-clot/portada.webp" srcset="../imagenes/parc-del-clot/portada-1200.webp 1200w, ../imagenes/parc-del-clot/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/parc-del-clot/" hreflang="ca" lang="ca">Català</a> · <a href="../en/parc-del-clot/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/parc-del-clot/portada.webp" alt="Los arcos de los antiguos talleres del tren, dentro del lago del Parc del Clot, en mayo de 2012."><figcaption>Los arcos de los antiguos talleres del tren, dentro del lago del Parc del Clot, en mayo de 2012. <a href="https://commons.wikimedia.org/wiki/File:Plaza_de_clot_-_panoramio.jpg" target="_blank" rel="noopener">Foto: Gerardo nuñez · CC BY 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/parc-del-clot/portada.webp" srcset="../imagenes/parc-del-clot/portada-1200.webp 1200w, ../imagenes/parc-del-clot/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="Los arcos de los antiguos talleres del tren, dentro del lago del Parc del Clot, en mayo de 2012."><figcaption>Los arcos de los antiguos talleres del tren, dentro del lago del Parc del Clot, en mayo de 2012. <a href="https://commons.wikimedia.org/wiki/File:Plaza_de_clot_-_panoramio.jpg" target="_blank" rel="noopener">Foto: Gerardo nuñez · CC BY 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes del Parc del Clot</h1>
       <p class="entrada">El Parc del Clot ocupa el sitio de los talleres donde se reparaban los trenes. Se inauguró en 1986 y conserva muros, arcos y una chimenea de aquellas instalaciones. Tiene dos fuentes: una cascada de bronce del escultor estadounidense Bryan Hunt y una hilera de arcos de la que cae el agua a un lago.</p>
@@ -94,7 +94,7 @@
       <p>Helman se comprometió en una cena a la que asistieron Corberó y Bryan Hunt. Cada artista cobraría 20.000 dólares, un precio simbólico.</p>
       <p>Hunt eligió para su obra el pabellón de arcos de los antiguos talleres del Clot.</p>
       <h2 class="limpio">«Rites of Spring»</h2>
-      <figure class="lado"><img src="../imagenes/parc-del-clot/templete.webp" alt="«Rites of Spring», bajo los arcos de ladrillo y las columnas de hierro, en 2013." loading="lazy"><figcaption>«Rites of Spring», bajo los arcos de ladrillo y las columnas de hierro, en 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_Clot3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/parc-del-clot/templete.webp" width="740" height="556" decoding="async" alt="«Rites of Spring», bajo los arcos de ladrillo y las columnas de hierro, en 2013." loading="lazy"><figcaption>«Rites of Spring», bajo los arcos de ladrillo y las columnas de hierro, en 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_Clot3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>La escultura es una cascada de bronce que parece congelada. Mide 4,25 metros y tiene tres colores de bronce, cada uno con su pátina. Está dentro de un estanque.</p>
       <p>El templete que la rodea es de arcos de ladrillo y columnas de hierro. Era parte de una nave de los talleres.</p>
       <p>El título es el de «La consagración de la primavera», el ballet de Stravinski. En inglés, «spring» es primavera y también manantial.</p>
@@ -107,7 +107,7 @@
       <h2 class="limpio">Las fuentes, una a una</h2>
       <p>El nombre de cada una lleva a su ficha en el mapa.</p>
       <h3><a href="../?id=o-10-015">Ritus de Primavera</a></h3>
-      <figure class="lado estrecha"><img src="../imagenes/parc-del-clot/hunt.webp" alt="La cascada de bronce de Bryan Hunt, en su estanque, en 2013." loading="lazy"><figcaption>La cascada de bronce de Bryan Hunt, en su estanque, en 2013. <a href="https://commons.wikimedia.org/wiki/File:Rites_of_Spring.jpg" target="_blank" rel="noopener">Foto: Herodotptlomeu · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../imagenes/parc-del-clot/hunt.webp" width="600" height="800" decoding="async" alt="La cascada de bronce de Bryan Hunt, en su estanque, en 2013." loading="lazy"><figcaption>La cascada de bronce de Bryan Hunt, en su estanque, en 2013. <a href="https://commons.wikimedia.org/wiki/File:Rites_of_Spring.jpg" target="_blank" rel="noopener">Foto: Herodotptlomeu · CC BY-SA 3.0</a></figcaption></figure>
       <p>«Rites of Spring» es una escultura del estadounidense Bryan Hunt, de 1986: una cascada de bronce que parece congelada, dentro de un estanque. Está en el Parc del Clot, en un templete de arcos de ladrillo y columnas de hierro de los antiguos talleres del tren.</p>
       <p>Mide 4,25 metros y tiene tres colores de bronce, cada uno con su pátina. Se inauguró con el parque el 8 de noviembre de 1986.</p>
       <p>El título es el de «La consagración de la primavera», el ballet de Stravinski. En inglés, «spring» es primavera y también manantial.</p>

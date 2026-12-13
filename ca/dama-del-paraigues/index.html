@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,17 +71,17 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/dama-del-paraigues/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/dama-del-paraigues/portada.webp" srcset="../../imagenes/dama-del-paraigues/portada-1200.webp 1200w, ../../imagenes/dama-del-paraigues/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Mapa</a> · <a href="../../ca/histories/">Històries</a> · <a href="../../dama-del-paraigues/" hreflang="es" lang="es">Castellano</a> · <a href="../../en/lady-with-the-umbrella/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/dama-del-paraigues/portada.webp" alt="La font de la Dama del Paraigües, dins del Zoo, el setembre del 2009."><figcaption>La font de la Dama del Paraigües, dins del Zoo, el setembre del 2009. <a href="https://commons.wikimedia.org/wiki/File:Barcelona-Zoo-Fuente_de_la_dama_del_paraguas_(Joan_roig_y_Sol%C3%A9,_1885)_(I).jpg" target="_blank" rel="noopener">Foto: Javi Guerra Hernando · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/dama-del-paraigues/portada.webp" srcset="../../imagenes/dama-del-paraigues/portada-1200.webp 1200w, ../../imagenes/dama-del-paraigues/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="La font de la Dama del Paraigües, dins del Zoo, el setembre del 2009."><figcaption>La font de la Dama del Paraigües, dins del Zoo, el setembre del 2009. <a href="https://commons.wikimedia.org/wiki/File:Barcelona-Zoo-Fuente_de_la_dama_del_paraguas_(Joan_roig_y_Sol%C3%A9,_1885)_(I).jpg" target="_blank" rel="noopener">Foto: Javi Guerra Hernando · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>La Dama del Paraigües</h1>
       <p class="entrada">Una noia de marbre, vestida a la moda del 1884, treu la mà de sota el paraigua per veure si encara plou. És dalt d'una font del Parc de la Ciutadella que avui queda dins del Zoo. La va esculpir Joan Roig i Solé, i és una de les estàtues més conegudes de Barcelona.</p>
       <p><a class="boton" href="../../?id=o-01-009">Veure-la al mapa</a></p>
       <h2 class="limpio">La font i la dama</h2>
-      <figure class="lado estrecha"><img src="../../imagenes/dama-del-paraigues/dama.webp" alt="La dama, el setembre del 2007." loading="lazy"><figcaption>La dama, el setembre del 2007. <a href="https://commons.wikimedia.org/wiki/File:Font_de_la_Dama_del_Paraigua_(Barcelona)_-_1.jpg" target="_blank" rel="noopener">Foto: ferran pestaña · CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="lado estrecha"><img src="../../imagenes/dama-del-paraigues/dama.webp" width="600" height="896" decoding="async" alt="La dama, el setembre del 2007." loading="lazy"><figcaption>La dama, el setembre del 2007. <a href="https://commons.wikimedia.org/wiki/File:Font_de_la_Dama_del_Paraigua_(Barcelona)_-_1.jpg" target="_blank" rel="noopener">Foto: ferran pestaña · CC BY-SA 2.0</a></figcaption></figure>
       <p>La font la va dissenyar Josep Fontserè, l'autor del parc. És al centre d'un estany rodó: una base de rocalla i, al damunt, una columna de pedra amb els plats l'un sobre l'altre. Segons el catàleg d'art públic de l'Ajuntament, el conjunt fa 9,73 metres d'alçària, i l'estany, 29,50 de diàmetre.</p>
       <p>La dama porta un vestit de carrer de coll tancat, botonat al davant, amb polissó i una faldilla plena de plecs. Amb la mà esquerra aguanta el paraigua; amb la dreta comprova si plou.</p>
       <p>No és un paraigua qualsevol, sinó un «antucà», del francès «en tout cas»: un de senzill, que servia tant per a la pluja com per al sol. Segons el catàleg municipal i l'inventari de la Generalitat, és de tela, i l'aigua cau per les puntes de les barnilles.</p>
@@ -98,7 +98,7 @@
       <p>Segons el catàleg d'art públic, el que molestava no era la figura en si. Es pensava que una senyoreta de carrer era poca cosa per a la grandiositat del parc, i que no lligava amb les altres escultures.</p>
       <p>Va passar el contrari. L'estàtua es va fer popular de seguida i va acabar sent un símbol de Barcelona. Segons el catàleg, la distribuïdora de cinema Barcino Films la va fer servir de caràtula, i l'alcalde Porcioles en regalava reproduccions petites en les ocasions assenyalades.</p>
       <h2 class="limpio">Dins del Zoo</h2>
-      <figure class="lado"><img src="../../imagenes/dama-del-paraigues/1924.webp" alt="La font en una fotografia de Josep Salvany datada el 1924." loading="lazy"><figcaption>La font en una fotografia de Josep Salvany datada el 1924. <a href="https://commons.wikimedia.org/wiki/File:Escultura_de_la_dona_amb_el_paraigua_a_una_font_del_Parc_de_la_Ciutadella_de_Barcelona.jpg" target="_blank" rel="noopener">Foto: Josep Salvany i Blanch · domini públic</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/dama-del-paraigues/1924.webp" width="500" height="494" decoding="async" alt="La font en una fotografia de Josep Salvany datada el 1924." loading="lazy"><figcaption>La font en una fotografia de Josep Salvany datada el 1924. <a href="https://commons.wikimedia.org/wiki/File:Escultura_de_la_dona_amb_el_paraigua_a_una_font_del_Parc_de_la_Ciutadella_de_Barcelona.jpg" target="_blank" rel="noopener">Foto: Josep Salvany i Blanch · domini públic</a></figcaption></figure>
       <p>El Zoo va obrir el 1892 i ocupa la part sud del parc. El 1956 se'n va aprovar la reforma i l'ampliació, amb Antoni Jonch al capdavant. Segons el catàleg d'art públic, en ampliar-se el recinte, el 1957, la font va quedar a dins.</p>
       <p>L'inventari de la Generalitat ho data molt més tard, en una ampliació del 2014 i el 2015. Però un itinerari de la Universitat de Barcelona publicat el 2002 ja la situava en una placeta dins del Zoo.</p>
       <p>Per veure-la cal pagar l'entrada. El juliol del 2021 el Zoo va obrir davant de la font un restaurant que porta el seu nom, La Dama.</p>

@@ -38,6 +38,7 @@ export function cambiarConsentimiento() {
 export function colocarEscudo() {
   const estilo = '.ft-container { left: 10px !important; bottom: var(--escudo-abajo, 104px) !important;' +
     ' visibility: var(--escudo-visibilidad, visible) !important; }';
+  let anfitrion = null;
   const colocar = () => {
     let colocado = false;
     for (const elemento of document.body.children) {
@@ -49,6 +50,7 @@ export function colocarEscudo() {
         hoja.textContent = estilo;
         sombra.append(hoja);
       }
+      anfitrion = elemento;
       colocado = true;
     }
     return colocado;
@@ -56,6 +58,7 @@ export function colocarEscudo() {
   let reloj = null;
   let intentos = 0;
   const vigilar = () => {
+    if (anfitrion && anfitrion.isConnected) return;
     intentos = 0;
     if (reloj !== null) return;
     reloj = setInterval(() => {

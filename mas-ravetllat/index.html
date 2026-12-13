@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/mas-ravetllat/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/mas-ravetllat/portada.webp" srcset="../imagenes/mas-ravetllat/portada-1200.webp 1200w, ../imagenes/mas-ravetllat/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/mas-ravetllat/" hreflang="ca" lang="ca">Català</a> · <a href="../en/mas-ravetllat/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/mas-ravetllat/portada.webp" alt="La Font del Templet, con la Venus de Fréjus, en diciembre de 2019."><figcaption>La Font del Templet, con la Venus de Fréjus, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_08.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/mas-ravetllat/portada.webp" srcset="../imagenes/mas-ravetllat/portada-1200.webp 1200w, ../imagenes/mas-ravetllat/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1196" fetchpriority="high" alt="La Font del Templet, con la Venus de Fréjus, en diciembre de 2019."><figcaption>La Font del Templet, con la Venus de Fréjus, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_08.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes del Mas Ravetllat</h1>
       <p class="entrada">En el Guinardó, cerca del Hospital de Sant Pau, hay un jardín de 1930 que hasta hace poco solo se veía desde la calle. Era el de un laboratorio que hacía medicamentos con sangre de caballo. Desde diciembre de 2019 es un parque público, con siete fuentes: una Venus en su templete, un angelito, un banco de leones alados y cuatro balsas.</p>
@@ -100,7 +100,7 @@
       <p>Durante las obras apareció una fuente más, novecentista, que también se restauró.</p>
       <p>Según el Ajuntament, el parque es una pieza clave del corredor verde que ha de unir el Parc de la Ciutadella con Collserola.</p>
       <h2 class="limpio">Las balsas</h2>
-      <figure class="lado"><img src="../imagenes/mas-ravetllat/bassa.webp" alt="Nenúfares en una de las balsas, en agosto de 2020." loading="lazy"><figcaption>Nenúfares en una de las balsas, en agosto de 2020. <a href="https://commons.wikimedia.org/wiki/File:Lotus_flowers_and_other_plants_Pond_with_natural_substrates_P8290007_(50285501296).jpg" target="_blank" rel="noopener">Foto: Teresa Grau Ros from Barcelona · CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/mas-ravetllat/bassa.webp" width="740" height="556" decoding="async" alt="Nenúfares en una de las balsas, en agosto de 2020." loading="lazy"><figcaption>Nenúfares en una de las balsas, en agosto de 2020. <a href="https://commons.wikimedia.org/wiki/File:Lotus_flowers_and_other_plants_Pond_with_natural_substrates_P8290007_(50285501296).jpg" target="_blank" rel="noopener">Foto: Teresa Grau Ros from Barcelona · CC BY-SA 2.0</a></figcaption></figure>
       <p>Según el Ajuntament, al hacer el parque se naturalizaron las cuatro balsas originales del jardín y se hicieron dos nuevas. El inventario municipal de fuentes cuenta cuatro.</p>
       <p>Las naturalizadas se cuidan sin productos químicos, para que vivan en ellas plantas y animales. Todas funcionan con un mismo circuito, que hace recircular el agua.</p>
       <p>El Ajuntament espera que atraigan anfibios, aves e invertebrados de agua, como las libélulas.</p>
@@ -116,12 +116,12 @@
       <p>El agua sale de una cabeza de león, a los pies de la diosa, y cae a un estanque pequeño. En el frontón hay una concha, el emblema de Venus. Según el mismo catálogo, la diosa lleva en la mano izquierda la manzana del juicio de Paris.</p>
       <p>El dibujo de Florensa está firmado en 1930. La fuente se restauró para abrir el jardín como parque, en diciembre de 2019. En el inventario municipal de fuentes figura como «Font del Templet».</p>
       <h3><a href="../?id=o-07-048">Font Octogonal</a></h3>
-      <figure class="lado"><img src="../imagenes/mas-ravetllat/octogonal.webp" alt="La Font Octogonal, con el angelito del pez, en diciembre de 2019." loading="lazy"><figcaption>La Font Octogonal, con el angelito del pez, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_10.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/mas-ravetllat/octogonal.webp" width="740" height="556" decoding="async" alt="La Font Octogonal, con el angelito del pez, en diciembre de 2019." loading="lazy"><figcaption>La Font Octogonal, con el angelito del pez, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_10.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>Una fuente de terracota en medio de un estanque de ocho lados, con el borde de ladrillo y el fondo de azulejos verdes. Está en los Jardins del Doctor Pla i Armengol, delante de la fachada de la casa que mira al mar.</p>
       <p>En una foto de diciembre de 2019 la remata un angelito desnudo, abrazado a un pez. Según el catálogo de arte público del Ajuntament, es copia de una obra de Andrea del Verrocchio. La misma figura abría el catálogo de esculturas de jardín de los talleres Lena.</p>
       <p>Según el mismo catálogo, es de cuando se hizo la casa, hacia 1930, o poco posterior. Se restauró para abrir el jardín como parque, en diciembre de 2019.</p>
       <h3><a href="../?id=o-07-049">Font de la Bancada</a></h3>
-      <figure class="lado"><img src="../imagenes/mas-ravetllat/bancada.webp" alt="El banco de los leones alados, con el monolito del doctor Pla, en diciembre de 2019." loading="lazy"><figcaption>El banco de los leones alados, con el monolito del doctor Pla, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_09.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/mas-ravetllat/bancada.webp" width="740" height="514" decoding="async" alt="El banco de los leones alados, con el monolito del doctor Pla, en diciembre de 2019." loading="lazy"><figcaption>El banco de los leones alados, con el monolito del doctor Pla, en diciembre de 2019. <a href="https://commons.wikimedia.org/wiki/File:Jardins_del_Doctor_Pla_i_Armengol_09.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></figcaption></figure>
       <p>Una pila rectangular, a ras de suelo, delante de un banco semicircular de terracota con leones alados. Está en los Jardins del Doctor Pla i Armengol, cerca de la Font Octogonal. El banco, la «bancada», le da el nombre.</p>
       <p>En el centro del banco hay un monolito con una placa de bronce: el retrato del doctor Ramon Pla i Armengol. Según el catálogo de arte público del Ajuntament, antes fue un monumento a su socio, el veterinario Joaquim Ravetllat, muerto en 1923. Tenía un medallón con su retrato y, encima, una jarra de terracota.</p>
       <p>El catálogo cree que el cambio se hizo al morir el doctor Pla. La placa da 1956 como año de su muerte; el panel informativo que hay al lado, 1958.</p>

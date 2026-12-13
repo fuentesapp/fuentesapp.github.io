@@ -24,9 +24,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fuentes BCN">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
-        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../../maplibre-gl-5.24.1.css">
   <link rel="stylesheet" href="../../../estilo.css">
+  <link rel="modulepreload" href="../../../js/app.js">
+  <link rel="modulepreload" href="../../../js/textos.js">
+  <link rel="modulepreload" href="../../../js/buscador.js">
+  <link rel="modulepreload" href="../../../js/iconos.js">
+  <link rel="modulepreload" href="../../../js/marcadores.js">
+  <link rel="modulepreload" href="../../../js/publicidad.js">
+  <link rel="modulepreload" href="../../../js/invitacion.js">
+  <link rel="modulepreload" href="../../../js/fuentes.js">
+  <link rel="preload" href="../../../fuentes.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../../mapa/claro.json" as="fetch" crossorigin>
+  <link rel="preload" href="../../../textos/ca.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <meta name="google-adsense-account" content="ca-pub-4511734722878254">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254"
           crossorigin="anonymous"></script>
@@ -48,7 +59,7 @@
     <section class="panel" id="panel" hidden></section>
     <section class="ficha ampliada con-fotos" id="ficha">
       <article class="estatica">
-        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../../fotos/libre_b-04-072_1.webp" alt="Foto de Font Gaudí. Font d'Hércules" decoding="async"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d'H%C3%A8rcules.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></div></div></div>
+        <div class="carrusel"><div class="marco"><div class="fotos"><div class="foto"><img src="../../../fotos/libre_b-04-072_1.webp" alt="Foto de Font Gaudí. Font d'Hércules" decoding="async" fetchpriority="high"></div></div></div><div class="pie-foto"><div class="credito"><a href="https://commons.wikimedia.org/wiki/File:Gaud%C3%AD_-_Font_d'H%C3%A8rcules.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 4.0</a></div></div></div>
         <div class="cabecera"><span class="insignia grande" style="--color: #7b1fa2"><svg viewBox="0 0 24 24" class="icono" aria-hidden="true"><path d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z M12,9.6L13.12,12.66L16.38,12.78L13.81,14.79L14.7,17.92L12,16.1L9.3,17.92L10.19,14.79L7.62,12.78L10.88,12.66Z"/></svg></span><div><h1>Font Gaudí. Font d'Hércules</h1><p class="suave">Font de beure singular · FB 04-072</p></div></div>
         <section class="texto-ficha historia"><div class="texto-cabecera"><h2>Història</h2></div><div class="texto-cuerpo"><p>Una font d'Antoni Gaudí, del 1884, amb un broc en forma de drac. Va estar perduda entre canyes de bambú fins al 1983.</p><p>És de pedra i ferro forjat: un banc, el drac i l'escut de les quatre barres. Representa Hèrcules i el drac Ladó. El bust original va aparèixer el 2021 en un magatzem.</p><p>És bé cultural d'interès local.</p><p class="referencias">Referències: <a href="http://w10.bcn.cat/APPS/gmocataleg_monum/FitxaMonumentAc.do?idioma=CA&amp;codiMonumIntern=704" target="_blank" rel="noopener">Art Públic</a> · <a href="https://ajuntament.barcelona.cat/informaciourbanistica/cerca/ca/fitxa/2050/--/--/cp/" target="_blank" rel="noopener">Catàleg de Patrimoni</a> · <a href="https://www.ara.cat/cultura/apareix-als-magatzems-bust-perdut-font-gaudi_1_4180530.html" target="_blank" rel="noopener">Ara</a></p></div></section>
         <div class="dato"><svg viewBox="0 0 960 960" class="icono" aria-hidden="true"><path d="M480,853Q466,853 452,848Q438,843 427,833Q362,773 312,716Q262,659 228.5,605.5Q195,552 177.5,502.5Q160,453 160,408Q160,258 256.5,169Q353,80 480,80Q607,80 703.5,169Q800,258 800,408Q800,453 782.5,502.5Q765,552 731.5,605.5Q698,659 648,716Q598,773 533,833Q522,843 508,848Q494,853 480,853ZM480,480Q513,480 536.5,456.5Q560,433 560,400Q560,367 536.5,343.5Q513,320 480,320Q447,320 423.5,343.5Q400,367 400,400Q400,433 423.5,456.5Q447,480 480,480Z"/></svg><div><p>Parc Pedralbes, 28-32</p><p>Pedralbes · Les Corts</p></div></div>

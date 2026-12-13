@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -81,11 +81,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../../imagenes/parc-de-la-pegaso/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../../imagenes/parc-de-la-pegaso/portada.webp" srcset="../../../imagenes/parc-de-la-pegaso/portada-1200.webp 1200w, ../../../imagenes/parc-de-la-pegaso/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../../">Mapa</a> · <a href="../../../ca/histories/">Històries</a> · <a href="../../../distritos/sant-andreu/" hreflang="es" lang="es">Castellano</a> · <a href="../../../en/districts/sant-andreu/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../../imagenes/parc-de-la-pegaso/portada.webp" alt="El llac del parc, amb un dels seus brolladors, el novembre del 2013."><figcaption>El llac del parc, amb un dels seus brolladors, el novembre del 2013. <a href="https://commons.wikimedia.org/wiki/File:Pegaso3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../../imagenes/parc-de-la-pegaso/portada.webp" srcset="../../../imagenes/parc-de-la-pegaso/portada-1200.webp 1200w, ../../../imagenes/parc-de-la-pegaso/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="El llac del parc, amb un dels seus brolladors, el novembre del 2013."><figcaption>El llac del parc, amb un dels seus brolladors, el novembre del 2013. <a href="https://commons.wikimedia.org/wiki/File:Pegaso3.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Fonts de Sant Andreu</h1>
       <p class="entrada">A Sant Andreu, diverses fonts són on hi havia fàbriques: la dels camions Pegaso, La Maquinista i la de fils Fabra i Coats. A Can Fabra, la Font Cibernètica, del 1995, és una font musical governada per ordinador. Als jardins de la Casa Bloc, els habitatges obrers que va projectar el GATCPAC durant la República, hi ha una cascada i un estany.</p>

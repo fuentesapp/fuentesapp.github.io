@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/jardins-de-verdaguer/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/jardins-de-verdaguer/portada.webp" srcset="../imagenes/jardins-de-verdaguer/portada-1200.webp 1200w, ../imagenes/jardins-de-verdaguer/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/jardins-de-verdaguer/" hreflang="ca" lang="ca">Català</a> · <a href="../en/jardins-de-verdaguer/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/jardins-de-verdaguer/portada.webp" alt="La escalinata de las pilas de plantas acuáticas, vista desde arriba, en noviembre de 2012."><figcaption>La escalinata de las pilas de plantas acuáticas, vista desde arriba, en noviembre de 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_al_parc_de_Montjuic.JPG" target="_blank" rel="noopener">Foto: Lcfcaf · CC BY-SA 3.0 es</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/jardins-de-verdaguer/portada.webp" srcset="../imagenes/jardins-de-verdaguer/portada-1200.webp 1200w, ../imagenes/jardins-de-verdaguer/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1066" fetchpriority="high" alt="La escalinata de las pilas de plantas acuáticas, vista desde arriba, en noviembre de 2012."><figcaption>La escalinata de las pilas de plantas acuáticas, vista desde arriba, en noviembre de 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_al_parc_de_Montjuic.JPG" target="_blank" rel="noopener">Foto: Lcfcaf · CC BY-SA 3.0 es</a></figcaption></figure>
     <div class="cuerpo">
       <h1>Las fuentes de los Jardins de Mossèn Cinto Verdaguer</h1>
       <p class="entrada">Al pie del castillo de Montjuïc, sobre una antigua cantera, hay un jardín dedicado a las plantas de bulbo y a las acuáticas. Arriba tiene un estanque con rocalla y una escalinata con una treintena de pilas de nenúfares. Abajo, un lago entre el césped.</p>
@@ -86,7 +86,7 @@
       <p>Los proyectó el arquitecto Joaquim M. Casamor, con el jardinero Joan Pañella, sobre una antigua cantera al pie del castillo. Ocupan 4,3 hectáreas.</p>
       <p>Según el catálogo de arte público del Ajuntament, siguen el modelo del jardín inglés: un lago sinuoso, pocos grupos de árboles y un césped que lo une todo.</p>
       <h2 class="limpio">Bulbos y plantas de agua</h2>
-      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/agapantos.webp" alt="El lago, con agapantos en flor en la orilla, en junio de 2012." loading="lazy"><figcaption>El lago, con agapantos en flor en la orilla, en junio de 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_22.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/agapantos.webp" width="740" height="556" decoding="async" alt="El lago, con agapantos en flor en la orilla, en junio de 2012." loading="lazy"><figcaption>El lago, con agapantos en flor en la orilla, en junio de 2012. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_22.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
       <p>Es un jardín de colección, dedicado a las plantas de bulbo, a las de rizoma y a las acuáticas. Hay tulipanes, narcisos, jacintos, nenúfares y lirios de agua.</p>
       <p>Según Parcs i Jardins, cada año se plantan unos 80.000 bulbos en 2.800 metros cuadrados de parterres. Hay dos épocas de mucha flor: marzo y abril, y de finales de julio a principios de septiembre.</p>
       <p>Las acuáticas están arriba, en una treintena de pilas pequeñas unidas entre sí, a los dos lados de una escalinata larga. El agua baja hasta ellas desde un estanque alargado, delante de una pared de rocalla con una pequeña cascada.</p>
@@ -102,19 +102,19 @@
       <h2 class="limpio">Las fuentes, una a una</h2>
       <p>El nombre de cada una lleva a su ficha en el mapa. Van de arriba abajo.</p>
       <h3><a href="../?id=o-03-005">Estany Superior</a></h3>
-      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/estany.webp" alt="El estanque de arriba y su puente de madera." loading="lazy"><figcaption>El estanque de arriba y su puente de madera. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/estany.webp" width="740" height="556" decoding="async" alt="El estanque de arriba y su puente de madera." loading="lazy"><figcaption>El estanque de arriba y su puente de madera. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer.jpg" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>El estanque de lo alto de los Jardins de Mossèn Cinto Verdaguer, en Montjuïc. Es alargado y está delante de una pared de rocalla con una pequeña cascada. Lo cruza un puente de madera.</p>
       <p>De él baja el agua a la treintena de pilas de la escalinata, donde está la colección de plantas acuáticas del jardín.</p>
       <p>Tiene las orillas curvas, con rocas, y una isleta con árboles. Junto al puente está una de las entradas de los jardines.</p>
       <p>El inventario municipal lo llama Estany Superior porque el otro, el lago, queda escaleras abajo. Los jardines son de 1970, del arquitecto Joaquim M. Casamor.</p>
       <h3><a href="../?id=o-03-113">Cascades</a></h3>
-      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/pilas.webp" alt="Las pilas, con nenúfares, vistas desde abajo." loading="lazy"><figcaption>Las pilas, con nenúfares, vistas desde abajo. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_08.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/pilas.webp" width="740" height="556" decoding="async" alt="Las pilas, con nenúfares, vistas desde abajo." loading="lazy"><figcaption>Las pilas, con nenúfares, vistas desde abajo. <a href="https://commons.wikimedia.org/wiki/File:Jardins_de_Moss%C3%A8n_Cinto_Verdaguer_08.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></figcaption></figure>
       <p>Una escalinata larga con una treintena de pilas pequeñas a los dos lados, por las que el agua baja de una a otra. Está en la parte alta de los Jardins de Mossèn Cinto Verdaguer, en Montjuïc.</p>
       <p>Las pilas son de piedra y están unidas entre sí. El inventario municipal cuenta 29. En ellas está la colección de plantas acuáticas del jardín: nenúfares, lotos y lirios de agua.</p>
       <p>El agua llega de un estanque alargado que hay arriba, delante de una pared de rocalla. Escaleras abajo están el lago y una gran pradera.</p>
       <p>Según Parcs i Jardins, en las pilas vive una colonia de anfibios: ranas verdes, ranitas meridionales y larvas de libélula.</p>
       <h3><a href="../?id=o-03-004">Estany Inferior</a></h3>
-      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/llac.webp" alt="El lago, con el surtidor en marcha, en marzo de 2014." loading="lazy"><figcaption>El lago, con el surtidor en marcha, en marzo de 2014. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Verdaguer2.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/jardins-de-verdaguer/llac.webp" width="740" height="556" decoding="async" alt="El lago, con el surtidor en marcha, en marzo de 2014." loading="lazy"><figcaption>El lago, con el surtidor en marcha, en marzo de 2014. <a href="https://commons.wikimedia.org/wiki/File:Jardins_Verdaguer2.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></figcaption></figure>
       <p>El lago de los Jardins de Mossèn Cinto Verdaguer, en Montjuïc. Es de orillas curvas, tiene un surtidor en el centro y lo rodean el césped y grandes árboles.</p>
       <p>Queda escaleras abajo del estanque de la rocalla y de las pilas de plantas acuáticas. Junto a él empieza una gran pradera que llega hasta los Jardins de Joan Brossa.</p>
       <p>Cerca del lago está la «Noia dels lliris», un bronce de Ramon Sabí, de 1970, en homenaje a Verdaguer. Es una joven que camina con un ramo de lirios bajo el brazo.</p>

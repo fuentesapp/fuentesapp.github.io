@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../imagenes/parc-de-les-aigues/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../imagenes/parc-de-les-aigues/portada.webp" srcset="../imagenes/parc-de-les-aigues/portada-1200.webp 1200w, ../imagenes/parc-de-les-aigues/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../">Mapa</a> · <a href="../historias/">Historias</a> · <a href="../ca/parc-de-les-aigues/" hreflang="ca" lang="ca">Català</a> · <a href="../en/parc-de-les-aigues/" hreflang="en" lang="en">English</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../imagenes/parc-de-les-aigues/portada.webp" alt="La Font Castellana, con la isla de cerámica de Madola, en mayo de 2013."><figcaption>La Font Castellana, con la isla de cerámica de Madola, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_de_la_pla%C3%A7a_Castellana_03.JPG" target="_blank" rel="noopener">Foto: Xaxat · CC BY-SA 3.0 es</a></figcaption></figure>
+    <figure class="portada"><img src="../imagenes/parc-de-les-aigues/portada.webp" srcset="../imagenes/parc-de-les-aigues/portada-1200.webp 1200w, ../imagenes/parc-de-les-aigues/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="880" fetchpriority="high" alt="La Font Castellana, con la isla de cerámica de Madola, en mayo de 2013."><figcaption>La Font Castellana, con la isla de cerámica de Madola, en mayo de 2013. <a href="https://commons.wikimedia.org/wiki/File:Font_de_la_pla%C3%A7a_Castellana_03.JPG" target="_blank" rel="noopener">Foto: Xaxat · CC BY-SA 3.0 es</a></figcaption></figure>
     <div class="cuerpo">
       <h1>El Parc de les Aigües y la Font Castellana</h1>
       <p class="entrada">En el Baix Guinardó estuvieron los depósitos de la compañía que daba agua a Barcelona. Encima de ellos hay hoy un parque, el de les Aigües, con una balsa en una de sus terrazas. A doscientos metros, una rotonda entera es una fuente, con una isla de cerámica azul y amarilla.</p>
@@ -91,7 +91,7 @@
       <p>En los años setenta estaba abandonada, y la Associació de Veïns Joan Maragall pidió recuperarla para el barrio. Según betevé, el Ajuntament la compró en 1984, y desde 1989 es la sede del distrito de Horta-Guinardó.</p>
       <p>Según Pobles de Catalunya, la restauró el arquitecto Víctor Argentí, que ganó por ella un premio FAD en 1990.</p>
       <h2 class="limpio">El parque</h2>
-      <figure class="lado"><img src="../imagenes/parc-de-les-aigues/bassa.webp" alt="La balsa del Parc de les Aigües, en noviembre de 2013." loading="lazy"><figcaption>La balsa del Parc de les Aigües, en noviembre de 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_de_les_Aig%C3%BCes_(tardor_2013)_-_11026139244.jpg" target="_blank" rel="noopener">Foto: tgrauros · CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="lado"><img src="../imagenes/parc-de-les-aigues/bassa.webp" width="740" height="496" decoding="async" alt="La balsa del Parc de les Aigües, en noviembre de 2013." loading="lazy"><figcaption>La balsa del Parc de les Aigües, en noviembre de 2013. <a href="https://commons.wikimedia.org/wiki/File:Parc_de_les_Aig%C3%BCes_(tardor_2013)_-_11026139244.jpg" target="_blank" rel="noopener">Foto: tgrauros · CC BY-SA 2.0</a></figcaption></figure>
       <p>El parque se abrió en 1978, en dos hectáreas de aquellos jardines y viveros. Según Parcs i Jardins, está hecho encima de la cubierta de dos grandes depósitos de agua.</p>
       <p>Es un parque en terrazas, separadas por muros de piedra y caminos. Quedan naranjos e higueras muy viejos, cipreses, yucas, laureles y uno de los ombúes más grandes de Barcelona.</p>
       <p>En una de las terrazas hay un estanque rectangular: es la balsa que figura en el inventario municipal de fuentes ornamentales.</p>

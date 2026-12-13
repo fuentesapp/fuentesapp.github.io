@@ -34,7 +34,7 @@
     h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
     .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
     body.largo { background: #101820; }
-    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    .fondo { position: fixed; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: -1; filter: blur(30px) brightness(0.55) saturate(1.3); }
     body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
     body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
     body.largo nav a { color: #fff; }
@@ -71,11 +71,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body class="largo">
-<div class="fondo" style="background-image: url('../../imagenes/font-de-ceres/portada.webp')" aria-hidden="true"></div>
+<img class="fondo" src="../../imagenes/font-de-ceres/portada.webp" srcset="../../imagenes/font-de-ceres/portada-1200.webp 1200w, ../../imagenes/font-de-ceres/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" alt="" aria-hidden="true" fetchpriority="high">
 <main>
   <nav><a href="../../">Map</a> · <a href="../../en/stories/">Stories</a> · <a href="../../font-de-ceres/" hreflang="es" lang="es">Castellano</a> · <a href="../../ca/font-de-ceres/" hreflang="ca" lang="ca">Català</a></nav>
   <article class="tarjeta">
-    <figure class="portada"><img src="../../imagenes/font-de-ceres/portada.webp" alt="The Font de Ceres, in plaça de Sant Jordi on Montjuïc, in February 2014."><figcaption>The Font de Ceres, in plaça de Sant Jordi on Montjuïc, in February 2014. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres%2C_Celdoni_Guix%C3%A0.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+    <figure class="portada"><img src="../../imagenes/font-de-ceres/portada.webp" srcset="../../imagenes/font-de-ceres/portada-1200.webp 1200w, ../../imagenes/font-de-ceres/portada.webp 1600w" sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)" width="1600" height="1200" fetchpriority="high" alt="The Font de Ceres, in plaça de Sant Jordi on Montjuïc, in February 2014."><figcaption>The Font de Ceres, in plaça de Sant Jordi on Montjuïc, in February 2014. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres%2C_Celdoni_Guix%C3%A0.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></figcaption></figure>
     <div class="cuerpo">
       <h1>The Font de Ceres</h1>
       <p class="entrada">On Montjuïc, near the Poble Espanyol, there is a stone fountain crowned by Ceres, the Roman goddess of agriculture. It dates from 1830 and was not made for this site. Before that it stood on passeig de Gràcia and in a square in Poble-sec, which still bears its name.</p>
@@ -88,7 +88,7 @@
       <p>There were farmed fields all around, which is why Ceres was chosen. People called it “el Sortidor” (the jet), after the water that sprang from the dolphins.</p>
       <p>The Gran Enciclopèdia Catalana dates the work to 1825, five years before the inauguration.</p>
       <h2 class="limpio">Celdoni Guixà</h2>
-      <figure class="lado"><img src="../../imagenes/font-de-ceres/diosa.webp" alt="Ceres on top of the column, at dusk, in February 2016." loading="lazy"><figcaption>Ceres on top of the column, at dusk, in February 2016. <a href="https://commons.wikimedia.org/wiki/File:217_Font_de_Ceres,_de_Celdoni_Guix%C3%A0,_pl._Sant_Jordi_(Barcelona).jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/font-de-ceres/diosa.webp" width="740" height="556" decoding="async" alt="Ceres on top of the column, at dusk, in February 2016." loading="lazy"><figcaption>Ceres on top of the column, at dusk, in February 2016. <a href="https://commons.wikimedia.org/wiki/File:217_Font_de_Ceres,_de_Celdoni_Guix%C3%A0,_pl._Sant_Jordi_(Barcelona).jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>Celdoni Guixà i Alsina was born in Igualada in 1787 and died there in 1848. He trained at the Llotja school in Barcelona under the sculptor Salvador Gurri.</p>
       <p>According to the Inventari, that explains the academic air of the sculpture.</p>
       <p>According to the Gran Enciclopèdia Catalana, he worked on the reliefs of the Porxos d'en Xifré. He also made works for Santa Maria del Mar, Montserrat and Tàrrega, and taught engraving at the Llotja.</p>
@@ -97,26 +97,26 @@
       <p>He complained that the monument got in the way of the bombardment. According to the City Council's public art catalogue, the move was approved in November 1872.</p>
       <p>betevé tells it differently: the military removed it as early as 1870, the better to put down the revolt.</p>
       <h2 class="limpio">The Sortidor of Poble-sec</h2>
-      <figure class="lado"><img src="../../imagenes/font-de-ceres/sortidor-1900.webp" alt="Plaça de Blasco de Garay, with the fountain in the centre, on 22 October 1900." loading="lazy"><figcaption>Plaça de Blasco de Garay, with the fountain in the centre, on 22 October 1900. <a href="https://commons.wikimedia.org/wiki/File:La_pla%C3%A7a_Blasco_de_Garay_amb_una_font_al_centre_,_una_dona_i_dos_gossos_en_primer_terme_i_m%C3%A9s_gent_al_fons.jpeg" target="_blank" rel="noopener">Photo: Frederic Bordas Altarriba · public domain</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/font-de-ceres/sortidor-1900.webp" width="480" height="482" decoding="async" alt="Plaça de Blasco de Garay, with the fountain in the centre, on 22 October 1900." loading="lazy"><figcaption>Plaça de Blasco de Garay, with the fountain in the centre, on 22 October 1900. <a href="https://commons.wikimedia.org/wiki/File:La_pla%C3%A7a_Blasco_de_Garay_amb_una_font_al_centre_,_una_dona_i_dos_gossos_en_primer_terme_i_m%C3%A9s_gent_al_fons.jpeg" target="_blank" rel="noopener">Photo: Frederic Bordas Altarriba · public domain</a></figcaption></figure>
       <p>Poble-sec was then a new neighbourhood. Plaça de Blasco de Garay, begun in 1869, was meant to be its centre.</p>
       <p>The fountain was inaugurated there on 14 May 1874, with the square still unfinished. There was a celebration: a marquee with dancing, and rockets. Two other public fountains were opened the same day.</p>
       <p>It was filled with water from Dosrius, and two taps were fitted to the pond so that residents could fill their buckets. The neighbourhood was short of water, as its name says.</p>
       <p>It was too big for a small square. According to betevé, it splashed passers-by, and there were rumours of children who had fallen in.</p>
       <p>Here too it was called “el Sortidor”. It stood in the square for more than forty years.</p>
       <h2 class="limpio">To Montjuïc</h2>
-      <figure class="lado"><img src="../../imagenes/font-de-ceres/montjuic-1918.webp" alt="The fountain on Montjuïc, in a photograph by Josep Salvany dated 1918." loading="lazy"><figcaption>The fountain on Montjuïc, in a photograph by Josep Salvany dated 1918. <a href="https://commons.wikimedia.org/wiki/File:Font_a_la_pla%C3%A7a_de_les_Arts_de_Montju%C3%AFc.jpeg" target="_blank" rel="noopener">Photo: Josep Salvany i Blanch · public domain</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/font-de-ceres/montjuic-1918.webp" width="480" height="440" decoding="async" alt="The fountain on Montjuïc, in a photograph by Josep Salvany dated 1918." loading="lazy"><figcaption>The fountain on Montjuïc, in a photograph by Josep Salvany dated 1918. <a href="https://commons.wikimedia.org/wiki/File:Font_a_la_pla%C3%A7a_de_les_Arts_de_Montju%C3%AFc.jpeg" target="_blank" rel="noopener">Photo: Josep Salvany i Blanch · public domain</a></figcaption></figure>
       <p>When Montjuïc was landscaped, the fountain went up the mountain. It was placed in a large square that was being built facing the river Llobregat.</p>
       <p>There is no agreement on the year. The chronicle in the public art catalogue says 1917; its record sheet and the Inventari, 1918.</p>
       <p>betevé links it to the project for the 1929 Exhibition, with which the development of the mountain began.</p>
       <p>This is plaça de Sant Jordi, also known as the Mirador del Llobregat. The fountain has Josep Llimona's “Sant Jordi” as its neighbour.</p>
       <h2 class="limpio">The square that kept the name</h2>
-      <figure class="lado"><img src="../../imagenes/font-de-ceres/placa-del-sortidor.webp" alt="Plaça del Sortidor, with its iron fountain, in January 2023." loading="lazy"><figcaption>Plaça del Sortidor, with its iron fountain, in January 2023. <a href="https://commons.wikimedia.org/wiki/File:771_Pla%C3%A7a_del_Sortidor_(Barcelona).jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/font-de-ceres/placa-del-sortidor.webp" width="740" height="556" decoding="async" alt="Plaça del Sortidor, with its iron fountain, in January 2023." loading="lazy"><figcaption>Plaça del Sortidor, with its iron fountain, in January 2023. <a href="https://commons.wikimedia.org/wiki/File:771_Pla%C3%A7a_del_Sortidor_(Barcelona).jpg" target="_blank" rel="noopener">Photo: Enric · CC BY-SA 4.0</a></figcaption></figure>
       <p>Poble-sec did not forget it. According to betevé, nobody called the square by its official name: it was still the Sortidor square.</p>
       <p>In 1982, some residents asked for the fountain to come back or, at least, for the square to be given that name. The fountain did not come back.</p>
       <p>The name did: the City Council approved the name plaça del Sortidor on 24 July 1992.</p>
       <p>Today the square has an iron fountain like the one at Canaletes. According to betevé, it stood in the centre and was moved to one side when the underground car park was built.</p>
       <h2 class="limpio">What it looks like</h2>
-      <figure class="lado"><img src="../../imagenes/font-de-ceres/delfines.webp" alt="The dolphins at the foot of the column, in 2011." loading="lazy"><figcaption>The dolphins at the foot of the column, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres_-_peixos.jpg" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="lado"><img src="../../imagenes/font-de-ceres/delfines.webp" width="740" height="620" decoding="async" alt="The dolphins at the foot of the column, in 2011." loading="lazy"><figcaption>The dolphins at the foot of the column, in 2011. <a href="https://commons.wikimedia.org/wiki/File:Font_de_Ceres_-_peixos.jpg" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></figcaption></figure>
       <p>It is made of Montjuïc stone. At the bottom is a round pond with jets, 14.70 metres across.</p>
       <p>Fantastic animals rest on the rim of the pond, spouting water from their mouths.</p>
       <p>In the centre rises a column, its shaft decorated with plant motifs. At its foot are four dolphins and, at the top, a capital shaped like an upturned shell.</p>
