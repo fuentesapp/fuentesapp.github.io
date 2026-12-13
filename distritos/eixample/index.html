@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Fuentes del Eixample: todas, por barrios · Fuentes Barcelona</title>
+  <meta name="description" content="Las 221 fuentes del Eixample, en Barcelona: las de beber por barrios, las singulares con su historia, las ornamentales y los juegos de agua, cada una con su enlace al mapa.">
+  <link rel="canonical" href="https://fuentesapp.github.io/distritos/eixample/">
+  <link rel="alternate" hreflang="es" href="https://fuentesapp.github.io/distritos/eixample/">
+  <link rel="alternate" hreflang="ca" href="https://fuentesapp.github.io/ca/districtes/eixample/">
+  <link rel="alternate" hreflang="en" href="https://fuentesapp.github.io/en/districts/eixample/">
+  <link rel="alternate" hreflang="x-default" href="https://fuentesapp.github.io/distritos/eixample/">
+  <meta property="og:title" content="Fuentes del Eixample: todas, por barrios">
+  <meta property="og:description" content="Las 221 fuentes del Eixample, en Barcelona: las de beber por barrios, las singulares con su historia, las ornamentales y los juegos de agua, cada una con su enlace al mapa.">
+  <meta property="og:site_name" content="Fuentes Barcelona">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fuentesapp.github.io/distritos/eixample/">
+  <meta property="og:image" content="https://fuentesapp.github.io/imagenes/plaza-de-catalunya/portada.webp">
+  <link rel="icon" type="image/png" href="../../icono.png">
+  <style>
+    :root { --fondo: #f8f9ff; --texto: #191c20; --suave: #42474e; --primario: #00639b; --borde: #c2c7cf; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    nav { margin-bottom: 1.5rem; color: var(--suave); }
+    a { color: var(--primario); }
+    h1 { font-size: 1.6rem; font-weight: 500; margin: 2rem 0 .25rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+    p, li { color: var(--suave); }
+    ul { padding-left: 1.25rem; }
+    section { border-top: 1px solid var(--borde); margin-top: 2.5rem; }
+    section:first-of-type { border-top: 0; margin-top: 0; }
+    .correo { font-weight: 600; }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
+    .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
+    body.largo { background: #101820; }
+    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
+    body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
+    body.largo nav a { color: #fff; }
+    .tarjeta { background: var(--fondo); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding-top: .35rem; font-size: .8rem; color: var(--suave); }
+    figcaption a { color: inherit; }
+    .portada img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .portada figcaption { padding: .35rem 1.5rem 0; }
+    .cuerpo { padding: .25rem 1.5rem 2rem; }
+    .cuerpo h1 { margin-top: 1rem; font-size: 1.9rem; line-height: 1.2; }
+    .entrada { font-size: 1.1rem; color: var(--texto); }
+    .boton { display: inline-block; margin-top: .25rem; padding: .6rem 1.2rem; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 500; text-decoration: none; }
+    figure.lado { float: right; width: 38%; margin: .3rem 0 1rem 1.25rem; }
+    figure.ancha { margin: 1.25rem 0; clear: both; }
+    figure.lado.estrecha { width: 27%; }
+    figure.lado img, figure.ancha img { border-radius: 12px; }
+    .cuerpo h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    .cuerpo h3 { clear: both; }
+    .cuerpo h3 a { color: inherit; }
+    .otras { margin-top: 1.25rem; }
+    .refs { font-size: .85rem; color: var(--suave); }
+    .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
+    @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } figure.lado.estrecha { width: 55%; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
+    ul.dos { columns: 2; column-gap: 2rem; } ul.dos li { break-inside: avoid; }
+    .cuerpo h3 small { font-weight: 400; color: var(--suave); }
+    .con-foto { display: flex; gap: 1rem; align-items: flex-start; margin: 1.1rem 0; }
+    .con-foto img { display: block; width: 128px; height: 128px; object-fit: cover; border-radius: 12px; }
+    .con-foto > a { flex: none; }
+    .con-foto h3 { margin-top: 0; }
+    .con-foto p { margin: .25rem 0 0; }
+    .con-foto .credito { font-size: .8rem; color: var(--suave); }
+    .con-foto .credito a { color: inherit; }
+    @media (max-width: 560px) { ul.dos { columns: 1; } .con-foto img { width: 92px; height: 92px; } }
+</style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
+</head>
+<body class="largo">
+<div class="fondo" style="background-image: url('../../imagenes/plaza-de-catalunya/portada.webp')" aria-hidden="true"></div>
+<main>
+  <nav><a href="../../">Mapa</a> · <a href="../../historias/">Historias</a> · <a href="../../ca/districtes/eixample/" hreflang="ca" lang="ca">Català</a> · <a href="../../en/districts/eixample/" hreflang="en" lang="en">English</a></nav>
+  <article class="tarjeta">
+    <figure class="portada"><img src="../../imagenes/plaza-de-catalunya/portada.webp" alt="El monumento a Francesc Macià, en octubre de 2009. A la izquierda, sobre el estanque, la figura blanca de «La Deessa»."><figcaption>El monumento a Francesc Macià, en octubre de 2009. A la izquierda, sobre el estanque, la figura blanca de «La Deessa». <a href="https://commons.wikimedia.org/wiki/File:Barcelona_-_Pla%C3%A7a_de_Catalunya_-_View_NE_on_Francesc_Maci%C3%A0_Monument_1991_by_Josep_Subirachs.jpg" target="_blank" rel="noopener">Foto: Txllxt TxllxT · CC BY-SA 4.0</a></figcaption></figure>
+    <div class="cuerpo">
+      <h1>Fuentes del Eixample</h1>
+      <p class="entrada">En el Eixample hay 221 fuentes: 196 de beber, 12 de beber singulares, 11 ornamentales, 1 con coreografía y 1 zona de juegos de agua.</p>
+      <p>Esta página las reúne todas. Primero van las que tienen algo que contar, con el enlace a su página, y después el resto, por barrios. Cada nombre lleva a la ficha de esa fuente en el mapa, con sus fotos y cómo llegar.</p>
+      <h2 class="limpio">Parques, conjuntos y grandes fuentes</h2>
+      <p>Páginas largas con la historia de un parque, de un conjunto o de una fuente de este distrito.</p>
+      <ul>
+        <li><a href="../../fuentes-de-eixample/">Otras fuentes ornamentales del Eixample</a>: La historia de las fuentes ornamentales del Eixample que no están en un parque con página propia: quién las hizo, cuándo y qué representan.</li>
+        <li><a href="../../plaza-de-catalunya/">Las fuentes de la plaça de Catalunya</a>: La plaza que Cerdà no dibujó, la fuente de los seis niños de bronce, la campaña de 1928 contra los desnudos, «La Deessa» de Clarà y el monumento a Macià de Subirachs, que comparten estanque.</li>
+        <li><a href="../../parc-de-joan-miro/">Las fuentes del Parc de Joan Miró</a>: El antiguo matadero de Barcelona, el concurso de 1981, la última obra pública de Miró y su estanque, y la biblioteca rodeada de agua. Y cuándo abre el parque.</li>
+        <li><a href="../../font-de-diana/">La Font de Diana</a>: La historia de la Font de Diana, en la Gran Via de Barcelona: el encargo de 1913 a Venanci Vallmitjana, la túnica que exigió el Ajuntament, el hotel Ritz y la restauración de 1987.</li>
+        <li><a href="../../passeig-de-sant-joan/">La Font d'Hèrcules y el passeig de Sant Joan</a>: Un Hércules de 1802 que vino de un paseo desaparecido junto a la Ciutadella, el paseo ajardinado de 1930 con sus bancos biblioteca y las dos fuentes gemelas de Sant Antoni Maria Claret.</li>
+        <li><a href="../../fuente-del-passeig-de-gracia/">La fuente del passeig de Gràcia con la Gran Via</a>: La historia del gran surtidor del cruce del passeig de Gràcia con la Gran Via de Barcelona: el concurso de escultores que no se falló, el proyecto de Josep Soteras, el Congreso Eucarístico de 1952 y la rotonda para los coches.</li>
+        <li><a href="../../torre-de-les-aigues/">La Torre de les Aigües del Eixample</a>: La historia de la Torre de les Aigües y de su jardín, dentro de una manzana del Eixample de Barcelona: la torre de Josep Oriol Mestres, el primer interior de manzana recuperado, en 1987, y la playa de verano que se cerró en 2019.</li>
+      </ul>
+      <h2 class="limpio">Fuentes de beber singulares</h2>
+      <p>Las fuentes de beber con nombre propio y con historia. Cada nombre lleva a su página.</p>
+      <div class="con-foto"><a href="../../fuente/b-02-142/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-142_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-142/">Font de Wallace de Pg Gràcia</a></h3><p>Una fuente Wallace original, del modelo grande, en la esquina del passeig de Gràcia con la Gran Via.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Rocamora.jpg" target="_blank" rel="noopener">Foto: GerthMichael · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-225/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-225_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-225/">Fuente al Doctor Robert. Monumento al Doctor Robert</a></h3><p>El monumento al doctor Robert, de Josep Llimona: se inauguró en 1910, se desmontó en 1940 y volvió en 1985.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Monument_Doctor_Robert1.JPG" target="_blank" rel="noopener">Foto: Canaan · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-139/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-139_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-139/">Fuente de la campesina. Fuente de la Pubilla</a></h3><p>Una campesina catalana en bronce, probablemente la de la fábula de la lechera. Es obra de Eduard B. Alentorn.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:47_Font_de_la_Pagesa%2C_d'Eduard_Alentorn%2C_pl._Letamendi.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-133/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-133_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-133/">Fuente de la Palangana. Fuente del Negrito</a></h3><p>Una niña lava la cara a un niño negro que sostiene la palangana. Es un bronce de Eduard B. Alentorn, inaugurado en 1917.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:019_Font_del_Negret%2C_av._Diagonal_-_c._Bruc.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-136/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-136_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-136/">Fuente de la Rana</a></h3><p>Un niño agachado sujeta una rana que echa agua por la boca. Es un bronce de Josep Campeny i Santamaria, de 1912.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Escam_791_Font_de_la_Granota.jpg" target="_blank" rel="noopener">Foto: Camille Hardy · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-132/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-132_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-132/">Fuente de la Sardana</a></h3><p>Cinco figuras de espaldas bailan la sardana junto a un verso de Maragall. Es obra de Frederic Marès.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_la_Sardana_P1440964.JPG" target="_blank" rel="noopener">Foto: Pere López · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-149/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-149_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-149/">Fuente de la Tortuga</a></h3><p>Dos niños desnudos sobre una tortuga, en bronce: una de las tres fuentes de Eduard B. Alentorn para el Eixample.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Tortuga.jpg" target="_blank" rel="noopener">Foto: Eloi de Tera · dominio público</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-151/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-151_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-151/">Fuente del Efebo</a></h3><p>Un joven desnudo en bronce, de estilo noucentista, obra de Àngel Tarrach. Se inauguró el 7 de enero de 1924.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_l%E2%80%99Efeb_-_01.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-140/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-140_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-140/">Fuente del Gallo</a></h3><p>Un gallo de bronce a punto de cantar al amanecer, obra de Frederic Marès. Hace pareja con la Font de l'Ànec.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:10_Font_del_Gall,_de_Frederic_Mar%C3%A8s,_av._Roma.jpg" target="_blank" rel="noopener">Foto: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-137/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-137_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-137/">Fuente del niño de los cántaros</a></h3><p>Un aprendiz cargado de cántaros, uno de ellos caído: un bronce de Josep Campeny i Santamaria, de 1912.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_del_Noi_dels_cantirs.JPG" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../fuente/b-02-141/" tabindex="-1" aria-hidden="true"><img src="../../fotos/libre_b-02-141_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../fuente/b-02-141/">Fuente del Niño pescador</a></h3><p>Un niño con un pez entre dos tritones, en bronce: obra de Josep Manuel Benedicto, de 1947.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Escam_787_nen_pescador.jpg" target="_blank" rel="noopener">Foto: Camille Hardy · CC BY-SA 3.0 es</a></p></div></div>
+      <p class="otras">También son singulares, sin página propia todavía: <a href="../../?id=b-02-248">Fuente de Anaïs Napoleón</a>.</p>
+      <h2 class="limpio">Juegos de agua</h2>
+      <p>Zonas de chorros para jugar en verano. El horario, que es el mismo en todas, y cómo funcionan están en <a href="../../juegos-de-agua/">Juegos de agua de Barcelona</a>.</p>
+      <ul>
+        <li><a href="../../?id=o-02-015">Jocs d'aigua Av. Mistral 41-43</a></li>
+      </ul>
+      <h2 class="limpio">Fuentes con coreografía</h2>
+      <p>Fuentes que combinan agua, luz y, algunas, música.</p>
+      <ul>
+        <li><a href="../../?id=o-app1632">Fonts Bessones</a></li>
+      </ul>
+      <h2 class="limpio">Fuentes ornamentales</h2>
+      <p>Fuentes, estanques, cascadas y surtidores que están para verlos: su agua no es para beber.</p>
+      <h3>la Dreta de l'Eixample <small>(7)</small></h3>
+      <p><a href="../../?id=o-02-004">Estany del monument a Francesc Macià</a>, <a href="../../?id=o-02-006">Font de Diana</a>, <a href="../../?id=o-02-001">Font de la Gran Via amb el passeig de Gràcia</a>, <a href="../../?id=o-02-014">Font del passeig de Sant Joan amb Provença</a>, <a href="../../?id=o-02-011">Font dels Sis Putti</a>, <a href="../../?id=o-02-008">Nens cavalcant peixos (Gran Via amb la rambla de Catalunya)</a>, <a href="../../?id=o-02-013">Torre de les Aigües</a>.</p>
+      <h3>la Nova Esquerra de l'Eixample <small>(2)</small></h3>
+      <p><a href="../../?id=o-02-007">Estany de «Dona i Ocell»</a>, <a href="../../?id=o-02-010">Llacs de la Biblioteca Joan Miró</a>.</p>
+      <h3>la Sagrada Família <small>(2)</small></h3>
+      <p><a href="../../?id=o-02-005">Estany de la plaça de Gaudí</a>, <a href="../../?id=o-02-009">Font de l'avinguda de Gaudí</a>.</p>
+      <h2 class="limpio">Fuentes de beber, por barrios</h2>
+      <p>Las fuentes de agua potable de la calle. Las corrientes no tienen nombre propio: van por su dirección, y entre paréntesis, la referencia con la que figuran en los datos del Ajuntament.</p>
+      <h3>el Fort Pienc <small>(20)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-090">Carrer Ali Bei, 111</a> <small>(Sardenya)</small></li>
+        <li><a href="../../?id=b-02-061">Carrer Ausias Marc, 149</a> <small>(Carles I)</small></li>
+        <li><a href="../../?id=b-02-058">Carrer Castillejos, 175</a> <small>(Gran Via de les Corts Catalanes)</small></li>
+        <li><a href="../../?id=b-02-059">Carrer Diputacio, 429-431</a> <small>(Sardenya)</small></li>
+        <li><a href="../../?id=b-02-204">Carrer Marina, 778</a> <small>(Marina)</small></li>
+        <li><a href="../../?id=b-02-047">Carrer Napols, 180</a> <small>(Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-124">Carrer Ribes, 1</a> <small>(Ribes 1-3)</small></li>
+        <li><a href="../../?id=b-02-219">Carrer Sardenya, 69-75</a> <small>(entre pont Sardenya i Marina)</small></li>
+        <li><a href="../../?id=b-02-163">Carrer Sardenya, 97</a> <small>(costat Estació del Nord)</small></li>
+        <li><a href="../../?id=b-02-060">Carrer Sardenya, 172.B</a> <small>(Casp)</small></li>
+        <li><a href="../../?id=b-02-070">Carrer Sardenya, 225-227</a> <small>(Consell de Cent (gasolinera))</small></li>
+        <li><a href="../../?id=b-02-091">Carrer Sicilia, 152</a> <small>(Casp)</small></li>
+        <li><a href="../../?id=b-02-164">Carrer Sicilia, 707</a> <small>(Sicília)</small></li>
+        <li><a href="../../?id=b-02-216">Carretera Antiga d'Horta, 5-7</a> <small>(Roger de Flor / Ali Bei)</small></li>
+        <li><a href="../../?id=b-02-233">Jardins Clotilde Cerda, 488-486</a> <small>(Marina entre Diputació i Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-217">Jardins Lina Ódena, 131.B-133</a> <small>(Sardenya / Marina / Ali Bei)</small></li>
+        <li><a href="../../?id=b-02-182">Jardins Manuel de Pedrolo, 459-463</a> <small>(Aragó 455)</small></li>
+        <li><a href="../../?id=b-02-076">Parc Estació del Nord, SN</a> <small>(Parc del Nord)</small></li>
+        <li><a href="../../?id=b-02-212">Plaça Fort Pienc, 3</a> <small>(Ausiàs Marc)</small></li>
+        <li><a href="../../?id=b-02-253">Ribes, 61</a></li>
+      </ul>
+      <h3>la Dreta de l'Eixample <small>(52)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-098">Carrer Arago, 236</a> <small>(Balmes)</small></li>
+        <li><a href="../../?id=b-02-041">Carrer Bruc, 29</a> <small>(Casp)</small></li>
+        <li><a href="../../?id=b-02-089">Carrer Bruc, 100</a> <small>(Aragó)</small></li>
+        <li><a href="../../?id=b-02-152">Carrer Bruc, 645</a> <small>(Bruc)</small></li>
+        <li><a href="../../?id=b-02-087">Carrer Casp, 47</a> <small>(Girona)</small></li>
+        <li><a href="../../?id=b-02-038">Carrer Diputacio, 253</a> <small>(Rambla Catalunya)</small></li>
+        <li><a href="../../?id=b-02-044">Carrer Diputacio, 321</a> <small>(Bruc)</small></li>
+        <li><a href="../../?id=b-02-069">Carrer Diputacio, 324</a> <small>(Bailen)</small></li>
+        <li><a href="../../?id=b-02-078">Carrer Diputacio, 357</a> <small>(Pg Sant joan)</small></li>
+        <li><a href="../../?id=b-02-165">Carrer Diputacio, 368</a> <small>(Nàpols)</small></li>
+        <li><a href="../../?id=b-02-045">Carrer Girona, 73</a> <small>(Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-096">Carrer Girona, 110</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-118">Carrer Girona, 161</a> <small>(Rosselló)</small></li>
+        <li><a href="../../?id=b-02-035">Carrer Mallorca, 238</a> <small>(Rambla Catalunya)</small></li>
+        <li><a href="../../?id=b-02-050">Carrer Mallorca, 360</a> <small>(Nàpols)</small></li>
+        <li><a href="../../?id=b-02-068">Carrer Pau Claris, 107</a> <small>(Diputació)</small></li>
+        <li><a href="../../?id=b-02-134">Carrer Pau Claris, 187</a> <small>(Pau Claris)</small></li>
+        <li><a href="../../?id=b-02-129">Carrer Pau Claris, 650</a> <small>(Pau Claris)</small></li>
+        <li><a href="../../?id=b-02-097">Carrer Provença, 213</a> <small>(Balmes)</small></li>
+        <li><a href="../../?id=b-02-036">Carrer Provença, 298-296</a> <small>(Pau Claris / Passeig de Gràcia)</small></li>
+        <li><a href="../../?id=b-02-251">Carrer Roger de Flor, 191</a></li>
+        <li><a href="../../?id=b-02-051">Carrer Roger de Flor, 213-215</a> <small>(Provença / Rosselló)</small></li>
+        <li><a href="../../?id=b-02-046">Carrer Roger de Flor, 424</a> <small>(Roger de Flor)</small></li>
+        <li><a href="../../?id=b-02-092">Carrer Roger de Flor, 699.A</a> <small>(Gran Via de les Corts Catalanes)</small></li>
+        <li><a href="../../?id=b-02-084">Carrer Roger de Lluria, 49</a> <small>(Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-037">Carrer Roger de Lluria, 87</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-088">Carrer Valencia, 352</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-188">Carrer Valencia, 374-372</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-255">Consell de Cent, 363</a></li>
+        <li><a href="../../?id=b-02-259">Consell de Cent, 429</a></li>
+        <li><a href="../../?id=b-02-254">Girona, 48</a></li>
+        <li><a href="../../?id=b-02-258">Girona, 129</a></li>
+        <li><a href="../../?id=b-02-238">Gran Via Corts Catalanes, 611</a> <small>(amb Passeig de Gràcia)</small></li>
+        <li><a href="../../?id=b-02-130">Gran Via Corts Catalanes, 630</a> <small>(cantonada Rambla Catalunya)</small></li>
+        <li><a href="../../?id=b-02-176">Jardins Carlit, 8</a> <small>(Roger de Flor (entre Consell de Cent/Diputació))</small></li>
+        <li><a href="../../?id=b-02-230">Jardins Carme Biada, 366</a> <small>(Llúria / Còrsega)</small></li>
+        <li><a href="../../?id=b-02-049">Jardins Constança D' Aragó, 377</a> <small>(Roger de Flor)</small></li>
+        <li><a href="../../?id=b-02-236">Jardins Constança D' Aragó, 381</a> <small>(Roger de Flor / Aragó / València)</small></li>
+        <li><a href="../../?id=b-02-252">Jardins de Reina Victòria</a></li>
+        <li><a href="../../?id=b-02-211">Jardins Jaume Perich, 659</a> <small>(Gran Via / Bailen / Girona)</small></li>
+        <li><a href="../../?id=b-02-210">Jardins Jaume Perich, 659</a> <small>(Gran Via / Bailen / Girona)</small></li>
+        <li><a href="../../?id=b-02-237">Jardins Laura Albéniz, 258.I</a> <small>(Pau Claris /(entre Provença i Rosselló))</small></li>
+        <li><a href="../../?id=b-02-222">Jardins Rector Oliveras, 318</a> <small>(Aragó 305, Bruc)</small></li>
+        <li><a href="../../?id=b-02-195">Jardins Torre de les Aigües, 352</a> <small>(Roger de Llúria (entre Consell de Cent i Diputació))</small></li>
+        <li><a href="../../?id=b-02-153">Passeig Sant Joan, 9</a> <small>(Ali Bei)</small></li>
+        <li><a href="../../?id=b-02-085">Passeig Sant Joan, 65</a> <small>(Pg. St. Joan 65)</small></li>
+        <li><a href="../../?id=b-02-048">Passeig Sant Joan, 89</a> <small>(Pg. Sant Joan)</small></li>
+        <li><a href="../../?id=b-02-190">Passeig Sant Joan, 103</a> <small>(Mallorca / Provença)</small></li>
+        <li><a href="../../?id=b-02-184">Passeig Sant Joan, 121</a></li>
+        <li><a href="../../?id=b-02-040">Plaça Catalunya, 9</a> <small>(davant boca metro central)</small></li>
+        <li><a href="../../?id=b-02-213">Plaça Catalunya, 12-13</a> <small>(Costat Corte Inglés)</small></li>
+        <li><a href="../../?id=b-02-043">Plaça Tetuan, 1</a> <small>(Sant Joan, Pg)</small></li>
+      </ul>
+      <h3>la Nova Esquerra de l'Eixample <small>(36)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-205">Avinguda Roma, 55.E</a> <small>(Rocafort)</small></li>
+        <li><a href="../../?id=b-02-240">Avinguda Roma, 87-89</a> <small>(Av. Roma (parc infantil))</small></li>
+        <li><a href="../../?id=b-02-013">Carrer Arago, 39</a> <small>(Vilamarí)</small></li>
+        <li><a href="../../?id=b-02-010">Carrer Arago, 99</a> <small>(Calabria)</small></li>
+        <li><a href="../../?id=b-02-014">Carrer Calabria, 119-121</a> <small>(Diputació)</small></li>
+        <li><a href="../../?id=b-02-006">Carrer Calabria, 208</a> <small>(Provença)</small></li>
+        <li><a href="../../?id=b-02-025">Carrer Comte Borrell, 151</a> <small>(Diputació)</small></li>
+        <li><a href="../../?id=b-02-008">Carrer Comte Borrell, 184.B</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-174">Carrer Comte d'Urgell, 59-61</a> <small>(Gran Via de les Corts Catalanes)</small></li>
+        <li><a href="../../?id=b-02-003">Carrer Comte d'Urgell, 238</a> <small>(Sarrià, Av)</small></li>
+        <li><a href="../../?id=b-02-012">Carrer Consell de Cent, 80</a> <small>(Entença)</small></li>
+        <li><a href="../../?id=b-02-011">Carrer Consell de Cent, 101</a> <small>(Rocafort)</small></li>
+        <li><a href="../../?id=b-02-015">Carrer Consell de Cent, 149</a> <small>(Viladomat)</small></li>
+        <li><a href="../../?id=b-02-109">Carrer Diputacio, 12</a> <small>(zona pipican (gossos))</small></li>
+        <li><a href="../../?id=b-02-016">Carrer Diputacio, 24</a> <small>(Vilamarí)</small></li>
+        <li><a href="../../?id=b-02-189">Carrer Londres, 8-2</a> <small>(AV. Josep Tarradellas)</small></li>
+        <li><a href="../../?id=b-02-106">Carrer Londres, 12-10</a> <small>(Calabria)</small></li>
+        <li><a href="../../?id=b-02-007">Carrer Provença, 56</a> <small>(Entença)</small></li>
+        <li><a href="../../?id=b-02-116">Carrer Rocafort, 165</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-239">Carrer Valencia, 110</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-242">Carrer Viladomat, 275-279</a></li>
+        <li><a href="../../?id=b-02-002">Carrer Viladomat, 284</a> <small>(Viladomat)</small></li>
+        <li><a href="../../?id=b-02-067">Carrer Vilamari, 89-99</a> <small>(Vilamarí)</small></li>
+        <li><a href="../../?id=b-02-257">Consell de Cent, 158</a></li>
+        <li><a href="../../?id=b-02-250">Jardins Emma de Barcelona, 156</a> <small>(Jardins d'Emma de Barcelona)</small></li>
+        <li><a href="../../?id=b-02-228">Jardins Ermessenda de Carcassona, 136</a> <small>(Urgell entre Provença/Mallorca)</small></li>
+        <li><a href="../../?id=b-02-223">Jardins Maria Mercè Marçal, 241</a> <small>(Provença / Viladomat)</small></li>
+        <li><a href="../../?id=b-02-105">Jardins Montserrat, 233</a></li>
+        <li><a href="../../?id=b-02-215">Jardins Paula Montal, 142.I</a> <small>(Consell de Cent / Diputació / Viladomat)</small></li>
+        <li><a href="../../?id=b-02-206">Jardins Safo, 13-15</a> <small>(València (llançà))</small></li>
+        <li><a href="../../?id=b-02-221">Jardins Sebastia Gasch, 48</a> <small>(Gran Via / Entença / Rocafort)</small></li>
+        <li><a href="../../?id=b-02-107">Parc Joan Miro, 2</a> <small>(Passadís central)</small></li>
+        <li><a href="../../?id=b-02-108">Parc Joan Miro, 2</a> <small>(Passadís central)</small></li>
+        <li><a href="../../?id=b-02-110">Parc Joan Miro, 4</a> <small>(caseta)</small></li>
+        <li><a href="../../?id=b-02-229">Parc Joan Miro, 6</a></li>
+        <li><a href="../../?id=b-02-260">Rocafort, 47</a></li>
+      </ul>
+      <h3>la Sagrada Família <small>(27)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-155">Avinguda Gaudí, 4-2</a> <small>(Provença (gasolinera))</small></li>
+        <li><a href="../../?id=b-02-131">Carrer Castillejos, 183.B</a> <small>(Castillejos)</small></li>
+        <li><a href="../../?id=b-02-093">Carrer Consell de Cent, 546</a> <small>(Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-056">Carrer Enamorats, 9</a> <small>(Lepant)</small></li>
+        <li><a href="../../?id=b-02-157">Carrer Enamorats, 74</a> <small>(Parc)</small></li>
+        <li><a href="../../?id=b-02-218">Carrer Enamorats, 91-93</a></li>
+        <li><a href="../../?id=b-02-052">Carrer Industria, 138</a> <small>(Padilla)</small></li>
+        <li><a href="../../?id=b-02-053">Carrer Industria, 171-173</a> <small>(Cartagena)</small></li>
+        <li><a href="../../?id=b-02-071">Carrer Lepant, 353</a> <small>(Sant Antoni Maria Claret)</small></li>
+        <li><a href="../../?id=b-02-055">Carrer Mallorca, 406</a> <small>(Sardenya)</small></li>
+        <li><a href="../../?id=b-02-075">Carrer Mallorca, 456-454</a> <small>(Padilla)</small></li>
+        <li><a href="../../?id=b-02-054">Carrer Mallorca, 496</a> <small>(Cartagena)</small></li>
+        <li><a href="../../?id=b-02-086">Carrer Marina, 235</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-057">Carrer Padilla, 186-172</a> <small>(Diagonal)</small></li>
+        <li><a href="../../?id=b-02-072">Carrer Rossello, 475</a> <small>(Padilla)</small></li>
+        <li><a href="../../?id=b-02-154">Carrer Sicilia, 276</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-244">Jardins Beatriu de Provença, 248-254</a> <small>(Nàpols entre Provença i Mallorca)</small></li>
+        <li><a href="../../?id=b-02-243">Jardins Enriqueta Séculi, 15</a> <small>(Ptge. Simó)</small></li>
+        <li><a href="../../?id=b-02-173">Jardins Industria, 119-121</a> <small>(Jardins de la indústria)</small></li>
+        <li><a href="../../?id=b-02-194">Jardins Montserrat Roig, 496-484</a> <small>(Cartagena, Rosselló, Provença)</small></li>
+        <li><a href="../../?id=b-02-074">Plaça Gaudí, 5</a> <small>(Provença (gronxadors) / Av Gaudí)</small></li>
+        <li><a href="../../?id=b-02-073">Plaça Gaudí, 445-447</a> <small>(Provença / Lepant / Padilla)</small></li>
+        <li><a href="../../?id=b-02-183">Plaça Hispanitat, 1</a> <small>(Diagonal / Lepant costat muntanya)</small></li>
+        <li><a href="../../?id=b-02-241">Plaça Pablo Neruda, 433</a> <small>(Diagonal amb Aragó (muntanya))</small></li>
+        <li><a href="../../?id=b-02-095">Plaça Sagrada Familia, 15</a> <small>(Provença / Mallorca)</small></li>
+        <li><a href="../../?id=b-02-094">Plaça Sagrada Familia, 235</a> <small>(Provença / Mallorca)</small></li>
+        <li><a href="../../?id=b-02-245">Plaça Sagrada Familia, 318-314</a> <small>(Sardenya entre Provença i Mallorca)</small></li>
+      </ul>
+      <h3>l'Antiga Esquerra de l'Eixample <small>(27)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-224">Avinguda Roma, 137</a> <small>(Passeig central)</small></li>
+        <li><a href="../../?id=b-02-063">Carrer Aribau, 113</a> <small>(Provença)</small></li>
+        <li><a href="../../?id=b-02-156">Carrer Aribau, 181</a> <small>(Londres (costat Diagonal))</small></li>
+        <li><a href="../../?id=b-02-034">Carrer Balmes, 145</a> <small>(Córsega)</small></li>
+        <li><a href="../../?id=b-02-064">Carrer Comte Borrell, 324</a> <small>(Borrell, 324)</small></li>
+        <li><a href="../../?id=b-02-115">Carrer Comte d'Urgell, 132</a> <small>(Aragó)</small></li>
+        <li><a href="../../?id=b-02-082">Carrer Consell de Cent, 232</a> <small>(Muntaner)</small></li>
+        <li><a href="../../?id=b-02-249">Carrer Corsega, 195-197</a></li>
+        <li><a href="../../?id=b-02-081">Carrer Diputacio, 159</a> <small>(Villarroel)</small></li>
+        <li><a href="../../?id=b-02-026">Carrer Diputacio, 207</a> <small>(Aribau)</small></li>
+        <li><a href="../../?id=b-02-083">Carrer Enric Granados, 15-17</a> <small>(Consell de Cent)</small></li>
+        <li><a href="../../?id=b-02-186">Carrer Enric Granados, 120</a> <small>(Paris / Diagonal)</small></li>
+        <li><a href="../../?id=b-02-009">Carrer Londres, 99</a> <small>(Londres)</small></li>
+        <li><a href="../../?id=b-02-029">Carrer Mallorca, 195</a> <small>(Aribau)</small></li>
+        <li><a href="../../?id=b-02-028">Carrer Mallorca, 210-208</a> <small>(Enric Granados)</small></li>
+        <li><a href="../../?id=b-02-027">Carrer Muntaner, 90</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-031">Carrer Muntaner, 156</a> <small>(Rosselló)</small></li>
+        <li><a href="../../?id=b-02-005">Carrer Provença, 125</a> <small>(Urgell)</small></li>
+        <li><a href="../../?id=b-02-004">Carrer Rossello, 143</a> <small>(Urgell)</small></li>
+        <li><a href="../../?id=b-02-030">Carrer Rossello, 180-178</a> <small>(Enric Granados)</small></li>
+        <li><a href="../../?id=b-02-102">Carrer Villarroel, 131</a> <small>(València)</small></li>
+        <li><a href="../../?id=b-02-246">Carrer Villarroel, 191.I</a> <small>(Rosselló amb Urgell)</small></li>
+        <li><a href="../../?id=b-02-232">Carrer Villarroel, 211</a></li>
+        <li><a href="../../?id=b-02-177">Jardins Cesar Martinell, 543-545</a> <small>(Villarroel (entre Diputació i Gran Via))</small></li>
+        <li><a href="../../?id=b-02-065">Plaça Doctor Ferrer i Cajigal, 154</a> <small>(Casanova davant bombers)</small></li>
+        <li><a href="../../?id=b-02-032">Plaça Doctor Letamendi, 35</a> <small>(Doctor Letamendi / costat mar)</small></li>
+        <li><a href="../../?id=b-02-220">Placeta Joan Brossa, 236</a> <small>(Rosselló / Aribau)</small></li>
+      </ul>
+      <h3>les Corts <small>(1)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-191">Carrer Josep Tarradellas, 147</a> <small>(Pl Francesc Macià)</small></li>
+      </ul>
+      <h3>Sant Antoni <small>(31)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-226">Avinguda Mistral, 12-10</a></li>
+        <li><a href="../../?id=b-02-198">Avinguda Mistral, 18</a></li>
+        <li><a href="../../?id=b-02-199">Avinguda Mistral, 34-28</a></li>
+        <li><a href="../../?id=b-02-200">Avinguda Mistral, 39-43</a></li>
+        <li><a href="../../?id=b-02-201">Avinguda Mistral, 48</a></li>
+        <li><a href="../../?id=b-02-203">Avinguda Mistral, 66</a></li>
+        <li><a href="../../?id=b-02-202">Avinguda Mistral, 71</a></li>
+        <li><a href="../../?id=b-02-114">Carrer Calabria, 6-2</a> <small>(Parlament)</small></li>
+        <li><a href="../../?id=b-02-247">Carrer Calabria, 36</a> <small>(Calàbria entre Manso i Tamarit)</small></li>
+        <li><a href="../../?id=b-02-112">Carrer Calabria, 82-80</a> <small>(Sepúlveda)</small></li>
+        <li><a href="../../?id=b-02-024">Carrer Casanova, 20</a> <small>(Sepúlveda)</small></li>
+        <li><a href="../../?id=b-02-148">Carrer Casanova, 36.B</a> <small>(Casanova)</small></li>
+        <li><a href="../../?id=b-02-145">Carrer Comte Borrell, 34</a> <small>(Parlament)</small></li>
+        <li><a href="../../?id=b-02-023">Carrer Comte Borrell, 79</a> <small>(Tamarit)</small></li>
+        <li><a href="../../?id=b-02-113">Carrer Comte Borrell, 117</a> <small>(Comte Borrell)</small></li>
+        <li><a href="../../?id=b-02-018">Carrer Floridablanca, 57</a> <small>(Entença)</small></li>
+        <li><a href="../../?id=b-02-079">Carrer Manso, 78</a> <small>(Rda Sant Pau)</small></li>
+        <li><a href="../../?id=b-02-144">Carrer Marques de Campo Sagrado, 35</a> <small>(Ronda Sant Pau)</small></li>
+        <li><a href="../../?id=b-02-235">Carrer Parlament, 47</a> <small>(Comte Borrell 56)</small></li>
+        <li><a href="../../?id=b-02-146">Carrer Rocafort, 446-444</a> <small>(Rocafort)</small></li>
+        <li><a href="../../?id=b-02-019">Carrer Tamarit, 109</a> <small>(Rocafort)</small></li>
+        <li><a href="../../?id=b-02-022">Carrer Viladomat, 39</a> <small>(Viladomat)</small></li>
+        <li><a href="../../?id=b-02-021">Carrer Viladomat, 81-83</a> <small>(Floridablanca)</small></li>
+        <li><a href="../../?id=b-02-147">Carrer Viladomat, 118</a> <small>(Gran Via de les Corts Catalanes)</small></li>
+        <li><a href="../../?id=b-02-017">Carrer Vilamari, 23</a> <small>(Sepúlveda)</small></li>
+        <li><a href="../../?id=b-02-080">Carrer Villarroel, 17</a> <small>(Floridablanca)</small></li>
+        <li><a href="../../?id=b-02-231">Jardins Maria Matilde Almedros, 81</a> <small>(Calàbria entre Gran Via i Sepúlveda)</small></li>
+        <li><a href="../../?id=b-02-227">Jardins Tete Montoliu, 18</a> <small>(Sepúlveda 90)</small></li>
+        <li><a href="../../?id=b-02-207">Jardins Tres Tombs, 31</a> <small>(Paral·lel amb Parlament)</small></li>
+        <li><a href="../../?id=b-02-180">Plaça Universitat, 9-10</a> <small>(Rda. Universitat)</small></li>
+        <li><a href="../../?id=b-02-128">Ronda Sant Pau, 1</a> <small>(Paral·lel)</small></li>
+      </ul>
+      <h3>Sants <small>(1)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-214">Carrer Josep Tarradellas, 60</a> <small>(Entença)</small></li>
+      </ul>
+      <h3>Sin barrio en los datos <small>(1)</small></h3>
+      <ul class="dos">
+        <li><a href="../../?id=b-02-261">Jardins de Flora Tristan</a></li>
+      </ul>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anuncio</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
+      <p class="otras limpio">Otros distritos: <a href="../../distritos/ciutat-vella/">Ciutat Vella</a> · <a href="../../distritos/sants-montjuic/">Sants-Montjuïc</a> · <a href="../../distritos/les-corts/">Les Corts</a> · <a href="../../distritos/sarria-sant-gervasi/">Sarrià-Sant Gervasi</a> · <a href="../../distritos/gracia/">Gràcia</a> · <a href="../../distritos/horta-guinardo/">Horta-Guinardó</a> · <a href="../../distritos/nou-barris/">Nou Barris</a> · <a href="../../distritos/sant-andreu/">Sant Andreu</a> · <a href="../../distritos/sant-marti/">Sant Martí</a>.</p>
+      <p class="pie"><a href="../../acerca/#es">Quiénes somos y contacto</a> · <a href="../../privacidad/#es">Política de privacidad</a></p>
+    </div>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Fountains of Gràcia: all of them, by neighbourhood · Barcelona Fountains</title>
+  <meta name="description" content="The 123 fountains of Gràcia, Barcelona: the drinking fountains by neighbourhood, the historic ones with their story, the ornamental fountains and the water play areas, each with its link to the map.">
+  <link rel="canonical" href="https://fuentesapp.github.io/en/districts/gracia/">
+  <link rel="alternate" hreflang="es" href="https://fuentesapp.github.io/distritos/gracia/">
+  <link rel="alternate" hreflang="ca" href="https://fuentesapp.github.io/ca/districtes/gracia/">
+  <link rel="alternate" hreflang="en" href="https://fuentesapp.github.io/en/districts/gracia/">
+  <link rel="alternate" hreflang="x-default" href="https://fuentesapp.github.io/distritos/gracia/">
+  <meta property="og:title" content="Fountains of Gràcia: all of them, by neighbourhood">
+  <meta property="og:description" content="The 123 fountains of Gràcia, Barcelona: the drinking fountains by neighbourhood, the historic ones with their story, the ornamental fountains and the water play areas, each with its link to the map.">
+  <meta property="og:site_name" content="Fuentes Barcelona">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fuentesapp.github.io/en/districts/gracia/">
+  <meta property="og:image" content="https://fuentesapp.github.io/imagenes/dragon-del-park-guell/portada.webp">
+  <link rel="icon" type="image/png" href="../../../icono.png">
+  <style>
+    :root { --fondo: #f8f9ff; --texto: #191c20; --suave: #42474e; --primario: #00639b; --borde: #c2c7cf; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    nav { margin-bottom: 1.5rem; color: var(--suave); }
+    a { color: var(--primario); }
+    h1 { font-size: 1.6rem; font-weight: 500; margin: 2rem 0 .25rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+    p, li { color: var(--suave); }
+    ul { padding-left: 1.25rem; }
+    section { border-top: 1px solid var(--borde); margin-top: 2.5rem; }
+    section:first-of-type { border-top: 0; margin-top: 0; }
+    .correo { font-weight: 600; }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
+    .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
+    body.largo { background: #101820; }
+    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
+    body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
+    body.largo nav a { color: #fff; }
+    .tarjeta { background: var(--fondo); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding-top: .35rem; font-size: .8rem; color: var(--suave); }
+    figcaption a { color: inherit; }
+    .portada img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .portada figcaption { padding: .35rem 1.5rem 0; }
+    .cuerpo { padding: .25rem 1.5rem 2rem; }
+    .cuerpo h1 { margin-top: 1rem; font-size: 1.9rem; line-height: 1.2; }
+    .entrada { font-size: 1.1rem; color: var(--texto); }
+    .boton { display: inline-block; margin-top: .25rem; padding: .6rem 1.2rem; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 500; text-decoration: none; }
+    figure.lado { float: right; width: 38%; margin: .3rem 0 1rem 1.25rem; }
+    figure.ancha { margin: 1.25rem 0; clear: both; }
+    figure.lado.estrecha { width: 27%; }
+    figure.lado img, figure.ancha img { border-radius: 12px; }
+    .cuerpo h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    .cuerpo h3 { clear: both; }
+    .cuerpo h3 a { color: inherit; }
+    .otras { margin-top: 1.25rem; }
+    .refs { font-size: .85rem; color: var(--suave); }
+    .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
+    @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } figure.lado.estrecha { width: 55%; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
+    ul.dos { columns: 2; column-gap: 2rem; } ul.dos li { break-inside: avoid; }
+    .cuerpo h3 small { font-weight: 400; color: var(--suave); }
+    .con-foto { display: flex; gap: 1rem; align-items: flex-start; margin: 1.1rem 0; }
+    .con-foto img { display: block; width: 128px; height: 128px; object-fit: cover; border-radius: 12px; }
+    .con-foto > a { flex: none; }
+    .con-foto h3 { margin-top: 0; }
+    .con-foto p { margin: .25rem 0 0; }
+    .con-foto .credito { font-size: .8rem; color: var(--suave); }
+    .con-foto .credito a { color: inherit; }
+    @media (max-width: 560px) { ul.dos { columns: 1; } .con-foto img { width: 92px; height: 92px; } }
+</style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
+</head>
+<body class="largo">
+<div class="fondo" style="background-image: url('../../../imagenes/dragon-del-park-guell/portada.webp')" aria-hidden="true"></div>
+<main>
+  <nav><a href="../../../">Map</a> · <a href="../../../en/stories/">Stories</a> · <a href="../../../distritos/gracia/" hreflang="es" lang="es">Castellano</a> · <a href="../../../ca/districtes/gracia/" hreflang="ca" lang="ca">Català</a></nav>
+  <article class="tarjeta">
+    <figure class="portada"><img src="../../../imagenes/dragon-del-park-guell/portada.webp" alt="The dragon on the stairway, in September 2005, before the attack of 2007."><figcaption>The dragon on the stairway, in September 2005, before the attack of 2007. <a href="https://commons.wikimedia.org/wiki/File:Lizard-Parc_Guell._2005_-_panoramio.jpg" target="_blank" rel="noopener">Photo: simon tunstall · CC BY 3.0</a></figcaption></figure>
+    <div class="cuerpo">
+      <h1>Fountains of Gràcia</h1>
+      <p class="entrada">Gràcia has 123 fountains: 108 drinking fountains, 2 historic drinking fountains and 13 ornamental fountains.</p>
+      <p>This page gathers them all. First come the ones with a story to tell, with a link to their page, and then the rest, by neighbourhood. Each name leads to that fountain on the map, with its photos and directions.</p>
+      <h2 class="limpio">Parks, groups and great fountains</h2>
+      <p>Longer pages with the history of a park, a group or a single fountain in this district.</p>
+      <ul>
+        <li><a href="../../../en/passeig-de-sant-joan/">The Font d'Hèrcules and the passeig de Sant Joan</a>: A Hercules of 1802 that came from a vanished promenade beside the Ciutadella, the garden promenade of 1930 with its library benches and the two twin fountains at Sant Antoni Maria Claret.</li>
+        <li><a href="../../../en/fountains-of-gracia/">Other ornamental fountains in Gràcia</a>: The history of the ornamental fountains in Gràcia that are not in a park with its own page: who made them, when, and what they represent.</li>
+        <li><a href="../../../en/placa-de-lesseps/">The fountains of the plaça de Lesseps</a>: A raised channel that pours water into a pool, in memory of the Suez Canal: Albert Viaplana's remodelling of 2009, the square cut in two by the Ronda del Mig and why it is named after Lesseps.</li>
+        <li><a href="../../../en/creueta-del-coll/">The Parc de la Creueta del Coll</a>: A quarry turned into a park in 1987: the design by Martorell, Bohigas and Mackay, Chillida's 54-tonne sculpture hanging over the water and the lake where the neighbourhood bathes in summer.</li>
+        <li><a href="../../../en/park-guell-dragon/">The Park Güell dragon</a>: One of the best-known fountains in Barcelona: who made it and when, what it is made of, where its water came from, what happened to it in 2007 and how to visit it.</li>
+        <li><a href="../../../en/hercules-fountain/">The Font d'Hèrcules</a>: A stone Hercules of 1802, made for a promenade that no longer exists: who carved it, what it represents, where it has stood and why it turned orange.</li>
+        <li><a href="../../../en/olympic-fountains/">The fountains of the 1992 Olympic Games</a>: The fountains the 1992 Olympic Games left in Barcelona: the one in plaça dels Voluntaris, the Cobi fountain, the pools of the Anella Olímpica and the eight that commemorate the Games around the city's neighbourhoods.</li>
+      </ul>
+      <h2 class="limpio">Historic drinking fountains</h2>
+      <p>The drinking fountains that have a name and a history of their own. Each name leads to its page.</p>
+      <div class="con-foto"><a href="../../../en/fountain/b-06-081/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-06-081_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-06-081/">Font de Domènech Sanllehy</a></h3><p>A stone monolith with the portrait of Domènec Sanllehy and a water channel, from 1928.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Dom%C3%A8nech_Sanllehy.jpg" target="_blank" rel="noopener">Photo: Pere prlpz · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-06-118/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-06-118_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-06-118/">Font de la Caputxeta</a></h3><p>Little Red Riding Hood with her basket and a wolf that looks like a dog, in bronze. It is the work of Josep Tenas i Alivés, from 1921.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:063_Font_de_la_Caputxeta%2C_pg._de_Sant_Joan.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <h2 class="limpio">Ornamental fountains</h2>
+      <p>Fountains, ponds, cascades and jets that are there to be looked at: their water is not for drinking.</p>
+      <h3>el Camp d'en Grassot i Gràcia Nova <small>(3)</small></h3>
+      <p><a href="../../../?id=o-06-015">Font de Sant Antoni Maria Claret (mar)</a>, <a href="../../../?id=o-06-014">Font de Sant Antoni Maria Claret (muntanya)</a>, <a href="../../../?id=o-06-009">Font d'Hèrcules</a>.</p>
+      <h3>el Coll <small>(2)</small></h3>
+      <p><a href="../../../?id=o-06-006">Estany Superior</a>, <a href="../../../?id=o-06-008">Llac de la Creueta del Coll</a>.</p>
+      <h3>la Salut <small>(1)</small></h3>
+      <p><a href="../../../?id=o-06-016">Font del Drac</a>.</p>
+      <h3>la Vila de Gràcia <small>(4)</small></h3>
+      <p><a href="../../../?id=o-06-002">Font a les Colles de Sant Medir</a>, <a href="../../../?id=o-06-010">Font de la Plaça de Narcís Oller</a>, <a href="../../../?id=o-06-013">Guèiser Circular</a>, <a href="../../../?id=o-06-001">Sortidor de l'Aurora (Jardins de Salvador Espriu)</a>.</p>
+      <h3>Vallcarca i els Penitents <small>(3)</small></h3>
+      <p><a href="../../../?id=o-06-012">Cascada de la plaça de Lesseps</a>, <a href="../../../?id=o-06-007">Font de Sant Salvador</a>, <a href="../../../?id=o-06-011">Xip-xap</a>.</p>
+      <h2 class="limpio">Drinking fountains, by neighbourhood</h2>
+      <p>The street fountains with drinking water. The ordinary ones have no name of their own: they are listed by address, with the reference used in the City Council's data in brackets.</p>
+      <h3>el Camp d'en Grassot i Gràcia Nova <small>(16)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-112">Carrer Bailen, 228</a> <small>(Sant Antoni Maria Claret)</small></li>
+        <li><a href="../../../?id=b-06-128">Carrer Camelies, 42.B</a></li>
+        <li><a href="../../../?id=b-06-010">Carrer Corsega, 471-477</a> <small>(Grassot)</small></li>
+        <li><a href="../../../?id=b-06-080">Carrer Escorial, 168</a> <small>(C. ESCORIAL)</small></li>
+        <li><a href="../../../?id=b-06-050">Carrer Industria, 35-37</a> <small>(Industria)</small></li>
+        <li><a href="../../../?id=b-06-055">Carrer Napols, 57-59</a> <small>(Indústria)</small></li>
+        <li><a href="../../../?id=b-06-021">Carrer Pare Lainez, 41</a> <small>(Pare Lainez)</small></li>
+        <li><a href="../../../?id=b-06-019">Carrer Pi i Margall, 41-45</a> <small>(Encarnació)</small></li>
+        <li><a href="../../../?id=b-06-008">Carrer Roger de Flor, 318</a> <small>(Sant Antoni Maria Claret)</small></li>
+        <li><a href="../../../?id=b-06-056">Carrer Rossello, 393-395</a> <small>(Sicília)</small></li>
+        <li><a href="../../../?id=b-06-009">Carrer Sardenya, 351</a> <small>(Córsega)</small></li>
+        <li><a href="../../../?id=b-06-138">Jardins Antoni Puigvert, 62-54</a> <small>(Sicília entre Indústria i Córsega)</small></li>
+        <li><a href="../../../?id=b-06-153">Passatge Llavallol, 303-321</a></li>
+        <li><a href="../../../?id=b-06-117">Passeig Sant Joan, 155</a></li>
+        <li><a href="../../../?id=b-06-115">Passeig Sant Joan, 208-206</a></li>
+        <li><a href="../../../?id=b-06-007">Travessera de Gràcia, 230</a> <small>(Pg Sant Joan)</small></li>
+      </ul>
+      <h3>el Carmel <small>(1)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-104">Carrer Pau Ferran, 31</a></li>
+      </ul>
+      <h3>el Coll <small>(12)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-109">Bxda Sant Maria, 14-18</a></li>
+        <li><a href="../../../?id=b-06-049">Carrer Balears, 12</a> <small>(Balears)</small></li>
+        <li><a href="../../../?id=b-06-035">Carrer Castellterçol, 30-24</a> <small>(Parc Creueta del Coll)</small></li>
+        <li><a href="../../../?id=b-06-152">Carrer Jaume Cabrera, 6-4</a></li>
+        <li><a href="../../../?id=b-06-151">Carrer Jaume Cabrera, 6-4</a> <small>(costat escales)</small></li>
+        <li><a href="../../../?id=b-06-124">Carrer Jaume Cascalls, 22-20</a> <small>(Jaume Cascalls)</small></li>
+        <li><a href="../../../?id=b-06-123">Carrer Portell, 2</a> <small>(Pça Grau Miró)</small></li>
+        <li><a href="../../../?id=b-06-154">Parc Creueta del Coll, 22</a> <small>(Zona de pícnic)</small></li>
+        <li><a href="../../../?id=b-06-088">Parc Creueta del Coll, 37-47</a> <small>(Parc Creueta del Coll)</small></li>
+        <li><a href="../../../?id=b-06-036">Parc Creueta del Coll, 38.B</a> <small>(Parc Creueta del Coll)</small></li>
+        <li><a href="../../../?id=b-06-034">Parc Creueta del Coll, 38.B</a> <small>(Parc Creueta del Coll)</small></li>
+        <li><a href="../../../?id=b-06-082">Parc Güell, 20.K</a> <small>(Parc Güell (entrada principal))</small></li>
+      </ul>
+      <h3>la Salut <small>(15)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-132">Avinguda Coll del Portell, 95-99</a> <small>(Parc Güell)</small></li>
+        <li><a href="../../../?id=b-06-041">Carrer Mercedes, 19</a> <small>(a la dreta de l'escalinata principal)</small></li>
+        <li><a href="../../../?id=b-06-119">Carrer Olot, 24</a> <small>(Parc Güell)</small></li>
+        <li><a href="../../../?id=b-06-155">Jardins Menendez Y Pelayo, 4</a></li>
+        <li><a href="../../../?id=b-06-156">Jardins Menendez Y Pelayo, 40</a></li>
+        <li><a href="../../../?id=b-06-100">Jardins Menendez Y Pelayo, 54</a> <small>(Jardins Menendez Pelayo (petancas))</small></li>
+        <li><a href="../../../?id=b-06-120">Parc Güell, 12</a> <small>(Parc Güell (al camí sobre la plaça central))</small></li>
+        <li><a href="../../../?id=b-06-137">Parc Güell, 23.B</a> <small>(Parc Güell (zona merendero))</small></li>
+        <li><a href="../../../?id=b-06-131">Parc Güell, 49</a> <small>(Parc Güell)</small></li>
+        <li><a href="../../../?id=b-06-026">Passatge Napoleo, 14</a> <small>(Sargelet / Valldoreix)</small></li>
+        <li><a href="../../../?id=b-06-028">Rambla Mercedes, 5</a> <small>(Av Santuari)</small></li>
+        <li><a href="../../../?id=b-06-027">Rambla Mercedes, 13-15</a> <small>(Rambla Mercedes)</small></li>
+        <li><a href="../../../?id=b-06-129">Ronda Mig, 1</a> <small>(Secretari Coloma)</small></li>
+        <li><a href="../../../?id=b-06-042">Ronda Mig, 63</a> <small>(Av Santuari)</small></li>
+        <li><a href="../../../?id=b-06-130">Ronda Mig, 125-127</a></li>
+      </ul>
+      <h3>la Vila de Gràcia <small>(40)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-058">Abdó Terradas, 4-12</a></li>
+        <li><a href="../../../?id=b-06-146">Avinguda Princep d'Asturies, 68-66</a> <small>(Travessera de Gràcia)</small></li>
+        <li><a href="../../../?id=b-06-002">c/ Gràcia, 7</a> <small>(C/ Gràcia cantonada Apel·les Fenosa)</small></li>
+        <li><a href="../../../?id=b-06-004">Carrer Bailen, 203</a> <small>(Monistrol)</small></li>
+        <li><a href="../../../?id=b-06-003">Carrer Corsega, 373-377</a> <small>(Corsega)</small></li>
+        <li><a href="../../../?id=b-06-022">Carrer Encarnacio, 41</a> <small>(Torrent de les Flors)</small></li>
+        <li><a href="../../../?id=b-06-020">Carrer Escorial, 15</a> <small>(Sant Lluis)</small></li>
+        <li><a href="../../../?id=b-06-076">Carrer Gran de Gracia, 177-181</a> <small>(Breton de los Herreros)</small></li>
+        <li><a href="../../../?id=b-06-095">Carrer Montmany, 8</a></li>
+        <li><a href="../../../?id=b-06-051">Carrer Puigmarti, 32</a> <small>(Torrijos)</small></li>
+        <li><a href="../../../?id=b-06-053">Carrer Rabassa, 23</a> <small>(Rabassa)</small></li>
+        <li><a href="../../../?id=b-06-017">Carrer Sant Lluis, 16</a> <small>(Sant Lluis)</small></li>
+        <li><a href="../../../?id=b-06-147">Carrer Santa Rosa, 4</a></li>
+        <li><a href="../../../?id=b-06-110">Carrer Seneca, 1</a> <small>(Seneca)</small></li>
+        <li><a href="../../../?id=b-06-001">Carrer Torrent de l'Olla, 26</a> <small>(Llibertat)</small></li>
+        <li><a href="../../../?id=b-06-005">Carrer Torrent de l'Olla, 98</a> <small>(Puigmartí)</small></li>
+        <li><a href="../../../?id=b-06-006">Carrer Torrijos, 8</a> <small>(Torrijos)</small></li>
+        <li><a href="../../../?id=b-06-126">Jardins Mestre Balcells, 59.I</a> <small>(Jardins del Mestre Balcells)</small></li>
+        <li><a href="../../../?id=b-06-012">Passeig Gracia, 126</a> <small>(Gran de Gràcia / Bonavista)</small></li>
+        <li><a href="../../../?id=b-06-158">Plaça del Poble Romaní</a></li>
+        <li><a href="../../../?id=b-06-136">Plaça Diamant, 3</a> <small>(front nº 9-10)</small></li>
+        <li><a href="../../../?id=b-06-150">Plaça Dones del 36, 22</a> <small>(-)</small></li>
+        <li><a href="../../../?id=b-06-077">Plaça Gal·la Placidia, 1-7</a> <small>(PL. GAL.LA PLACIDIA)</small></li>
+        <li><a href="../../../?id=b-06-013">Plaça Gal·la Placidia, 22</a> <small>(-)</small></li>
+        <li><a href="../../../?id=b-06-125">Plaça Joanic, 65</a></li>
+        <li><a href="../../../?id=b-06-096">Plaça John Lennon, 30</a> <small>(John Lennon)</small></li>
+        <li><a href="../../../?id=b-06-140">Plaça Lesseps, 7-6</a></li>
+        <li><a href="../../../?id=b-06-142">Plaça Lesseps, 12</a> <small>(Lesseps / Torrent de l'Olla)</small></li>
+        <li><a href="../../../?id=b-06-086">Plaça Llibertat, 11</a> <small>(Davant del mercat)</small></li>
+        <li><a href="../../../?id=b-06-085">Plaça Llibertat, 27</a> <small>(Sant Cristofol / Benet Mercader)</small></li>
+        <li><a href="../../../?id=b-06-079">Plaça Nord, 10-8</a></li>
+        <li><a href="../../../?id=b-06-011">Plaça Raspall, 26</a> <small>(Pça Raspall (3 grifos))</small></li>
+        <li><a href="../../../?id=b-06-121">Plaça Revolucio de Setembre 1868, 1</a> <small>(Terol - Ramon i Cajal)</small></li>
+        <li><a href="../../../?id=b-06-059">Plaça Sol, 20-19</a> <small>(Pça Sol)</small></li>
+        <li><a href="../../../?id=b-06-015">Plaça Trilla, 6-5</a> <small>(Magdalena / Pça Trilla)</small></li>
+        <li><a href="../../../?id=b-06-084">Plaça Vila de Gràcia, 18</a></li>
+        <li><a href="../../../?id=b-06-078">Plaça Virreina, 6-5</a></li>
+        <li><a href="../../../?id=b-06-075">Placeta Sant Miquel, 56</a> <small>(Luis Antunez)</small></li>
+        <li><a href="../../../?id=b-06-052">Rambla Prat, 7</a> <small>(Gran de Gràcia)</small></li>
+        <li><a href="../../../?id=b-06-102">Travessera de Gràcia, 131</a></li>
+      </ul>
+      <h3>Vallcarca i els Penitents <small>(22)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-159">Anna Piferrer</a> <small>(Jardins Margaret Michaelis)</small></li>
+        <li><a href="../../../?id=b-06-135">Avinguda Republica Argentina, 2.B</a> <small>(Jardins Manel Blancafort)</small></li>
+        <li><a href="../../../?id=b-06-144">Avinguda Vallcarca, 1</a> <small>(Av Vallcarca / General Mitre)</small></li>
+        <li><a href="../../../?id=b-06-029">Avinguda Vallcarca, 53.B</a> <small>(Ballester / Agramunt)</small></li>
+        <li><a href="../../../?id=b-06-122">Avinguda Vallcarca, 235-237</a> <small>(al costat de la gasolinera)</small></li>
+        <li><a href="../../../?id=b-06-044">Carrer Argentera, 28</a> <small>(Av Hospital Militar)</small></li>
+        <li><a href="../../../?id=b-06-033">Carrer Ballester, 81</a> <small>(Sota antiga Casita Blanca)</small></li>
+        <li><a href="../../../?id=b-06-043">Carrer Esteve Terrades, 14-8</a> <small>(Parc darrer Delfos)</small></li>
+        <li><a href="../../../?id=b-06-048">Carrer Farigola, 65</a> <small>(Farigola / Remei)</small></li>
+        <li><a href="../../../?id=b-06-127">Carrer Gomis, 20-14</a> <small>(Av Vallcarca)</small></li>
+        <li><a href="../../../?id=b-06-101">Carrer Gomis, 23</a></li>
+        <li><a href="../../../?id=b-06-087">Carrer Gomis, 79-81</a> <small>(Av Vallcarca)</small></li>
+        <li><a href="../../../?id=b-06-039">Carrer Gutenberg, 13-17</a> <small>(Gutenberg)</small></li>
+        <li><a href="../../../?id=b-06-139">Carrer Mare de Deu del Coll, 90.B</a></li>
+        <li><a href="../../../?id=b-06-031">Carrer Morell, 2</a> <small>(Baró de la Barre)</small></li>
+        <li><a href="../../../?id=b-06-148">Carrer Sant Camil, 5</a> <small>(Jardins Maria Baldó)</small></li>
+        <li><a href="../../../?id=b-06-111">Carrer Veciana, 86</a> <small>(tocant Ronda de Dalt)</small></li>
+        <li><a href="../../../?id=b-06-157">Farigola, 17-19</a> <small>(Casal de Barri Can Carol)</small></li>
+        <li><a href="../../../?id=b-06-040">Passeig Vall d'Hebron, 59-63</a> <small>(Golgota (pistes petanca))</small></li>
+        <li><a href="../../../?id=b-06-098">Plaça Alfonso Comin, 1-15</a> <small>(Pça Alfonso Comin (centre plaça))</small></li>
+        <li><a href="../../../?id=b-06-143">Plaça Lesseps, 19</a> <small>(General Mitre / Av Vallcarca)</small></li>
+        <li><a href="../../../?id=b-06-145">Plaça Lesseps, 22-21</a> <small>(Riera de Vallcarca / Lesseps)</small></li>
+      </ul>
+      <h3>No neighbourhood in the data <small>(2)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-06-161">Av. Vallcarca, 130</a></li>
+        <li><a href="../../../?id=b-06-160">Travessera de Gràcia, 253</a></li>
+      </ul>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Advertisement</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
+      <p class="otras limpio">Other districts: <a href="../../../en/districts/ciutat-vella/">Ciutat Vella</a> · <a href="../../../en/districts/eixample/">Eixample</a> · <a href="../../../en/districts/sants-montjuic/">Sants-Montjuïc</a> · <a href="../../../en/districts/les-corts/">Les Corts</a> · <a href="../../../en/districts/sarria-sant-gervasi/">Sarrià-Sant Gervasi</a> · <a href="../../../en/districts/horta-guinardo/">Horta-Guinardó</a> · <a href="../../../en/districts/nou-barris/">Nou Barris</a> · <a href="../../../en/districts/sant-andreu/">Sant Andreu</a> · <a href="../../../en/districts/sant-marti/">Sant Martí</a>.</p>
+      <p class="pie"><a href="../../../acerca/#en">About us and contact</a> · <a href="../../../privacidad/#en">Privacy policy</a></p>
+    </div>
+  </article>
+</main>
+</body>
+</html>

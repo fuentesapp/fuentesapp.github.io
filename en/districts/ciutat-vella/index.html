@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Fountains of Ciutat Vella: all of them, by neighbourhood · Barcelona Fountains</title>
+  <meta name="description" content="The 139 fountains of Ciutat Vella, Barcelona: the drinking fountains by neighbourhood, the historic ones with their story, the ornamental fountains and the water play areas, each with its link to the map.">
+  <link rel="canonical" href="https://fuentesapp.github.io/en/districts/ciutat-vella/">
+  <link rel="alternate" hreflang="es" href="https://fuentesapp.github.io/distritos/ciutat-vella/">
+  <link rel="alternate" hreflang="ca" href="https://fuentesapp.github.io/ca/districtes/ciutat-vella/">
+  <link rel="alternate" hreflang="en" href="https://fuentesapp.github.io/en/districts/ciutat-vella/">
+  <link rel="alternate" hreflang="x-default" href="https://fuentesapp.github.io/distritos/ciutat-vella/">
+  <meta property="og:title" content="Fountains of Ciutat Vella: all of them, by neighbourhood">
+  <meta property="og:description" content="The 139 fountains of Ciutat Vella, Barcelona: the drinking fountains by neighbourhood, the historic ones with their story, the ornamental fountains and the water play areas, each with its link to the map.">
+  <meta property="og:site_name" content="Fuentes Barcelona">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fuentesapp.github.io/en/districts/ciutat-vella/">
+  <meta property="og:image" content="https://fuentesapp.github.io/imagenes/ciutadella/portada.webp">
+  <link rel="icon" type="image/png" href="../../../icono.png">
+  <style>
+    :root { --fondo: #f8f9ff; --texto: #191c20; --suave: #42474e; --primario: #00639b; --borde: #c2c7cf; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    nav { margin-bottom: 1.5rem; color: var(--suave); }
+    a { color: var(--primario); }
+    h1 { font-size: 1.6rem; font-weight: 500; margin: 2rem 0 .25rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+    p, li { color: var(--suave); }
+    ul { padding-left: 1.25rem; }
+    section { border-top: 1px solid var(--borde); margin-top: 2.5rem; }
+    section:first-of-type { border-top: 0; margin-top: 0; }
+    .correo { font-weight: 600; }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
+    .pie { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--borde); font-size: .9rem; }
+    body.largo { background: #101820; }
+    .fondo { position: fixed; inset: -60px; z-index: -1; background: center / cover no-repeat; filter: blur(30px) brightness(0.55) saturate(1.3); }
+    body.largo main { max-width: 46rem; padding: 1rem 1rem 3rem; }
+    body.largo nav { margin: .5rem .5rem 1rem; color: #fff; }
+    body.largo nav a { color: #fff; }
+    .tarjeta { background: var(--fondo); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding-top: .35rem; font-size: .8rem; color: var(--suave); }
+    figcaption a { color: inherit; }
+    .portada img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .portada figcaption { padding: .35rem 1.5rem 0; }
+    .cuerpo { padding: .25rem 1.5rem 2rem; }
+    .cuerpo h1 { margin-top: 1rem; font-size: 1.9rem; line-height: 1.2; }
+    .entrada { font-size: 1.1rem; color: var(--texto); }
+    .boton { display: inline-block; margin-top: .25rem; padding: .6rem 1.2rem; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 500; text-decoration: none; }
+    figure.lado { float: right; width: 38%; margin: .3rem 0 1rem 1.25rem; }
+    figure.ancha { margin: 1.25rem 0; clear: both; }
+    figure.lado.estrecha { width: 27%; }
+    figure.lado img, figure.ancha img { border-radius: 12px; }
+    .cuerpo h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    .cuerpo h3 { clear: both; }
+    .cuerpo h3 a { color: inherit; }
+    .otras { margin-top: 1.25rem; }
+    .refs { font-size: .85rem; color: var(--suave); }
+    .limpio { clear: both; }
+    .anuncio { clear: both; }
+    .rotulo-anuncio { display: none; margin: 0 0 .4rem; font-size: .7rem; color: var(--suave); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])), .anuncio.prueba { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+    .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) .rotulo-anuncio, .anuncio.prueba .rotulo-anuncio { display: block; }
+    .anuncio .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+    .anuncio.prueba .adsbygoogle { height: 280px; border-radius: 4px; background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px); }
+    @media (max-width: 560px) { figure.lado { float: none; width: 72%; margin: 1rem auto; } figure.lado.estrecha { width: 55%; } .cuerpo { padding: .25rem 1.1rem 1.5rem; } .cuerpo h1 { font-size: 1.6rem; } }
+    ul.dos { columns: 2; column-gap: 2rem; } ul.dos li { break-inside: avoid; }
+    .cuerpo h3 small { font-weight: 400; color: var(--suave); }
+    .con-foto { display: flex; gap: 1rem; align-items: flex-start; margin: 1.1rem 0; }
+    .con-foto img { display: block; width: 128px; height: 128px; object-fit: cover; border-radius: 12px; }
+    .con-foto > a { flex: none; }
+    .con-foto h3 { margin-top: 0; }
+    .con-foto p { margin: .25rem 0 0; }
+    .con-foto .credito { font-size: .8rem; color: var(--suave); }
+    .con-foto .credito a { color: inherit; }
+    @media (max-width: 560px) { ul.dos { columns: 1; } .con-foto img { width: 92px; height: 92px; } }
+</style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
+</head>
+<body class="largo">
+<div class="fondo" style="background-image: url('../../../imagenes/ciutadella/portada.webp')" aria-hidden="true"></div>
+<main>
+  <nav><a href="../../../">Map</a> · <a href="../../../en/stories/">Stories</a> · <a href="../../../distritos/ciutat-vella/" hreflang="es" lang="es">Castellano</a> · <a href="../../../ca/districtes/ciutat-vella/" hreflang="ca" lang="ca">Català</a></nav>
+  <article class="tarjeta">
+    <figure class="portada"><img src="../../../imagenes/ciutadella/portada.webp" alt="The Gran Cascada in the Parc de la Ciutadella."><figcaption>The Gran Cascada in the Parc de la Ciutadella. <a href="https://commons.wikimedia.org/wiki/File:Gran_Cascada1.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></figcaption></figure>
+    <div class="cuerpo">
+      <h1>Fountains of Ciutat Vella</h1>
+      <p class="entrada">Ciutat Vella has 139 fountains: 99 drinking fountains, 17 historic drinking fountains, 22 ornamental fountains and 1 water play area.</p>
+      <p>This page gathers them all. First come the ones with a story to tell, with a link to their page, and then the rest, by neighbourhood. Each name leads to that fountain on the map, with its photos and directions.</p>
+      <h2 class="limpio">Parks, groups and great fountains</h2>
+      <p>Longer pages with the history of a park, a group or a single fountain in this district.</p>
+      <ul>
+        <li><a href="../../../en/fountains-of-ciutat-vella/">Other ornamental fountains in Ciutat Vella</a>: The history of the ornamental fountains in Ciutat Vella that are not in a park with its own page: who made them, when, and what they represent.</li>
+        <li><a href="../../../en/ciutadella/">The fountains of the Parc de la Ciutadella</a>: From military fortress to park: the history of the Parc de la Ciutadella and its water, and what each of its fountains has to tell, from the Gran Cascada to the Dama del Paraigües.</li>
+        <li><a href="../../../en/homage-to-picasso/">Antoni Tàpies's “Homenatge a Picasso”</a>: A glass cube with water and furniture pierced by beams: what Antoni Tàpies's monument to Picasso is, why it was made, what its sentences say and why it is so hard to maintain.</li>
+        <li><a href="../../../en/olympic-fountains/">The fountains of the 1992 Olympic Games</a>: The fountains the 1992 Olympic Games left in Barcelona: the one in plaça dels Voluntaris, the Cobi fountain, the pools of the Anella Olímpica and the eight that commemorate the Games around the city's neighbourhoods.</li>
+        <li><a href="../../../en/desconsol/">Josep Llimona's “Desconsol”</a>: The story of “Desconsol”, Josep Llimona's nude in the pond in front of the Parlament, in the Parc de la Ciutadella: from a tomb on Montjuïc to the 1907 prize, Forestier's garden, the 1984 copy and where the original marble is.</li>
+        <li><a href="../../../en/lady-with-the-umbrella/">The Dama del Paraigües</a>: The story of the Dama del Paraigües, the sculpture by Joan Roig i Solé that has crowned a fountain in the Parc de la Ciutadella since 1884: why she carries an umbrella, who the model may have been, the mockery of the press and how she ended up inside the Zoo.</li>
+        <li><a href="../../../en/placa-reial/">The Font de les Tres Gràcies and the plaça Reial</a>: The convent that became a square, the monument to Ferdinand the Catholic that never got beyond its pedestal, the French cast-iron fountain of 1876, its years in the Poblenou and Gaudí's two street lamps.</li>
+        <li><a href="../../../en/font-de-neptu/">The Font de Neptú</a>: A stone Neptune of 1826 that supplied water to ships in the port, spent years on Montjuïc and in a warehouse, and since 1983 has stood in front of the basilica of La Mercè. Who made it, where it has been and what does not add up in its story.</li>
+        <li><a href="../../../en/font-del-geni-catala/">The Font del Geni Català</a>: A marble fountain of 1856 in the pla de Palau: why it was dedicated to the Marquis of Campo Sagrado, who made it, what its figures represent and the story of the nude genius that crowns it.</li>
+        <li><a href="../../../en/font-de-sant-felip-neri/">The fountain in the plaça de Sant Felip Neri</a>: The eight-sided fountain in the plaça de Sant Felip Neri, in the Barri Gòtic: who made it in 1960, the two statuettes stolen from it, the 1938 bombing that scarred the church and how the square was rebuilt.</li>
+        <li><a href="../../../en/gran-cascada/">The Gran Cascada of the Parc de la Ciutadella</a>: The story of the Gran Cascada in the Parc de la Ciutadella: how a small fountain became a monument, who made each sculpture, what is attributed to Gaudí and what lies behind the water.</li>
+      </ul>
+      <h2 class="limpio">Historic drinking fountains</h2>
+      <p>The drinking fountains that have a name and a history of their own. Each name leads to its page.</p>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-051/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-051_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-051/">Font de canaletes de la Rambla</a></h3><p>Dating from 1892 and designed by Pere Falqués. Legend has it that whoever drinks from it will return to Barcelona.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Canaletes.jpg" target="_blank" rel="noopener">Photo: Darz Mol · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-067/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-067_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-067/">Font de la Maja madrilenya</a></h3><p>A maja with a fan, in white marble, by Lluís Montané i Mollfulleda. It was inaugurated during the Mercè festival of 1958.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Fuente_Maja_madrile%C3%B1a.jpg" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 4.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-057/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-057_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-057/">Font de la Plaça Sant Pere</a></h3><p>A wrought-iron Modernista (Catalan Art Nouveau) fountain with a neo-Gothic air, designed by Pere Falqués in 1893. It was installed in 1895.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_modernista_de_Pere_Falqu%C3%A9s_a_la_Pla%C3%A7a_de_Sant_Pere.jpg" target="_blank" rel="noopener">Photo: Xavier Caballe · CC BY-SA 2.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-104/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-104_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-104/">Font de la Portaferrissa</a></h3><p>A fountain from 1604 under an arch of tiles that depict an 18th-century scene of everyday life.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:024_Barcelona_(5604389486).jpg" target="_blank" rel="noopener">Photo: Skin - ubx · CC BY 2.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-062/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-062_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-062/">Font de la Violetera. Homenatge a Raquel Meller 1966</a></h3><p>A flower seller with violets, in bronze: Josep Viladomat's 1966 tribute to the cuplé singer Raquel Meller.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:045_Font_de_Raquel_Meller%2C_Nou_de_la_Rambla_-_Paral%C2%B7lel.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-091/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-091_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-091/">Font de Sant Just</a></h3><p>A Gothic fountain with Saint Justus between coats of arms and a falcon with its prey. Legend has it that Joan Fiveller found the spring while out hunting.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Sant_Just_P1100905.JPG" target="_blank" rel="noopener">Photo: Pere prlpz · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-089/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-089_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-089/">Font de Santa Anna</a></h3><p>A fountain from 1356 clad in Noucentista ceramics by Josep Aragay, from 1918.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Santa_Anna%2C_davant_la_Casa_Bassols.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-145/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-145_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-145/">Font de Santa Caterina</a></h3><p>A 2006 fountain by Enric Miralles and Benedetta Tagliabue, made with stones from the old convent and marble basins from the salt-cod stalls.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Santa_Caterina.jpg" target="_blank" rel="noopener">Photo: Cataleirxs · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-055/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-055_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-055/">Font de Santa Eulàlia. Font del Padró</a></h3><p>An obelisk about ten metres high with Saint Eulàlia at the top. Tradition places the saint's martyrdom here.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Santa_Eul%C3%A0lia.JPG" target="_blank" rel="noopener">Photo: Canaan · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-092/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-092_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-092/">Font de Santa Maria. Font dels Senyors</a></h3><p>From around 1402-1403, it is the least altered of the three Gothic fountains that survive.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_de_Santa_Maria_(davant_de_Santa_Maria_del_Mar).jpg" target="_blank" rel="noopener">Photo: Jordiferrer · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-136/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-136_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-136/">Font del Carme</a></h3><p>Two young faces on either side of a lion: a Noucentista fountain by Josep Goday, from 1931.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:42_Font_del_Carme.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-082/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-082_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-082/">Font del Carrer Nou de la Rambla</a></h3><p>A 19th-century stone fountain with the Barcelona coat of arms. Art Públic says that lightning struck it in 1879 and that local residents stopped its removal several times.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_del_carrer_Nou_de_la_Rambla_P1100847.JPG" target="_blank" rel="noopener">Photo: Pere López · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-087/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-087_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-087/">Font del Pla de la Boqueria</a></h3><p>A neoclassical fountain from 1830, with a coat of arms bearing the club and lion skin of Hercules.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:025_Font_del_pla_de_la_Boqueria.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-121/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-121_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-121/">Font del Trinxa</a></h3><p>A cheeky, barefoot boy playing with the water, in bronze: a work by Josep Campeny i Santamaria, from 1912.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_del_Trinxa.JPG" target="_blank" rel="noopener">Photo: Jordiferrer · CC BY-SA 3.0</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-153/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-153_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-153/">Font dels quatre nens</a></h3><p>A variant of the Wallace fountain: here it is four children, not caryatids, that hold up the dome.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:73_Font_dels_Quatre_Nens.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-132/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-132_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-132/">Font homenatge als Santpere</a></h3><p>The tiered seating of a Greek theatre and a frieze like a comic strip, in tribute to Josep and Mary Santpere.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:08_Als_Santpere,_Rambla_de_Santa_M%C3%B2nica.jpg" target="_blank" rel="noopener">Photo: Enfo · CC BY-SA 3.0 es</a></p></div></div>
+      <div class="con-foto"><a href="../../../en/fountain/b-01-063/" tabindex="-1" aria-hidden="true"><img src="../../../fotos/libre_b-01-063_1.webp" alt="" loading="lazy"></a><div><h3><a href="../../../en/fountain/b-01-063/">Les fonts Wallace</a></h3><p>An original 19th-century Wallace fountain: four cast-iron caryatids holding up a dome.</p><p class="credito"><a href="https://commons.wikimedia.org/wiki/File:Font_Wallace_(rambla_pasaje_Banca).jpg" target="_blank" rel="noopener">Photo: Camille Hardy · CC BY-SA 3.0 es</a></p></div></div>
+      <h2 class="limpio">Water play areas</h2>
+      <p>Splash areas to play in during the summer. The opening times, the same for all of them, and how they work are on <a href="../../../en/water-play/">Water play areas in Barcelona</a>.</p>
+      <ul>
+        <li><a href="../../../?id=o-01-030">Font de refresc Pl Caramelles</a></li>
+      </ul>
+      <h2 class="limpio">Ornamental fountains</h2>
+      <p>Fountains, ponds, cascades and jets that are there to be looked at: their water is not for drinking.</p>
+      <h3>el Barri Gòtic <small>(4)</small></h3>
+      <p><a href="../../../?id=o-01-006">Font de la plaça de Sant Felip Neri</a>, <a href="../../../?id=o-01-013">Font de les Tres Gràcies</a>, <a href="../../../?id=o-01-002">Font de Neptú (Font del Vell)</a>, <a href="../../../?id=o-01-007">Monument a l'Almirall Galceran Marquet</a>.</p>
+      <h3>el Raval <small>(5)</small></h3>
+      <p><a href="../../../?id=o-01-020">Als Santpere</a>, <a href="../../../?id=o-01-005">Font del Doctor Fleming</a>, <a href="../../../?id=o-01-015">Font dels Jardins de Rubió i Lluch</a>, <a href="../../../?id=o-01-001">Font d'Emili Vendrell</a>, <a href="../../../?id=o-01-023">Pilota</a>.</p>
+      <h3>la Barceloneta <small>(2)</small></h3>
+      <p><a href="../../../?id=o-01-021">Homenatge a Carmen Amaya</a>, <a href="../../../?id=o-01-018">Parc de les Cascades</a>.</p>
+      <h3>Sant Pere, Santa Caterina i la Ribera <small>(11)</small></h3>
+      <p><a href="../../../?id=o-01-029">Canal del passeig de Picasso</a>, <a href="../../../?id=o-01-009">Dama del Paraigües</a>, <a href="../../../?id=o-01-024">Font del Desconsol</a>, <a href="../../../?id=o-01-003">Font del Geni Català</a>, <a href="../../../?id=o-01-008">Font dels Nens (Gerro dels Nens)</a>, <a href="../../../?id=o-01-019">Font dels Tres Dragons</a>, <a href="../../../?id=o-01-012">Gran Cascada</a>, <a href="../../../?id=o-01-010">Gran Llac</a>, <a href="../../../?id=o-01-017">Homenatge a l'Exposició Universal de 1888</a>, <a href="../../../?id=o-01-014">Homenatge a Picasso</a>, <a href="../../../?id=o-01-016">La Cigonya i la Guineu</a>.</p>
+      <h2 class="limpio">Drinking fountains, by neighbourhood</h2>
+      <p>The street fountains with drinking water. The ordinary ones have no name of their own: they are listed by address, with the reference used in the City Council's data in brackets.</p>
+      <h3>el Barri Gòtic <small>(17)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-01-013">Carrer Capellans, 20-18</a> <small>(Magdalenes)</small></li>
+        <li><a href="../../../?id=b-01-157">Carrer Josep Pijoan, 5</a> <small>(Pl. Pijoan)</small></li>
+        <li><a href="../../../?id=b-01-064">Carrer la Rambla, 54</a> <small>(Reial, Pl)</small></li>
+        <li><a href="../../../?id=b-01-019">Carrer la Rambla, 120</a> <small>(magatzems Sepu)</small></li>
+        <li><a href="../../../?id=b-01-018">Carrer la Rambla, 128</a> <small>(Hotel Rivoli)</small></li>
+        <li><a href="../../../?id=b-01-052">Carrer Santa Anna, 39</a> <small>(Santa Anna)</small></li>
+        <li><a href="../../../?id=b-01-166">Carrer Sots-tinent Navarro, 16</a></li>
+        <li><a href="../../../?id=b-01-152">Carrer Tapineria, 1</a></li>
+        <li><a href="../../../?id=b-01-125">Mdor Port Vell, 3</a> <small>(frente Pl. Pau Vila)</small></li>
+        <li><a href="../../../?id=b-01-176">Pl Arc del Teatre</a></li>
+        <li><a href="../../../?id=b-01-169">Pl. de la Mercè</a></li>
+        <li><a href="../../../?id=b-01-016">Plaça Duc de Medinaceli, 1-1.B</a></li>
+        <li><a href="../../../?id=b-01-171">Plaça George Orwell, 5</a> <small>(Al costat del C/ Arenes)</small></li>
+        <li><a href="../../../?id=b-01-046">Plaça Ramon Berenguer el Gran, 2</a> <small>(Tapineria)</small></li>
+        <li><a href="../../../?id=b-01-066">Plaça Regomir, 1</a> <small>(Ciutat)</small></li>
+        <li><a href="../../../?id=b-01-094">Plaça Sant Miquel, 2</a></li>
+        <li><a href="../../../?id=b-01-065">Plaça Traginers, 3</a> <small>(centre plaça)</small></li>
+      </ul>
+      <h3>el Raval <small>(24)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-01-109">Carrer Abat Safont, 4-2</a> <small>(L'Abat Safont)</small></li>
+        <li><a href="../../../?id=b-01-039">Carrer Arc del Teatre, 64-62</a> <small>(Paral·lel)</small></li>
+        <li><a href="../../../?id=b-01-078">Carrer Carme, 51</a> <small>(Egipciaques)</small></li>
+        <li><a href="../../../?id=b-01-093">Carrer Floristes de la Rambla, 8.B</a> <small>(Floristes Rambles)</small></li>
+        <li><a href="../../../?id=b-01-074">Carrer Joaquin Costa, 33.B</a> <small>(Valldonzella)</small></li>
+        <li><a href="../../../?id=b-01-038">Carrer Lleialtat, 24-16</a> <small>(Rda. Sant Pau)</small></li>
+        <li><a href="../../../?id=b-01-075">Carrer Lleo, 1.B</a> <small>(Ferlandina)</small></li>
+        <li><a href="../../../?id=b-01-017">Carrer Montserrat, 12-14</a> <small>(Santa Madrona)</small></li>
+        <li><a href="../../../?id=b-01-023">Carrer Peu de la Creu, 32</a> <small>(Peu de la Creu)</small></li>
+        <li><a href="../../../?id=b-01-158">Carrer Ramelleres, 17-17.B</a> <small>(Pl. Vicenç Martorell)</small></li>
+        <li><a href="../../../?id=b-01-037">Carrer Reina Amalia, 33</a> <small>(Reina Amalia)</small></li>
+        <li><a href="../../../?id=b-01-083">Carrer Unio, 32</a> <small>(Penedides / Santa Margarida)</small></li>
+        <li><a href="../../../?id=b-01-167">Jardins Voltes d'En Cires, 23-39</a></li>
+        <li><a href="../../../?id=b-01-174">Pl Martina Castells</a></li>
+        <li><a href="../../../?id=b-01-061">Plaça Bonsucces, 2.B</a> <small>(Estafeta Correos)</small></li>
+        <li><a href="../../../?id=b-01-079">Plaça Canonge Colom, 61</a> <small>(Comerç)</small></li>
+        <li><a href="../../../?id=b-01-162">Plaça Caramelles, 7</a></li>
+        <li><a href="../../../?id=b-01-154">Plaça Castella, 8</a></li>
+        <li><a href="../../../?id=b-01-127">Plaça Pes de la Palla, 1</a></li>
+        <li><a href="../../../?id=b-01-130">Plaça Portal de la Pau, 1</a> <small>(Museu Marítim)</small></li>
+        <li><a href="../../../?id=b-01-022">Plaça Salvador Seguí, 16-17</a> <small>(Salvador Seguí)</small></li>
+        <li><a href="../../../?id=b-01-175">Portal de la Pau</a></li>
+        <li><a href="../../../?id=b-01-135">Rambla Raval, 4.B-2</a> <small>(Hospital)</small></li>
+        <li><a href="../../../?id=b-01-134">Rambla Raval, 43</a> <small>(Sant Pau)</small></li>
+      </ul>
+      <h3>la Barceloneta <small>(22)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-01-159">Carrer Andrea Doria, 32</a> <small>(Andrea Doria cantonada Miquel Boera)</small></li>
+        <li><a href="../../../?id=b-01-006">Carrer Balboa, 9</a> <small>(Balboa)</small></li>
+        <li><a href="../../../?id=b-01-156">Carrer Baluard, 32-30</a></li>
+        <li><a href="../../../?id=b-01-005">Carrer Carbonell, 9</a> <small>(C. Carbonell)</small></li>
+        <li><a href="../../../?id=b-01-004">Carrer Comte de Santa Clara, 11</a> <small>(Sant Carles)</small></li>
+        <li><a href="../../../?id=b-01-165">Carrer Ginebra, 43</a></li>
+        <li><a href="../../../?id=b-01-044">Carrer Judici, 1</a> <small>(C. Judici)</small></li>
+        <li><a href="../../../?id=b-01-027">Carrer Meer, 18</a> <small>(Mestrança / Meer)</small></li>
+        <li><a href="../../../?id=b-01-110">Carrer Pescadors, 53-55</a> <small>(Almirall Aixada)</small></li>
+        <li><a href="../../../?id=b-01-096">Passeig Joan de Borbo Comte de Barcelona, 2-2.A</a> <small>(Central)</small></li>
+        <li><a href="../../../?id=b-01-097">Passeig Joan de Borbo Comte de Barcelona, 21</a> <small>(Moll)</small></li>
+        <li><a href="../../../?id=b-01-095">Passeig Joan de Borbo Comte de Barcelona, 40-41</a> <small>(Moll)</small></li>
+        <li><a href="../../../?id=b-01-141">Passeig Maritim de la Barceloneta, 9</a></li>
+        <li><a href="../../../?id=b-01-142">Passeig Maritim de la Barceloneta, 11-13</a> <small>(Andrea Doria)</small></li>
+        <li><a href="../../../?id=b-01-150">Passeig Maritim de la Barceloneta, 15-21</a> <small>(Pg Marítim de la Barceloneta / C. Gas)</small></li>
+        <li><a href="../../../?id=b-01-126">Passeig Maritim de la Barceloneta, 23-31</a> <small>(Hospital del Mar)</small></li>
+        <li><a href="../../../?id=b-01-128">Passeig Maritim de la Barceloneta, 23-31</a> <small>(Hospital del Mar)</small></li>
+        <li><a href="../../../?id=b-01-077">Pla Miquel Tarradell, 50-51</a> <small>(Moll)</small></li>
+        <li><a href="../../../?id=b-01-054">Plaça Barceloneta, 4</a> <small>(centre plaça)</small></li>
+        <li><a href="../../../?id=b-01-164">Plaça Hilari Salvado, 42</a></li>
+        <li><a href="../../../?id=b-01-161">Plaça Llagut, 25.L</a></li>
+        <li><a href="../../../?id=b-01-168">Plaça Poeta Bosca, 54</a> <small>(Plaça del Poeta Boscà)</small></li>
+      </ul>
+      <h3>Sant Pere, Santa Caterina i la Ribera <small>(35)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-01-177">Allada Vermell</a></li>
+        <li><a href="../../../?id=b-01-058">Carrer Basses de Sant Pere, 8</a> <small>(davant nº6 C/ Baix de Sant Pere)</small></li>
+        <li><a href="../../../?id=b-01-163">Carrer Comerç, 31</a> <small>(Plaça Comerç)</small></li>
+        <li><a href="../../../?id=b-01-026">Carrer Dames, 6</a> <small>(Dames)</small></li>
+        <li><a href="../../../?id=b-01-160">Carrer Doctor Aiguader, 1-21</a></li>
+        <li><a href="../../../?id=b-01-144">Carrer Fonollar, 2</a> <small>(C. Fonollar)</small></li>
+        <li><a href="../../../?id=b-01-149">Carrer Jaume Giralt, 34-32</a> <small>(Pou de la Figuera)</small></li>
+        <li><a href="../../../?id=b-01-007">Carrer Marquesa, 13</a> <small>(Ocata)</small></li>
+        <li><a href="../../../?id=b-01-045">Carrer Mendez Nuñez, 15</a> <small>(Trafalgar)</small></li>
+        <li><a href="../../../?id=b-01-085">Carrer Mestres Casals Martorell, 27</a></li>
+        <li><a href="../../../?id=b-01-084">Carrer Verdaguer i Callis, 12</a></li>
+        <li><a href="../../../?id=b-01-147">Carrer Wellington, 1</a></li>
+        <li><a href="../../../?id=b-01-139">Carrer Wellington, 1.B</a> <small>(dins del parc Zoologic)</small></li>
+        <li><a href="../../../?id=b-01-138">Carrer Wellington, 20.I</a> <small>(dins del parc Zoologic)</small></li>
+        <li><a href="../../../?id=b-01-137">Carrer Wellington, 40-18</a> <small>(dins del parc Zoologic)</small></li>
+        <li><a href="../../../?id=b-01-172">Jonqueres, 2</a></li>
+        <li><a href="../../../?id=b-01-173">Metge, 18</a> <small>(Jardins del Pou de la Figuera)</small></li>
+        <li><a href="../../../?id=b-01-008">Parc Ciutadella, 20.I</a> <small>(costat llac)</small></li>
+        <li><a href="../../../?id=b-01-148">Parc Ciutadella, 20.I</a></li>
+        <li><a href="../../../?id=b-01-151">Parc Ciutadella, 50</a> <small>(Darrera Gran Cascada)</small></li>
+        <li><a href="../../../?id=b-01-015">Pas Institut Escola, 16.I</a> <small>(biblioteca)</small></li>
+        <li><a href="../../../?id=b-01-040">Pas Institut Escola, 18.I</a> <small>(davant Parlament)</small></li>
+        <li><a href="../../../?id=b-01-143">Pas Institut Escola, 18.I</a> <small>(Próxim a Iglesia Castrense)</small></li>
+        <li><a href="../../../?id=b-01-068">Passeig Born, 19</a> <small>(Flassaders)</small></li>
+        <li><a href="../../../?id=b-01-099">Passeig Circumval·lació, 42-2</a> <small>(Interior Parc Zoologic)</small></li>
+        <li><a href="../../../?id=b-01-009">Passeig Joaquim Renart, 20-10</a> <small>(davant cascada)</small></li>
+        <li><a href="../../../?id=b-01-118">Passeig Lluis Companys, 12</a></li>
+        <li><a href="../../../?id=b-01-011">Passeig Picasso, 12.I</a> <small>(entre Hivernacle i museu)</small></li>
+        <li><a href="../../../?id=b-01-031">Passeig Picasso, 44-42</a></li>
+        <li><a href="../../../?id=b-01-170">Pg. Circumval·lació, 1</a></li>
+        <li><a href="../../../?id=b-01-124">Plaça Palau, 15</a></li>
+        <li><a href="../../../?id=b-01-034">Plaça Pons i Clerch, 3</a> <small>(Pons i Clerch, Pl)</small></li>
+        <li><a href="../../../?id=b-01-053">Plaça Sant Agusti Vell, 5</a> <small>(centre plaça)</small></li>
+        <li><a href="../../../?id=b-01-070">Plaça Sant Agusti Vell, 17</a> <small>(Carders / Boira)</small></li>
+        <li><a href="../../../?id=b-01-033">Placeta Comerç, 4</a> <small>(Comerç)</small></li>
+      </ul>
+      <h3>No neighbourhood in the data <small>(1)</small></h3>
+      <ul class="dos">
+        <li><a href="../../../?id=b-01-178">Pl. Idrissa Diallo, 7</a></li>
+      </ul>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Advertisement</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
+      <p class="otras limpio">Other districts: <a href="../../../en/districts/eixample/">Eixample</a> · <a href="../../../en/districts/sants-montjuic/">Sants-Montjuïc</a> · <a href="../../../en/districts/les-corts/">Les Corts</a> · <a href="../../../en/districts/sarria-sant-gervasi/">Sarrià-Sant Gervasi</a> · <a href="../../../en/districts/gracia/">Gràcia</a> · <a href="../../../en/districts/horta-guinardo/">Horta-Guinardó</a> · <a href="../../../en/districts/nou-barris/">Nou Barris</a> · <a href="../../../en/districts/sant-andreu/">Sant Andreu</a> · <a href="../../../en/districts/sant-marti/">Sant Martí</a>.</p>
+      <p class="pie"><a href="../../../acerca/#en">About us and contact</a> · <a href="../../../privacidad/#en">Privacy policy</a></p>
+    </div>
+  </article>
+</main>
+</body>
+</html>

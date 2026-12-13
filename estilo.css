@@ -15,6 +15,7 @@
   --aviso-fondo: #2e3135;
   --aviso-texto: #eff0f7;
   --error: #ba1a1a;
+  --aviso-agua: #8f4a00;
   --sobre-error: #ffffff;
   --curva: cubic-bezier(0.2, 0, 0, 1);
   --duracion: 0.45s;
@@ -316,6 +317,8 @@ button.icono:hover { background: var(--resalte); }
 .dato p:not(.etiqueta):first-of-type, .dato .etiqueta + p { color: var(--texto); }
 .dato .etiqueta { font-size: 12px; font-weight: 500; }
 .dato.distancia p { color: var(--primario) !important; }
+.dato.no-potable svg, .dato.no-potable p:first-of-type { color: var(--aviso-agua); }
+.dato.no-potable p:first-of-type { font-weight: 500; }
 .texto-ficha {
   --fondo-texto: color-mix(in srgb, var(--primario) 7%, var(--tarjeta));
   padding: 12px 16px 14px;

@@ -16,6 +16,7 @@ export const ICONO_TIPO = {
 };
 export const colorDe = (fuente) => (fuente.propia ? COLOR_PROPIA : COLORES[fuente.tipo]);
 export const iconoDe = (fuente) => (fuente.propia ? 'chincheta' : ICONO_TIPO[fuente.tipo]);
+export const aguaNoPotable = (fuente) => !fuente.propia && (fuente.tipo === 'ornamental' || fuente.tipo === 'coreografia');
 const ID_CON_CODIGO = /^([bo])-(\d{2})-(\d{3})$/;
 function codigoDe(id) {
   const partes = ID_CON_CODIGO.exec(id);
