@@ -17,6 +17,7 @@ const TIPOGRAFIA_MAPA = 'Noto Sans Bold';
 const DISTANCIAS = [250, 500, 1000, 2000];
 const CERCANAS_EN_BUSQUEDA = 8;
 const PREFIJO_PROPIAS = 'p-';
+const PARAMETROS_DE_FUENTE = ['id', 'lat', 'lon', 'n', 'd'];
 const CLAVE_IDIOMA = 'idioma';
 const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion-onda', 'seleccion']);
@@ -196,6 +197,7 @@ function atenderEnlace() {
   }
   if (location.search.length < 2) return;
   const parametros = new URLSearchParams(location.search);
+  if (!PARAMETROS_DE_FUENTE.some((clave) => parametros.has(clave))) return;
   const compartida = fuenteDelEnlace(parametros);
   if (compartida) {
     estado.compartida = compartida;
@@ -239,7 +241,7 @@ function ponerDireccion({ nueva = false } = {}) {
   else history.replaceState(estado.ampliada ? history.state : null, '', direccion);
 }
 function ponerTitulo() {
-  document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : t('app');
+  document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : (t('titulo_mapa') || t('app'));
 }
 function fuenteDelEnlace(parametros) {
   const texto = (clave, largo) => (parametros.get(clave) || '').trim().slice(0, largo);

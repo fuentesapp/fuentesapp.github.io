@@ -3,6 +3,7 @@ export const NOMBRES_IDIOMA = { es: 'Castellano', ca: 'Català', en: 'English' }
 export const TEXTOS = {
   es: {
     app: 'Fuentes Barcelona',
+    titulo_mapa: 'Fuentes Barcelona · Mapa de las fuentes de agua potable y ornamentales',
     lema: 'Agua cerca de ti',
     buscar: 'Buscar',
     buscar_sugerencia: 'Buscar fuente, calle o barrio',
@@ -99,6 +100,7 @@ export const TEXTOS = {
   },
   ca: {
     app: 'Fonts Barcelona',
+    titulo_mapa: "Fonts Barcelona · Mapa de les fonts d'aigua potable i ornamentals",
     lema: 'Aigua a prop teu',
     buscar: 'Cerca',
     buscar_sugerencia: 'Cerca una font, un carrer o un barri',
@@ -195,6 +197,7 @@ export const TEXTOS = {
   },
   en: {
     app: 'Barcelona Fountains',
+    titulo_mapa: 'Barcelona Fountains · Map of drinking water and ornamental fountains',
     lema: 'Water near you',
     buscar: 'Search',
     buscar_sugerencia: 'Search fountain, street or area',
