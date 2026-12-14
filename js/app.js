@@ -6,8 +6,8 @@ import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConse
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import {
-  TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn,
-  metrosHasta, formatearDistancia, minutosAPie, aguaNoPotable, aguaPotable,
+  TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn, segundaLinea,
+  metrosHasta, formatearDistancia, minutosAPie, lejos, aguaNoPotable, aguaPotable,
 } from './fuentes.js';
 const CENTRO_BARCELONA = [2.1686, 41.3874];
 const ZOOM_INICIAL = 12;
@@ -946,7 +946,7 @@ function filas(lista) {
   }, lista.map(({ fuente, metros }) => filaFuente(fuente, metros)));
 }
 function filaFuente(fuente, metros) {
-  const sub = detalle(fuente) || (fuente.barrio ? fuente.barrio : t('tipos')[fuente.tipo]);
+  const sub = segundaLinea(fuente, estado.idioma, t('tipos')[fuente.tipo]);
   return el('button', { clase: 'fila', type: 'button', 'data-id': fuente.id, 'data-clave': `fila-${fuente.id}` },
     insignia(fuente),
     el('span', { clase: 'textos' },
@@ -1167,7 +1167,8 @@ function vaciarFicha() {
 function datoDistancia(fuente) {
   if (!estado.posicion) return el('div', { clase: 'dato distancia', hidden: true });
   const metros = metrosHasta(estado.posicion, fuente);
-  return dato('a_pie', [`${t('distancia_a', formatearDistancia(metros, estado.idioma))} · ${t('a_pie', minutosAPie(metros))}`], { clase: 'distancia' });
+  const distancia = t('distancia_a', formatearDistancia(metros, estado.idioma));
+  return dato('a_pie', [lejos(metros) ? distancia : `${distancia} · ${t('a_pie', minutosAPie(metros))}`], { clase: 'distancia' });
 }
 function dato(nombreIcono, lineas, { etiqueta = null, clase = '' } = {}) {
   return el('div', { clase: `dato ${clase}`.trim() },
@@ -1308,9 +1309,13 @@ function enlaceWeb(fuente) {
   if (fuente.recibida) return fuente.enlace;
   return new URL(`?id=${encodeURIComponent(fuente.id)}`, RAIZ).href;
 }
+function enlaceParaCompartir(fuente) {
+  return !fuente.recibida && tienePagina(fuente) ? new URL(rutaPagina(fuente), RAIZ).href : enlaceWeb(fuente);
+}
 async function compartir(fuente) {
-  const url = enlaceWeb(fuente);
-  const datos = { title: titulo(fuente), text: [titulo(fuente), detalle(fuente)].filter(Boolean).join('\n'), url };
+  const url = enlaceParaCompartir(fuente);
+  const texto = [titulo(fuente), [t('tipos')[fuente.tipo], detalle(fuente)].filter(Boolean).join(' · ')];
+  const datos = { title: titulo(fuente), text: texto.filter(Boolean).join('\n'), url };
   if (navigator.share) {
     try {
       await navigator.share(datos);

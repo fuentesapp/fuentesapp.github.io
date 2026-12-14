@@ -33,6 +33,7 @@ export function leerFuentes(json) {
       tipo: f.tipo,
       nombre: f.nombre || '',
       nombreEs: f.nombre_es || '',
+      oficial: f.oficial || '',
       direccion: f.direccion || '',
       barrio: f.barrio || '',
       distrito: f.distrito || '',
@@ -60,6 +61,9 @@ export function detalle(fuente, idioma) {
   const texto = sePresentaPorDireccion(fuente) ? fuente.nombre : fuente.direccion;
   return texto !== titulo(fuente, idioma) ? texto : '';
 }
+export function segundaLinea(fuente, idioma, categoria) {
+  return [detalle(fuente, idioma), fuente.barrio].filter((texto) => texto && texto.trim()).join(' · ') || categoria;
+}
 const RADIO_TIERRA_METROS = 6371000;
 const METROS_POR_MINUTO_A_PIE = 80;
 export function distanciaMetros(lat1, lon1, lat2, lon2) {
@@ -70,13 +74,19 @@ export function distanciaMetros(lat1, lon1, lat2, lon2) {
   return 2 * RADIO_TIERRA_METROS * Math.asin(Math.sqrt(a));
 }
 export const metrosHasta = (posicion, fuente) => distanciaMetros(posicion.lat, posicion.lon, fuente.lat, fuente.lon);
+export const lejos = (metros) => Math.round(metros / 100) >= 200;
 const formatosKm = new Map();
+function formatoKm(idioma, decimales) {
+  const clave = `${idioma}/${decimales}`;
+  if (!formatosKm.has(clave)) {
+    formatosKm.set(clave, new Intl.NumberFormat(idioma, { minimumFractionDigits: decimales, maximumFractionDigits: decimales }));
+  }
+  return formatosKm.get(clave);
+}
 export function formatearDistancia(metros, idioma) {
   const redondeados = Math.round(metros);
   if (redondeados < 1000) return `${redondeados} m`;
-  if (!formatosKm.has(idioma)) {
-    formatosKm.set(idioma, new Intl.NumberFormat(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
-  }
-  return `${formatosKm.get(idioma).format(metros / 1000)} km`;
+  if (lejos(metros)) return `${formatoKm(idioma, 0).format(Math.round(metros / 1000))} km`;
+  return `${formatoKm(idioma, 1).format(metros / 1000)} km`;
 }
 export const minutosAPie = (metros) => Math.max(1, Math.round(metros / METROS_POR_MINUTO_A_PIE));

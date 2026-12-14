@@ -35,6 +35,7 @@ grupo('cascada', 'cascadas', 'cascades', 'cascade', 'waterfall', 'waterfalls');
 grupo('llac', 'llacs', 'lago', 'lagos', 'lake', 'lakes');
 grupo('estany', 'estanys', 'estanque', 'estanques', 'pond', 'ponds');
 grupo('reial', 'royal');
+grupo('desconsol', 'desconsuelo', 'desolation');
 grupo(NO_POTABLE, 'undrinkable');
 const PALABRAS_VACIAS = new Set([
   'de', 'del', 'dels', 'd', 'la', 'el', 'l', 'les', 'els', 'los', 'las', 'lo', 'the', 'of',
@@ -197,6 +198,7 @@ function indexar(fuente, dePaginas) {
   const tieneNombrePropio = fuente.propia || fuente.tipo !== 'beber';
   anadir(fuente.nombre, tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
   anadir(fuente.nombreEs, PESO_NOMBRE);
+  anadir(fuente.oficial || '', tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
   anadir(fuente.direccion, PESO_DIRECCION);
   anadir(fuente.barrio, PESO_ZONA);
   anadir(fuente.distrito, PESO_ZONA);
