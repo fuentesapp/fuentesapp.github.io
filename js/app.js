@@ -35,6 +35,7 @@ const DURACION_AMPLIAR = milisegundos(getComputedStyle(document.documentElement)
 const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
 const MINIMO_PORTADA = 900;
 const ESPERA_MAPA_PORTADA = 2500;
+const ATRIBUCION_ABIERTA = 5500;
 const PORTADA_DE_PRUEBA = location.hash === '#portada';
 const TAMANO_ELEGIDA = 1.5;
 const OPACIDAD_DE_LAS_DEMAS = 0.4;
@@ -107,6 +108,7 @@ async function iniciar() {
   atenderEnlace();
   busqueda.then(() => cuandoEsteLibre(crearBuscador));
   await quitarPortada();
+  mapaPintado.then(() => setTimeout(cerrarAtribucion, ATRIBUCION_ABIERTA));
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
@@ -354,6 +356,9 @@ function crearMapa() {
     prepararCapas();
   });
   mapa.on('click', alPulsarMapa);
+  mapa.on('movestart', (e) => { if (e.originalEvent) cerrarAtribucion(); });
+  mapa.on('wheel', cerrarAtribucion);
+  mapa.on('click', cerrarAtribucion);
   for (const capa of [...CAPAS_FUENTES, 'grupos']) {
     mapa.on('mouseenter', capa, () => { mapa.getCanvas().style.cursor = 'pointer'; });
     mapa.on('mouseleave', capa, () => { mapa.getCanvas().style.cursor = ''; });
@@ -362,6 +367,7 @@ function crearMapa() {
 let atribucion = null;
 function ponerAtribucion() {
   if (!mapa) return;
+  const estabaCerrada = !!atribucion && !burbujaCreditos()?.classList.contains('maplibregl-compact-show');
   if (atribucion) mapa.removeControl(atribucion);
   const enlace = (ruta, texto) => `<a href="${ruta}/#${estado.idioma}">${texto}</a>`;
   atribucion = new maplibregl.AttributionControl({
@@ -369,6 +375,13 @@ function ponerAtribucion() {
     customAttribution: `${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
   });
   mapa.addControl(atribucion, 'bottom-right');
+  if (estabaCerrada) cerrarAtribucion();
+}
+function burbujaCreditos() {
+  return mapa?.getContainer().querySelector('.maplibregl-ctrl-attrib');
+}
+function cerrarAtribucion() {
+  burbujaCreditos()?.classList.remove('maplibregl-compact-show');
 }
 const coleccion = (fuentes) => ({
   type: 'FeatureCollection',
