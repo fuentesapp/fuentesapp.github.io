@@ -1216,7 +1216,7 @@ function pieDeFotos(fotos, pista) {
     const foto = fotos[indice];
     if (foto.autor) {
       const licencia = /^public domain$/i.test(foto.licencia || '') ? t('dominio_publico') : foto.licencia || '';
-      const texto = t('atribucion_foto_libre', foto.autor, licencia);
+      const texto = licencia ? t('atribucion_foto_libre', foto.autor, licencia) : t('atribucion_foto_autor', foto.autor);
       credito.replaceChildren(foto.origen
         ? el('a', { href: foto.origen, target: '_blank', rel: 'noopener', title: t('ver_origen_foto'), texto })
         : el('span', { texto }));
