@@ -4,7 +4,6 @@ export const TEXTOS = {
   es: {
     app: 'Fuentes Barcelona',
     titulo_mapa: 'Fuentes Barcelona · Mapa de las fuentes de agua potable y ornamentales',
-    lema: 'Agua cerca de ti',
     buscar: 'Buscar',
     buscar_sugerencia: 'Buscar fuente, calle o barrio',
     buscar_borrar: 'Borrar búsqueda',
@@ -101,7 +100,6 @@ export const TEXTOS = {
   ca: {
     app: 'Fonts Barcelona',
     titulo_mapa: "Fonts Barcelona · Mapa de les fonts d'aigua potable i ornamentals",
-    lema: 'Aigua a prop teu',
     buscar: 'Cerca',
     buscar_sugerencia: 'Cerca una font, un carrer o un barri',
     buscar_borrar: 'Esborra la cerca',
@@ -198,7 +196,6 @@ export const TEXTOS = {
   en: {
     app: 'Barcelona Fountains',
     titulo_mapa: 'Barcelona Fountains · Map of drinking water and ornamental fountains',
-    lema: 'Water near you',
     buscar: 'Search',
     buscar_sugerencia: 'Search fountain, street or area',
     buscar_borrar: 'Clear search',

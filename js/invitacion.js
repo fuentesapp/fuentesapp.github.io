@@ -8,12 +8,19 @@ export async function invitacionPara(plataforma) {
   const prueba = invitacionDePrueba();
   if (prueba) return prueba;
   if (!plataforma || abiertaComoApp()) return null;
-  if (localStorage.getItem(CLAVE_CERRADA)) return null;
+  if (cerrada()) return null;
   if (plataforma === 'android') {
     if (!APP_EN_PLAY) return null;
     if (await appInstalada()) return null;
   }
   return plataforma;
+}
+function cerrada() {
+  try {
+    return !!localStorage.getItem(CLAVE_CERRADA);
+  } catch {
+    return false;
+  }
 }
 export function cerrarInvitacion() {
   try {

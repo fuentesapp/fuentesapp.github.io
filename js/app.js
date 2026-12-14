@@ -1,9 +1,10 @@
 import { TEXTOS, IDIOMAS, NOMBRES_IDIOMA } from './textos.js';
-import { Buscador } from './buscador.js';
+import { Buscador, normalizar } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
+import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn,
   metrosHasta, formatearDistancia, minutosAPie, aguaNoPotable, aguaPotable,
@@ -16,18 +17,21 @@ const COLOR_GRUPOS = '#00639b';
 const TIPOGRAFIA_MAPA = 'Noto Sans Bold';
 const DISTANCIAS = [250, 500, 1000, 2000];
 const CERCANAS_EN_BUSQUEDA = 8;
-const PREFIJO_PROPIAS = 'p-';
-const PARAMETROS_DE_FUENTE = ['id', 'lat', 'lon', 'n', 'd'];
 const CLAVE_IDIOMA = 'idioma';
 const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion-onda', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const RAIZ = new URL('../', import.meta.url);
-const CARPETA_PAGINAS = { es: 'fuente/', ca: 'ca/font/', en: 'en/fountain/' };
 const RUTA_INDICE = { es: 'historias/', ca: 'ca/histories/', en: 'en/stories/' };
 const CLASES_DE_TEXTO = ['horarios', 'historia'];
 const FRANJA_MAPA = 76;
-const DURACION_AMPLIAR = 450;
+const ALTO_FICHA = 0.62;
+function milisegundos(duracionCss) {
+  const valor = String(duracionCss).trim();
+  const numero = parseFloat(valor) || 0;
+  return valor.endsWith('ms') ? numero : numero * 1000;
+}
+const DURACION_AMPLIAR = milisegundos(getComputedStyle(document.documentElement).getPropertyValue('--duracion')) || 450;
 const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
 const MINIMO_PORTADA = 900;
 const ESPERA_MAPA_PORTADA = 2500;
@@ -50,6 +54,8 @@ const estado = {
   fuentes: [],
   porId: new Map(),
   buscador: null,
+  deLasPaginas: null,
+  sinFuentes: false,
   distritos: [],
   compartida: null,
   filtros: filtrosVacios(),
@@ -75,7 +81,11 @@ async function iniciar() {
   crearMapa();
   conectarControles();
   colocarEscudo();
-  aviso(t('cargando'), { fijo: true });
+  if (mapa) aviso(t('cargando'), { fijo: true });
+  const busqueda = leerJson('textos/busqueda.json').then((deLasPaginas) => {
+    estado.deLasPaginas = deLasPaginas;
+    if (estado.vista === 'busqueda') pintarBusqueda();
+  });
   try {
     const abreFicha = !!pagina || new URLSearchParams(location.search).has('id');
     const [respuesta] = await Promise.all([fetch('fuentes.json'), abreFicha ? cargarTextos(estado.idioma) : null]);
@@ -83,22 +93,24 @@ async function iniciar() {
     estado.fuentes = leerFuentes(await respuesta.json());
   } catch (error) {
     console.error(error);
+    estado.sinFuentes = true;
     aviso(t('fallo_carga'), { fijo: true });
     quitarPortada({ esperar: false });
     return;
   }
-  ocultarAviso();
+  if (mapa) ocultarAviso();
   estado.porId = new Map(estado.fuentes.map((f) => [f.id, f]));
   estado.distritos = [...new Set(estado.fuentes.map((f) => f.distrito).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'ca'));
   actualizarMapa();
   pintarVista();
   atenderEnlace();
-  cuandoEsteLibre(crearBuscador);
+  busqueda.then(() => cuandoEsteLibre(crearBuscador));
   await quitarPortada();
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
+  if (estado.invitacion) recolocarFicha();
 }
 const pausa = (milisegundos) => new Promise((resolver) => setTimeout(resolver, Math.max(0, milisegundos)));
 function cuandoEsteLibre(tarea, tope = 2000) {
@@ -106,7 +118,9 @@ function cuandoEsteLibre(tarea, tope = 2000) {
   else setTimeout(tarea, 200);
 }
 function crearBuscador() {
-  if (!estado.buscador && estado.fuentes.length) estado.buscador = new Buscador(estado.fuentes);
+  if (!estado.buscador && estado.fuentes.length && estado.deLasPaginas) {
+    estado.buscador = new Buscador(estado.fuentes, estado.deLasPaginas);
+  }
   return estado.buscador;
 }
 async function quitarPortada({ esperar = true } = {}) {
@@ -122,7 +136,12 @@ async function quitarPortada({ esperar = true } = {}) {
   }
   enPortada = false;
   portada.classList.add('fuera');
-  setTimeout(() => portada.remove(), 600);
+  const desvanecerse = Math.max(0, ...getComputedStyle(portada).transitionDuration.split(',').map(milisegundos));
+  setTimeout(() => portada.remove(), desvanecerse + 50);
+  if (avisoTrasPortada) {
+    aviso(avisoTrasPortada);
+    avisoTrasPortada = null;
+  }
   pedirAnuncioFicha();
   latirOnda();
 }
@@ -139,7 +158,6 @@ function cargarTextos(idioma) {
   if (!cargasDeTextos.has(idioma)) {
     cargasDeTextos.set(idioma, leerJson(`textos/${idioma}.json`).then((textos) => {
       estado.textos[idioma] = textos;
-      if (estado.idioma === idioma && estado.seleccion && bloquesDe(estado.seleccion).length) pintarFicha();
     }));
   }
   return cargasDeTextos.get(idioma);
@@ -151,7 +169,7 @@ function bloquesDe(fuente) {
   return CLASES_DE_TEXTO
     .map((clase) => ({ clase, ...(textos[clase] || {})[fuente.id] }))
     .filter((bloque) => Array.isArray(bloque.texto) && bloque.texto.length)
-    .map((bloque) => ({ ...bloque, texto: bloque.texto.map((parrafo) => parrafo.replace('{temporada}', temporada).trim()) }));
+    .map((bloque) => ({ ...bloque, texto: bloque.texto.map((parrafo) => parrafo.split('{temporada}').join(temporada).trim()) }));
 }
 function temporadaDe(id) {
   const suyas = ((estado.textos[estado.idioma] || {}).temporadas || {})[id];
@@ -170,18 +188,7 @@ const rutaPagina = (fuente) => `${RAIZ.pathname}${CARPETA_PAGINAS[estado.idioma]
 const rutaFicha = (fuente) => `${RAIZ.pathname}?id=${encodeURIComponent(fuente.id)}`;
 function paginaDeLaDireccion() {
   if (!location.pathname.startsWith(RAIZ.pathname)) return null;
-  const ruta = location.pathname.slice(RAIZ.pathname.length);
-  for (const [idioma, carpeta] of Object.entries(CARPETA_PAGINAS)) {
-    if (!ruta.startsWith(carpeta)) continue;
-    let id = ruta.slice(carpeta.length).replace(/\/(index\.html)?$/, '');
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      return null;
-    }
-    if (id && !id.includes('/')) return { idioma, id };
-  }
-  return null;
+  return paginaDeLaRuta(location.pathname.slice(RAIZ.pathname.length));
 }
 function atenderEnlace() {
   const pagina = paginaDeLaDireccion();
@@ -195,30 +202,34 @@ function atenderEnlace() {
     }
     return;
   }
-  if (location.search.length < 2) return;
-  const parametros = new URLSearchParams(location.search);
-  if (!PARAMETROS_DE_FUENTE.some((clave) => parametros.has(clave))) return;
-  const compartida = fuenteDelEnlace(parametros);
-  if (compartida) {
-    estado.compartida = compartida;
+  const pedido = pedidoDelEnlace(location.search, (id) => estado.porId.has(id), location.href);
+  if (!pedido) return;
+  if (pedido.id) {
+    abrirFicha(estado.porId.get(pedido.id), { acercar: true, saltar: true });
+  } else if (pedido.compartida) {
+    estado.compartida = pedido.compartida;
     actualizarCompartida();
-    abrirFicha(compartida, { acercar: true, saltar: true });
-    return;
-  }
-  const id = (parametros.get('id') || '').trim().slice(0, 120);
-  const fuente = id && !id.startsWith(PREFIJO_PROPIAS) ? estado.porId.get(id) : null;
-  if (fuente) {
-    abrirFicha(fuente, { acercar: true, saltar: true });
+    abrirFicha(pedido.compartida, { acercar: true, saltar: true });
   } else {
     aviso(t('enlace_no_valido'));
-    history.replaceState(null, '', RAIZ.pathname);
+    cambiarHistorial('replace', null, RAIZ.pathname);
+  }
+}
+let pasoAmpliado = null;
+function cambiarHistorial(modo, estadoNuevo, direccion) {
+  if (!history.state || history.state.paso !== pasoAmpliado) pasoAmpliado = null;
+  if (modo === 'push') {
+    history.pushState(estadoNuevo, '', direccion);
+  } else {
+    history.replaceState(estadoNuevo, '', direccion);
+    if (!estadoNuevo || estadoNuevo.paso !== pasoAmpliado) pasoAmpliado = null;
   }
 }
 function alCambiarDireccion() {
   if ($('visor').open) $('visor').close();
   const pagina = paginaDeLaDireccion();
-  const id = pagina ? pagina.id : new URLSearchParams(location.search).get('id');
-  const fuente = id ? estado.porId.get(id) : null;
+  const id = pagina ? pagina.id : ultimo(new URLSearchParams(location.search), 'id');
+  const fuente = id ? fuentePorId(id) : null;
   if (!fuente) {
     if (estado.seleccion && !estado.seleccion.propia) cerrarFicha({ direccion: false });
     return;
@@ -234,41 +245,19 @@ function alCambiarDireccion() {
 function ponerDireccion({ nueva = false } = {}) {
   const fuente = estado.seleccion;
   ponerTitulo();
-  if (fuente && fuente.propia) return;
   const direccion = !fuente ? RAIZ.pathname
+    : fuente.recibida ? fuente.enlace
     : estado.ampliada && tienePagina(fuente) ? rutaPagina(fuente) : rutaFicha(fuente);
-  if (nueva) history.pushState({ ampliada: true }, '', direccion);
-  else history.replaceState(estado.ampliada ? history.state : null, '', direccion);
+  if (nueva) {
+    const paso = Math.random();
+    cambiarHistorial('push', { ampliada: true, paso }, direccion);
+    pasoAmpliado = paso;
+  } else {
+    cambiarHistorial('replace', estado.ampliada ? history.state : null, direccion);
+  }
 }
 function ponerTitulo() {
   document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : (t('titulo_mapa') || t('app'));
-}
-function fuenteDelEnlace(parametros) {
-  const texto = (clave, largo) => (parametros.get(clave) || '').trim().slice(0, largo);
-  const lat = parseFloat(parametros.get('lat'));
-  const lon = parseFloat(parametros.get('lon'));
-  const nombre = texto('n', 120);
-  const direccion = texto('d', 120);
-  if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180) || !(nombre || direccion)) return null;
-  const tipo = texto('t', 40);
-  return {
-    id: texto('id', 120) || PREFIJO_PROPIAS + 'enlace',
-    tipo: TIPOS.includes(tipo) ? tipo : 'beber',
-    nombre,
-    nombreEs: '',
-    direccion,
-    barrio: '',
-    distrito: '',
-    lat,
-    lon,
-    modelo: null,
-    fotos: [],
-    codigo: '',
-    notas: texto('o', 1000),
-    propia: true,
-    recibida: true,
-    enlace: location.href,
-  };
 }
 function t(clave, ...argumentos) {
   const valor = TEXTOS[estado.idioma][clave];
@@ -291,6 +280,7 @@ function idiomaDelNavegador() {
   }
   return 'es';
 }
+let idiomaElegido = null;
 function elegirIdioma(idioma) {
   try {
     if (idioma) localStorage.setItem(CLAVE_IDIOMA, idioma);
@@ -298,7 +288,10 @@ function elegirIdioma(idioma) {
   } catch {
   }
   const nuevo = idioma || idiomaDelNavegador();
-  cargarTextos(nuevo).then(() => aplicarIdioma(nuevo));
+  idiomaElegido = nuevo;
+  cargarTextos(nuevo).then(() => {
+    if (idiomaElegido === nuevo) aplicarIdioma(nuevo);
+  });
 }
 function aplicarIdioma(idioma) {
   estado.idioma = idioma;
@@ -318,14 +311,14 @@ function aplicarIdioma(idioma) {
   $('boton-ubicacion').setAttribute('aria-label', t('mi_ubicacion'));
   $('boton-ubicacion').title = t('mi_ubicacion');
   pintarBotonBuscar();
-  pintarChips();
+  repintar($('chips'), pintarChips);
   pintarBotonLista();
   pintarInvitacion();
-  pintarVista();
+  repintar($('panel'), pintarVista);
   if (estado.seleccion) pintarFicha();
   if (estado.seleccion && estado.ampliada) ponerDireccion();
-  if ($('dialogo-filtros').open) pintarFiltros();
-  if ($('dialogo-ajustes').open) pintarAjustes();
+  if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
+  if ($('dialogo-ajustes').open) repintar($('dialogo-ajustes'), pintarAjustes);
   ponerAtribucion();
   traducirEtiquetas();
 }
@@ -575,7 +568,8 @@ function alPulsarMapa(evento) {
   if (tocadas.length) {
     const punto = { lat: evento.lngLat.lat, lon: evento.lngLat.lng };
     tocadas.sort((a, b) => metrosHasta(punto, a) - metrosHasta(punto, b));
-    abrirFicha(tocadas[0], { acercar: false });
+    if (tocadas[0] === estado.seleccion) latirOnda();
+    else abrirFicha(tocadas[0], { acercar: false });
     return;
   }
   const grupo = mapa.getLayer('grupos') ? mapa.queryRenderedFeatures(zona, { layers: ['grupos'] })[0] : null;
@@ -583,6 +577,7 @@ function alPulsarMapa(evento) {
     mapa.easeTo({ center: grupo.geometry.coordinates, zoom: mapa.getZoom() + 2, duration: 400 });
     return;
   }
+  fichaEnEspera = null;
   if (estado.seleccion) cerrarFicha();
 }
 function fuentePorId(id) {
@@ -590,6 +585,7 @@ function fuentePorId(id) {
   return estado.porId.get(id) || null;
 }
 function centrarEn(fuente, { acercar = true, saltar = false, techoFicha = null, duracion = 700 } = {}) {
+  estado.centrarAlUbicar = false;
   if (!mapa) return;
   let desplazamiento;
   if (pantallaAncha.matches) {
@@ -607,7 +603,11 @@ function centrarEn(fuente, { acercar = true, saltar = false, techoFicha = null, 
     duration: saltar || sinAnimaciones.matches ? 0 : duracion,
   });
 }
-const finDeLaBarra = () => $('columna').querySelector('.barra').getBoundingClientRect().bottom;
+function finDeLaBarra() {
+  const barra = $('columna').querySelector('.barra').getBoundingClientRect().bottom;
+  const invitacion = $('invitacion');
+  return invitacion.offsetHeight ? Math.max(barra, invitacion.getBoundingClientRect().bottom) : barra;
+}
 function filtrosVacios(orden = 'cercania') {
   return { tipos: new Set(), soloConFoto: false, distanciaMaxima: null, distritos: new Set(), orden };
 }
@@ -630,19 +630,28 @@ function alternar(conjunto, valor) {
 }
 function filtrosCambiados() {
   actualizarMapa();
-  pintarChips();
-  if (estado.vista === 'lista') pintarVista();
-  if ($('dialogo-filtros').open) pintarFiltros();
+  repintar($('chips'), pintarChips);
+  if (estado.vista === 'lista') repintar($('panel'), pintarVista);
+  if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
 }
-const ORDEN_CATALAN = new Intl.Collator('ca', { sensitivity: 'base' });
+function repintar(contenedor, pintar) {
+  const activo = document.activeElement;
+  const estaba = activo && activo !== contenedor && contenedor.contains(activo);
+  const clave = estaba ? activo.dataset.clave : null;
+  pintar();
+  if (!estaba) return;
+  const mismo = clave ? contenedor.querySelector(`[data-clave="${CSS.escape(clave)}"]`) : null;
+  const destino = mismo && !mismo.disabled ? mismo : contenedor.querySelector('button:not(:disabled), a[href]');
+  destino?.focus({ preventScroll: true });
+}
 function ordenar(fuentes) {
   const posicion = estado.posicion;
   const conDistancia = fuentes.map((fuente) => ({ fuente, metros: posicion ? metrosHasta(posicion, fuente) : null }));
   if (estado.filtros.orden === 'cercania' && posicion) {
     return conDistancia.sort((a, b) => a.metros - b.metros);
   }
-  for (const x of conDistancia) x.nombre = tituloEn(x.fuente, 'ca');
-  return conDistancia.sort((a, b) => ORDEN_CATALAN.compare(a.nombre, b.nombre));
+  for (const x of conDistancia) x.nombre = normalizar(titulo(x.fuente));
+  return conDistancia.sort((a, b) => (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0));
 }
 function ubicar({ centrar = true, avisar = true } = {}) {
   if (!('geolocation' in navigator)) {
@@ -653,8 +662,13 @@ function ubicar({ centrar = true, avisar = true } = {}) {
     if (estado.posicion) centrarEnUsuario();
     else estado.centrarAlUbicar = true;
   }
+  if (avisar) {
+    avisarVigilancia = true;
+    avisadoVigilancia = false;
+  }
   if (estado.vigilancia != null) return;
   avisarVigilancia = avisar;
+  avisadoVigilancia = false;
   estado.vigilancia = navigator.geolocation.watchPosition(
     (lectura) => {
       const nueva = { lat: lectura.coords.latitude, lon: lectura.coords.longitude };
@@ -672,11 +686,17 @@ function ubicar({ centrar = true, avisar = true } = {}) {
     (error) => {
       console.warn(error);
       const sinPermiso = error.code === error.PERMISSION_DENIED;
-      if (sinPermiso) guardarRespuestaUbicacion('negada');
-      if (avisar) aviso(sinPermiso ? t('aviso_sin_permiso') : t('aviso_sin_ubicacion'));
-      navigator.geolocation.clearWatch(estado.vigilancia);
-      estado.vigilancia = null;
+      if (avisarVigilancia && !avisadoVigilancia && (sinPermiso || !estado.posicion)) {
+        aviso(sinPermiso ? t('aviso_sin_permiso') : t('aviso_sin_ubicacion'));
+        avisadoVigilancia = true;
+      }
       estado.centrarAlUbicar = false;
+      if (sinPermiso) {
+        guardarRespuestaUbicacion('negada');
+        navigator.geolocation.clearWatch(estado.vigilancia);
+        estado.vigilancia = null;
+        $('boton-ubicacion').setAttribute('aria-pressed', 'false');
+      }
       if (!estado.posicion && estado.filtros.distanciaMaxima != null) {
         estado.filtros.distanciaMaxima = null;
         filtrosCambiados();
@@ -686,6 +706,7 @@ function ubicar({ centrar = true, avisar = true } = {}) {
   );
 }
 let avisarVigilancia = false;
+let avisadoVigilancia = false;
 let vigilanciaEnPausa = false;
 function alCambiarVisibilidad() {
   if (document.hidden) {
@@ -738,9 +759,9 @@ function posicionCambiada() {
   if (anterior && metrosHasta(anterior, estado.posicion) < 25) return;
   estado.posicionPintada = estado.posicion;
   if (estado.filtros.distanciaMaxima != null) actualizarMapa();
-  pintarVista();
-  if (estado.seleccion) pintarFicha();
-  if ($('dialogo-filtros').open) pintarFiltros();
+  repintar($('panel'), pintarVista);
+  if (estado.seleccion) $('ficha').querySelector('.dato.distancia')?.replaceWith(datoDistancia(estado.seleccion));
+  if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
 }
 function conectarControles() {
   $('borrar').append(icono('cerrar'));
@@ -748,7 +769,7 @@ function conectarControles() {
   $('boton-ajustes').append(icono('ajustes'));
   $('boton-ubicacion').append(icono('mi_ubicacion'));
   const consulta = $('consulta');
-  consulta.addEventListener('focus', () => abrirVista('busqueda'));
+  consulta.addEventListener('focus', () => { if (estado.vista !== 'busqueda') abrirVista('busqueda'); });
   let busquedaPedida = 0;
   consulta.addEventListener('input', () => {
     $('borrar').hidden = !consulta.value;
@@ -795,12 +816,12 @@ function conectarControles() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    fichaEnEspera = null;
     if (estado.ampliada) encogerFicha();
     else if (estado.seleccion) cerrarFicha();
     else if (estado.vista !== 'mapa') cerrarVista();
   });
   window.addEventListener('popstate', alCambiarDireccion);
-  pantallaAncha.addEventListener('change', pintarBotonLista);
   document.addEventListener('visibilitychange', alCambiarVisibilidad);
 }
 function pintarBotonBuscar() {
@@ -827,6 +848,7 @@ function chipTipo(tipo) {
     clase: 'chip',
     type: 'button',
     'aria-pressed': String(elegido),
+    'data-clave': `tipo-${tipo}`,
     onclick: () => {
       alternar(estado.filtros.tipos, tipo);
       filtrosCambiados();
@@ -860,11 +882,15 @@ function pintarVista() {
   else if (estado.vista === 'busqueda') pintarBusqueda();
 }
 function pintarLista() {
+  if (estado.sinFuentes) {
+    $('panel').replaceChildren(el('p', { clase: 'consejo', texto: t('fallo_carga') }));
+    return;
+  }
   const lista = ordenar(fuentesVisibles());
   const cabecera = el('div', { clase: 'panel-cabecera' },
     el('div', { clase: 'linea' },
       el('h2', { texto: t('num_fuentes', lista.length) }),
-      el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: cerrarVista }, icono('cerrar'))),
+      el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), 'data-clave': 'cerrar', onclick: cerrarVista }, icono('cerrar'))),
     el('div', { clase: 'envoltura' },
       chipOrden('cercania', t('orden_cercania')),
       chipOrden('nombre', t('orden_nombre'))));
@@ -877,6 +903,7 @@ function chipOrden(orden, texto) {
     clase: 'chip pequeno',
     type: 'button',
     'aria-pressed': String(efectivo === orden),
+    'data-clave': `orden-${orden}`,
     onclick: () => {
       estado.filtros.orden = orden;
       filtrosCambiados();
@@ -888,7 +915,7 @@ function pintarBusqueda() {
   const consulta = $('consulta').value.trim();
   const panel = $('panel');
   if (!crearBuscador()) {
-    panel.replaceChildren(el('p', { clase: 'consejo', texto: t('cargando') }));
+    panel.replaceChildren(el('p', { clase: 'consejo', texto: t(estado.sinFuentes ? 'fallo_carga' : 'cargando') }));
     return;
   }
   if (!consulta) {
@@ -920,7 +947,7 @@ function filas(lista) {
 }
 function filaFuente(fuente, metros) {
   const sub = detalle(fuente) || (fuente.barrio ? fuente.barrio : t('tipos')[fuente.tipo]);
-  return el('button', { clase: 'fila', type: 'button', 'data-id': fuente.id },
+  return el('button', { clase: 'fila', type: 'button', 'data-id': fuente.id, 'data-clave': `fila-${fuente.id}` },
     insignia(fuente),
     el('span', { clase: 'textos' },
       el('span', { clase: 'titulo', texto: titulo(fuente) }),
@@ -970,8 +997,14 @@ function cerrarFicha({ direccion = true } = {}) {
   vaciarFicha();
   document.body.classList.remove('con-ficha');
   actualizarSeleccion();
-  if (direccion && (location.search || location.pathname !== RAIZ.pathname)) history.replaceState(null, '', RAIZ.pathname);
+  if (direccion && (location.search || location.pathname !== RAIZ.pathname)) cambiarHistorial('replace', null, RAIZ.pathname);
   ponerTitulo();
+}
+function recolocarFicha() {
+  if (!estado.seleccion || pantallaAncha.matches) return;
+  const techo = ponerTecho();
+  const maximo = estado.ampliada ? window.innerHeight - techo : window.innerHeight * ALTO_FICHA;
+  centrarEn(estado.seleccion, { acercar: false, techoFicha: window.innerHeight - Math.min($('ficha').scrollHeight, maximo) });
 }
 function ponerTecho() {
   const techo = Math.round(finDeLaBarra() + FRANJA_MAPA);
@@ -985,7 +1018,7 @@ function ampliarFicha() {
 }
 function encogerFicha() {
   if (!estado.ampliada) return;
-  if (history.state && history.state.ampliada) {
+  if (pasoAmpliado != null && history.state && history.state.paso === pasoAmpliado) {
     history.back();
   } else {
     ponerAmpliada(false);
@@ -1025,7 +1058,7 @@ function ponerAmpliada(ampliada) {
     else ficha.scrollTo({ top: 0, behavior: suave });
   }, espera);
   if (!pantallaAncha.matches && estado.seleccion) {
-    const maximo = estado.ampliada ? window.innerHeight - techo : window.innerHeight * 0.62;
+    const maximo = estado.ampliada ? window.innerHeight - techo : window.innerHeight * ALTO_FICHA;
     centrarEn(estado.seleccion, {
       acercar: false,
       techoFicha: window.innerHeight - Math.min(contenido, maximo),
@@ -1061,10 +1094,7 @@ function pintarFicha() {
   const zona = [fuente.barrio, fuente.distrito].filter(Boolean).join(' · ');
   const lugar = [detalle(fuente), zona].filter(Boolean);
   if (lugar.length) partes.push(dato('lugar', lugar));
-  if (estado.posicion) {
-    const metros = metrosHasta(estado.posicion, fuente);
-    partes.push(dato('a_pie', [`${t('distancia_a', formatearDistancia(metros, estado.idioma))} · ${t('a_pie', minutosAPie(metros))}`], { clase: 'distancia' }));
-  }
+  partes.push(datoDistancia(fuente));
   const modelo = fuente.modelo && fuente.modelo[estado.idioma];
   if (modelo) partes.push(dato('info', [modelo], { etiqueta: t('modelo') }));
   if (aguaNoPotable(fuente)) partes.push(dato('no_potable', [t('no_potable')], { clase: 'no-potable' }));
@@ -1133,6 +1163,11 @@ function vaciarFicha() {
   for (const hijo of [...$('ficha').children]) {
     if (!hijo.classList.contains('anuncio')) hijo.remove();
   }
+}
+function datoDistancia(fuente) {
+  if (!estado.posicion) return el('div', { clase: 'dato distancia', hidden: true });
+  const metros = metrosHasta(estado.posicion, fuente);
+  return dato('a_pie', [`${t('distancia_a', formatearDistancia(metros, estado.idioma))} · ${t('a_pie', minutosAPie(metros))}`], { clase: 'distancia' });
 }
 function dato(nombreIcono, lineas, { etiqueta = null, clase = '' } = {}) {
   return el('div', { clase: `dato ${clase}`.trim() },
@@ -1220,7 +1255,7 @@ function abrirVisor(fuente, indice = 0) {
   visor.fotoActual = actual;
   visor.showModal();
   pista.scrollLeft = indice * pista.clientWidth;
-  history.pushState({ ...(history.state || {}), visor: true }, '');
+  cambiarHistorial('push', { ...(history.state || {}), visor: true }, location.href);
 }
 function alCerrarVisor() {
   const visor = $('visor');
@@ -1235,7 +1270,7 @@ function abrirError(fuente) {
   const referencia = referenciaDe(fuente);
   dialogo.replaceChildren(
     el('div', { clase: 'dialogo-cabecera' },
-      el('h2', { texto: t('comunicar_error') }),
+      el('h2', { id: 'titulo-error', texto: t('comunicar_error') }),
       el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => dialogo.close() }, icono('cerrar'))),
     el('div', { clase: 'dialogo-cuerpo error-cuerpo' },
       el('p', { clase: 'cual', texto: [titulo(fuente), fuente.codigo].filter(Boolean).join(' · ') }),
@@ -1303,6 +1338,7 @@ function pintarInvitacion() {
     cerrarInvitacion();
     estado.invitacion = null;
     pintarInvitacion();
+    recolocarFicha();
   };
   const partes = [el('img', { src: 'icono.png', alt: '', width: 40, height: 40 })];
   if (plataforma === 'android') {
@@ -1336,27 +1372,29 @@ function pintarFiltros() {
       filtrosCambiados();
       if (metros != null) ubicarSiHaceFalta();
     },
+    `distancia-${metros ?? 'cualquiera'}`,
   ));
   const cuerpo = el('div', { clase: 'dialogo-cuerpo' },
     seccion(t('filtro_tipo'), TIPOS.map(chipTipo)),
-    seccion(t('filtro_mostrar'), [chipSimple(t('filtro_con_foto'), f.soloConFoto, () => { f.soloConFoto = !f.soloConFoto; filtrosCambiados(); })]),
+    seccion(t('filtro_mostrar'), [chipSimple(t('filtro_con_foto'), f.soloConFoto, () => { f.soloConFoto = !f.soloConFoto; filtrosCambiados(); }, 'foto')]),
     seccion(t('filtro_distancia'), distancias,
-      estado.posicion ? null : el('button', { clase: 'enlace', type: 'button', onclick: ubicarSiHaceFalta, texto: t('filtro_distancia_sin_ubicacion') })),
+      estado.posicion ? null : el('button', { clase: 'enlace', type: 'button', 'data-clave': 'ubicar', onclick: ubicarSiHaceFalta, texto: t('filtro_distancia_sin_ubicacion') })),
     seccion(t('filtro_distrito'), estado.distritos.map((distrito) =>
-      chipSimple(distrito, f.distritos.has(distrito), () => { alternar(f.distritos, distrito); filtrosCambiados(); }))),
+      chipSimple(distrito, f.distritos.has(distrito), () => { alternar(f.distritos, distrito); filtrosCambiados(); }, `distrito-${distrito}`))),
     seccion(t('filtro_orden'), [chipOrden('cercania', t('orden_cercania')), chipOrden('nombre', t('orden_nombre'))]));
   dialogo.replaceChildren(
     el('div', { clase: 'dialogo-cabecera' },
-      el('h2', { texto: t('filtros') }),
+      el('h2', { id: 'titulo-filtros', texto: t('filtros') }),
       el('button', {
         clase: 'boton texto',
         type: 'button',
+        'data-clave': 'restablecer',
         disabled: filtrosActivos() === 0,
         onclick: () => { estado.filtros = filtrosVacios(estado.filtros.orden); filtrosCambiados(); },
       }, t('filtros_restablecer'))),
     cuerpo,
     el('div', { clase: 'dialogo-pie' },
-      el('button', { clase: 'boton principal', type: 'button', onclick: () => dialogo.close() }, t('ver_fuentes', fuentesVisibles().length))));
+      el('button', { clase: 'boton principal', type: 'button', 'data-clave': 'ver', onclick: () => dialogo.close() }, t('ver_fuentes', fuentesVisibles().length))));
   cuerpo.scrollTop = desplazado;
 }
 function seccion(tituloSeccion, chips, nota = null) {
@@ -1365,8 +1403,8 @@ function seccion(tituloSeccion, chips, nota = null) {
     el('div', { clase: 'envoltura' }, chips),
     nota);
 }
-function chipSimple(texto, elegido, alPulsar, { desactivado = false } = {}) {
-  return el('button', { clase: 'chip', type: 'button', 'aria-pressed': String(elegido), disabled: desactivado, onclick: alPulsar }, texto);
+function chipSimple(texto, elegido, alPulsar, clave) {
+  return el('button', { clase: 'chip', type: 'button', 'aria-pressed': String(elegido), 'data-clave': clave, onclick: alPulsar }, texto);
 }
 function abrirAjustes() {
   pintarAjustes();
@@ -1378,11 +1416,11 @@ function pintarAjustes() {
   const opciones = [[null, t('idioma_navegador')], ...IDIOMAS.map((idioma) => [idioma, NOMBRES_IDIOMA[idioma]])];
   dialogo.replaceChildren(
     el('div', { clase: 'dialogo-cabecera' },
-      el('h2', { texto: t('ajustes') }),
-      el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => dialogo.close() }, icono('cerrar'))),
+      el('h2', { id: 'titulo-ajustes', texto: t('ajustes') }),
+      el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), 'data-clave': 'cerrar', onclick: () => dialogo.close() }, icono('cerrar'))),
     el('div', { clase: 'dialogo-cuerpo' },
       seccion(t('idioma'), opciones.map(([idioma, nombre]) =>
-        chipSimple(nombre, guardado === idioma, () => { elegirIdioma(idioma); pintarAjustes(); }))),
+        chipSimple(nombre, guardado === idioma, () => { elegirIdioma(idioma); repintar(dialogo, pintarAjustes); }, `idioma-${idioma ?? 'navegador'}`))),
       el('section', { clase: 'seccion acerca' },
         el('h3', { texto: t('acerca_de') }),
         el('p', { texto: t('acerca_datos') }),
@@ -1416,7 +1454,12 @@ function el(etiqueta, propiedades = {}, ...hijos) {
   return elemento;
 }
 let temporizadorAviso = null;
+let avisoTrasPortada = null;
 function aviso(texto, { fijo = false } = {}) {
+  if (enPortada && !fijo) {
+    avisoTrasPortada = texto;
+    return;
+  }
   const caja = $('aviso');
   caja.textContent = texto;
   caja.hidden = false;
@@ -1425,6 +1468,10 @@ function aviso(texto, { fijo = false } = {}) {
 }
 function ocultarAviso() {
   clearTimeout(temporizadorAviso);
+  if (estado.sinFuentes) {
+    aviso(t('fallo_carga'), { fijo: true });
+    return;
+  }
   $('aviso').hidden = true;
 }
 iniciar();

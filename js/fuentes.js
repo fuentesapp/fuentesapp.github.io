@@ -70,9 +70,13 @@ export function distanciaMetros(lat1, lon1, lat2, lon2) {
   return 2 * RADIO_TIERRA_METROS * Math.asin(Math.sqrt(a));
 }
 export const metrosHasta = (posicion, fuente) => distanciaMetros(posicion.lat, posicion.lon, fuente.lat, fuente.lon);
+const formatosKm = new Map();
 export function formatearDistancia(metros, idioma) {
-  if (metros < 1000) return `${Math.round(metros)} m`;
-  const km = new Intl.NumberFormat(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  return `${km.format(metros / 1000)} km`;
+  const redondeados = Math.round(metros);
+  if (redondeados < 1000) return `${redondeados} m`;
+  if (!formatosKm.has(idioma)) {
+    formatosKm.set(idioma, new Intl.NumberFormat(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  }
+  return `${formatosKm.get(idioma).format(metros / 1000)} km`;
 }
 export const minutosAPie = (metros) => Math.max(1, Math.round(metros / METROS_POR_MINUTO_A_PIE));

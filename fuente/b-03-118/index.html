@@ -40,6 +40,7 @@
   <link rel="modulepreload" href="../../js/publicidad.js">
   <link rel="modulepreload" href="../../js/invitacion.js">
   <link rel="modulepreload" href="../../js/fuentes.js">
+  <link rel="modulepreload" href="../../js/direccion.js">
   <link rel="preload" href="../../fuentes.json" as="fetch" crossorigin>
   <link rel="preload" href="../../mapa/claro.json" as="fetch" crossorigin>
   <link rel="preload" href="../../textos/es.json" as="fetch" crossorigin>
@@ -78,9 +79,9 @@
   </div>
   <button class="fab" id="boton-ubicacion" type="button" aria-pressed="false"></button>
   <button class="fab extendido" id="boton-lista" type="button"></button>
-  <dialog id="dialogo-filtros"></dialog>
-  <dialog id="dialogo-ajustes"></dialog>
-  <dialog id="dialogo-error"></dialog>
+  <dialog id="dialogo-filtros" aria-labelledby="titulo-filtros"></dialog>
+  <dialog id="dialogo-ajustes" aria-labelledby="titulo-ajustes"></dialog>
+  <dialog id="dialogo-error" aria-labelledby="titulo-error"></dialog>
   <dialog id="visor"></dialog>
   <div class="aviso" id="aviso" role="status" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"

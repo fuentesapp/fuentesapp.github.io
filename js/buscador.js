@@ -9,6 +9,9 @@ export function normalizar(texto) {
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+const NO_POTABLE = 'nopotable';
+const FRASE_NO_POTABLE =
+  /\b(?:(?:agua|aigua|water) )?(?:no|non|not) (?:potables?|drinkable|drinking)(?: (?:agua|aigua|water))?\b/g;
 const SINONIMOS = new Map();
 function grupo(forma, ...variantes) {
   for (const variante of variantes) SINONIMOS.set(variante, forma);
@@ -28,6 +31,11 @@ grupo('sant', 'san', 'saint');
 grupo('aigua', 'agua', 'water');
 grupo('jocs', 'juegos', 'games', 'play');
 grupo('beure', 'beber', 'drinking', 'drink', 'potable');
+grupo('cascada', 'cascadas', 'cascades', 'cascade', 'waterfall', 'waterfalls');
+grupo('llac', 'llacs', 'lago', 'lagos', 'lake', 'lakes');
+grupo('estany', 'estanys', 'estanque', 'estanques', 'pond', 'ponds');
+grupo('reial', 'royal');
+grupo(NO_POTABLE, 'undrinkable');
 const PALABRAS_VACIAS = new Set([
   'de', 'del', 'dels', 'd', 'la', 'el', 'l', 'les', 'els', 'los', 'las', 'lo', 'the', 'of',
   'i', 'y', 'and', 'a', 'al', 'als', 'en', 'amb', 'con', 'with', 'un', 'una', 's',
@@ -39,6 +47,7 @@ export function palabras(texto) {
     .filter((p) => p)
     .map((p) => SINONIMOS.get(p) || p);
 }
+const palabrasDeConsulta = (consulta) => palabras(normalizar(consulta).replace(FRASE_NO_POTABLE, NO_POTABLE));
 const FONT = 'font';
 const FORMAS_DE_FONT = [FONT, ...[...SINONIMOS].filter(([, forma]) => forma === FONT).map(([variante]) => variante)];
 const MINIMO_A_MEDIAS = 3;
@@ -47,21 +56,27 @@ const esFontAMedias = (escrito) =>
 const TERMINOS_DE_CATEGORIA = {
   beber: 'beber beure drinking aigua bebedero',
   beber_singular: 'beber beure drinking aigua singular singulares singulars historica historic',
-  ornamental: 'ornamental ornamentales ornamentals decorativa',
-  coreografia: 'ornamental coreografia coreografias coreografies choreography musical luces llums lights',
+  ornamental: `ornamental ornamentales ornamentals decorativa ${NO_POTABLE}`,
+  coreografia: `ornamental coreografia coreografias coreografies choreography musical luces llums lights ${NO_POTABLE}`,
   juegos_agua: 'juegos jocs aigua refresco refresc ninos nens kids splash refugio refugi climatico climatic',
 };
 const CONSULTA_CODIGO = /^(?:f?([bo]) ?)?(\d[\d ]*)$/;
 const LARGO_CODIGO = 5;
-const PESO_NOMBRE = 3;
-const PESO_DIRECCION = 2;
-const PESO_ZONA = 1.5;
-const PESO_RESTO = 1;
-const PESO_MODELO = 0.5;
-const PARECIDO_PRINCIPIO = 0.9;
+const PESO_NOMBRE = 30;
+const PESO_DIRECCION = 20;
+const PESO_ZONA = 15;
+const PESO_RESTO = 10;
+const PESO_MODELO = 5;
+const PARECIDO_IGUAL = 100;
+const PARECIDO_PRINCIPIO = 90;
+const PARECIDO_DENTRO = 60;
+const PARECIDO_CON_ERRORES = 75;
+const MENOS_POR_ERROR = 15;
 export class Buscador {
-  constructor(fuentes) {
-    this.entradas = fuentes.map(indexar);
+  constructor(fuentes, deLasPaginas = {}) {
+    const dePaginas = textosDePaginas(deLasPaginas);
+    this.entradas = fuentes.map((fuente) => indexar(fuente, dePaginas.get(fuente.id) || []));
+    this.vaciasEnAlgunNombre = new Set(this.entradas.flatMap((entrada) => [...entrada.vaciasDelNombre.keys()]));
   }
   buscar(consulta, origen = null, limite = 50) {
     const todas = [...this.buscarPorCodigo(consulta), ...this.buscarPorTexto(consulta, origen)];
@@ -92,33 +107,44 @@ export class Buscador {
       .map((e) => e.fuente);
   }
   buscarPorTexto(consulta, origen) {
-    const todas = palabras(consulta);
+    const todas = palabrasDeConsulta(consulta);
     const buscadas = todas.filter((p) => !PALABRAS_VACIAS.has(p));
     if (!buscadas.length) return this.buscarPorNombre([...new Set(todas)], origen);
     const encontradas = [];
     for (const entrada of this.entradas) {
       let total = 0;
+      let parecidoTotal = 0;
       for (const buscada of buscadas) {
         let mejor = 0;
+        let parecidoDeLaMejor = 0;
         for (let i = 0; i < entrada.palabras.length; i++) {
-          const puntos = parecido(buscada, entrada.palabras[i]) * entrada.pesos[i];
-          if (puntos > mejor) mejor = puntos;
+          const cuanto = parecido(buscada, entrada.palabras[i]);
+          const puntos = cuanto * entrada.pesos[i];
+          if (puntos > mejor || (puntos === mejor && cuanto > parecidoDeLaMejor)) {
+            mejor = puntos;
+            parecidoDeLaMejor = cuanto;
+          }
         }
         if (esFontAMedias(buscada)) {
           const puntos = PARECIDO_PRINCIPIO * (entrada.vaciasDelNombre.get(FONT) || 0);
-          if (puntos > mejor) mejor = puntos;
+          if (puntos > mejor || (puntos === mejor && PARECIDO_PRINCIPIO > parecidoDeLaMejor)) {
+            mejor = puntos;
+            parecidoDeLaMejor = PARECIDO_PRINCIPIO;
+          }
         }
         if (mejor === 0) {
           total = 0;
           break;
         }
         total += mejor;
+        parecidoTotal += parecidoDeLaMejor;
       }
-      if (total > 0) encontradas.push({ entrada, total });
+      if (total > 0) encontradas.push({ entrada, total, parecido: parecidoTotal });
     }
     return ordenar(encontradas, origen);
   }
-  buscarPorNombre(buscadas, origen) {
+  buscarPorNombre(todas, origen) {
+    const buscadas = todas.filter((p) => this.vaciasEnAlgunNombre.has(p));
     if (!buscadas.length) return [];
     const encontradas = [];
     for (const entrada of this.entradas) {
@@ -131,7 +157,7 @@ export class Buscador {
         }
         total += peso;
       }
-      if (total > 0) encontradas.push({ entrada, total });
+      if (total > 0) encontradas.push({ entrada, total, parecido: 0 });
     }
     return ordenar(encontradas, origen);
   }
@@ -141,11 +167,26 @@ function ordenar(encontradas, origen) {
     ? (a, b) => metrosHasta(origen, a.entrada.fuente) - metrosHasta(origen, b.entrada.fuente)
     : (a, b) => comparar(a.entrada.fuente.nombre, b.entrada.fuente.nombre);
   return encontradas
-    .sort((a, b) => b.total - a.total || desempate(a, b))
+    .sort((a, b) => b.total - a.total || b.parecido - a.parecido || desempate(a, b))
     .map((e) => e.entrada.fuente);
 }
 const comparar = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-function indexar(fuente) {
+function textosDePaginas({ nombres = {}, paginas = [] }) {
+  const porFuente = new Map();
+  const apuntar = (id, texto, peso) => {
+    if (!porFuente.has(id)) porFuente.set(id, []);
+    porFuente.get(id).push([texto, peso]);
+  };
+  for (const [id, nombre] of Object.entries(nombres)) apuntar(id, nombre, PESO_DIRECCION);
+  for (const pagina of paginas) {
+    const peso = pagina.fuentes.length === 1 ? PESO_DIRECCION : PESO_ZONA;
+    for (const id of pagina.fuentes) {
+      for (const titulo of pagina.titulos) apuntar(id, titulo, peso);
+    }
+  }
+  return porFuente;
+}
+function indexar(fuente, dePaginas) {
   const pesos = new Map();
   function anadir(texto, peso) {
     for (const palabra of palabras(texto)) {
@@ -162,6 +203,7 @@ function indexar(fuente) {
   anadir(fuente.notas, PESO_RESTO);
   anadir(TERMINOS_DE_CATEGORIA[fuente.tipo], PESO_RESTO);
   if (fuente.modelo) anadir(`${fuente.modelo.ca} ${fuente.modelo.es} ${fuente.modelo.en}`, PESO_MODELO);
+  for (const [texto, peso] of dePaginas) anadir(texto, peso);
   const vacias = new Map();
   function nombrar(texto, peso) {
     for (const palabra of palabras(texto)) {
@@ -181,16 +223,16 @@ function indexar(fuente) {
   };
 }
 export function parecido(buscada, palabra) {
-  if (palabra === buscada) return 1;
+  if (palabra === buscada) return PARECIDO_IGUAL;
   if (palabra.startsWith(buscada)) return PARECIDO_PRINCIPIO;
-  if (buscada.length >= 3 && palabra.includes(buscada)) return 0.6;
+  if (buscada.length >= 3 && palabra.includes(buscada)) return PARECIDO_DENTRO;
   if (buscada.length < 4) return 0;
   const margen = buscada.length < 8 ? 1 : 2;
   let errores = distanciaDeEdicion(buscada, palabra, margen);
   if (palabra.length > buscada.length) {
     errores = Math.min(errores, distanciaDeEdicion(buscada, palabra.slice(0, buscada.length), margen));
   }
-  return errores <= margen ? 0.75 - 0.15 * errores : 0;
+  return errores <= margen ? PARECIDO_CON_ERRORES - MENOS_POR_ERROR * errores : 0;
 }
 let filasDeLaCuenta = [new Int32Array(64), new Int32Array(64), new Int32Array(64)];
 export function distanciaDeEdicion(a, b, maximo) {
