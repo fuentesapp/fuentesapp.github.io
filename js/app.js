@@ -321,7 +321,6 @@ function aplicarIdioma(idioma) {
   if (estado.seleccion && estado.ampliada) ponerDireccion();
   if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
   if ($('dialogo-ajustes').open) repintar($('dialogo-ajustes'), pintarAjustes);
-  ponerAtribucion();
   traducirEtiquetas();
 }
 function crearMapa() {
@@ -364,18 +363,8 @@ function crearMapa() {
     mapa.on('mouseleave', capa, () => { mapa.getCanvas().style.cursor = ''; });
   }
 }
-let atribucion = null;
 function ponerAtribucion() {
-  if (!mapa) return;
-  const estabaCerrada = !!atribucion && !burbujaCreditos()?.classList.contains('maplibregl-compact-show');
-  if (atribucion) mapa.removeControl(atribucion);
-  const enlace = (ruta, texto) => `<a href="${ruta}/#${estado.idioma}">${texto}</a>`;
-  atribucion = new maplibregl.AttributionControl({
-    compact: true,
-    customAttribution: `${enlace('acerca', t('quienes_somos'))} · ${enlace('privacidad', t('politica_privacidad'))}`,
-  });
-  mapa.addControl(atribucion, 'bottom-right');
-  if (estabaCerrada) cerrarAtribucion();
+  mapa.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 }
 function burbujaCreditos() {
   return mapa?.getContainer().querySelector('.maplibregl-ctrl-attrib');
