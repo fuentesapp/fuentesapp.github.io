@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="app">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00639b">
+  <title>Fuentes Barcelona</title>
+  <link rel="icon" type="image/png" href="../icono.png">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      font: 16px/1.5 system-ui, sans-serif;
+      background: linear-gradient(135deg, #0077b6, #00639b 48%, #00466e);
+    }
+    main { padding: 24px; }
+    img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { margin: 20px 0 4px; font-size: 28px; font-weight: 600; }
+    p { margin: 0 0 24px; opacity: 0.9; }
+    a {
+      display: inline-block;
+      margin: 6px;
+      padding: 12px 22px;
+      border-radius: 24px;
+      background: #fff;
+      color: #00639b;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a[hidden] { display: none; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="../icono.png" alt="">
+    <h1>Fuentes Barcelona</h1>
+    <p id="texto">Agua cerca de ti</p>
+    <a id="enlace-play" href="https://play.google.com/store/apps/details?id=com.fuentesbarcelona.app" hidden>Google Play</a>
+    <a id="enlace-web" href="../">Ver el mapa</a>
+  </main>
+  <script type="module" src="../js/abrir-app.js"></script>
+</body>
+</html>
