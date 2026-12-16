@@ -426,6 +426,25 @@ a.icono:hover { background: var(--resalte); }
 @media (min-width: 760px) {
   .anuncio .adsbygoogle { height: 250px; }
 }
+.texto-cuerpo .anuncio { margin-top: 0; }
+.texto-cuerpo .anuncio:has(.adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])),
+.texto-cuerpo .anuncio.prueba {
+  height: auto;
+  margin: 0.9em 0 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.texto-cuerpo .anuncio + p { margin-top: 0.6em; }
+.anuncio.prueba .rotulo-anuncio { display: block; }
+.anuncio.prueba .hueco-anuncio {
+  height: 100px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(45deg, #e8eef5, #e8eef5 12px, #dbe4ee 12px, #dbe4ee 24px);
+}
+@media (min-width: 760px) {
+  .anuncio.prueba .hueco-anuncio { height: 250px; }
+}
 .fab {
   position: fixed;
   z-index: 1;

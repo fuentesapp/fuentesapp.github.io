@@ -27,6 +27,41 @@ export function pedirAnuncioFicha() {
     console.warn('AdSense:', error);
   }
 }
+export const BLOQUE_TEXTO = '9021518311';
+const PRUEBA = location.hash === '#anuncio';
+export function anuncioTexto(etiqueta) {
+  if (!BLOQUE_TEXTO) return null;
+  const anuncio = document.createElement('aside');
+  anuncio.className = 'anuncio anuncio-texto';
+  if (PRUEBA) anuncio.classList.add('prueba');
+  const rotulo = document.createElement('p');
+  rotulo.className = 'rotulo-anuncio';
+  rotulo.textContent = etiqueta;
+  anuncio.append(rotulo);
+  return anuncio;
+}
+export function pedirAnunciosTexto(dentro) {
+  for (const anuncio of dentro.querySelectorAll('.anuncio-texto:not([data-pedido])')) {
+    if (!anuncio.isConnected || anuncio.offsetWidth === 0) continue;
+    anuncio.dataset.pedido = '';
+    if (PRUEBA) {
+      const hueco = document.createElement('div');
+      hueco.className = 'hueco-anuncio';
+      anuncio.append(hueco);
+      continue;
+    }
+    const bloque = document.createElement('ins');
+    bloque.className = 'adsbygoogle';
+    bloque.dataset.adClient = CLIENTE;
+    bloque.dataset.adSlot = BLOQUE_TEXTO;
+    anuncio.append(bloque);
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (error) {
+      console.warn('AdSense:', error);
+    }
+  }
+}
 export function hayAvisoDeConsentimiento() {
   return typeof window.googlefc === 'object' && window.googlefc !== null;
 }

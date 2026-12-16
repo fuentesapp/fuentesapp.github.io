@@ -2,7 +2,7 @@ import { TEXTOS, IDIOMAS, NOMBRES_IDIOMA } from './textos.js';
 import { Buscador, normalizar } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
-import { anuncioFicha, pedirAnuncioFicha, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
+import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import {
@@ -145,6 +145,7 @@ async function quitarPortada({ esperar = true } = {}) {
     avisoTrasPortada = null;
   }
   pedirAnuncioFicha();
+  if (estado.ampliada) pedirAnunciosTexto($('ficha'));
   latirOnda();
 }
 async function leerJson(ruta) {
@@ -983,7 +984,10 @@ function abrirFicha(fuente, opciones = {}) {
   ficha.hidden = false;
   ficha.scrollTop = 0;
   document.body.classList.add('con-ficha');
-  if (!enPortada) pedirAnuncioFicha();
+  if (!enPortada) {
+    pedirAnuncioFicha();
+    if (estado.ampliada) pedirAnunciosTexto(ficha);
+  }
   actualizarSeleccion();
   centrarEn(fuente, { acercar, saltar });
   if (direccion) ponerDireccion();
@@ -1045,6 +1049,7 @@ function ponerAmpliada(ampliada) {
   ficha.classList.toggle('ampliada', estado.ampliada);
   pintarLeerMas();
   if (!textos.length) return;
+  if (estado.ampliada && !enPortada) pedirAnunciosTexto(ficha);
   textos.forEach((texto, indice) => {
     texto.style.maxHeight = `${altosAntes[indice]}px`;
     texto.getBoundingClientRect();
@@ -1086,12 +1091,14 @@ function pintarFicha() {
   if (bloques.length) {
     const aparte = paginaComun(fuente);
     const ultimo = bloques.length - 1;
+    const conAnuncio = tienePagina(fuente);
     const despues = bloques.length > 1
       ? el('div', { clase: 'textos-despues' },
-        el('div', {}, bloques.slice(1).map((bloque, indice) => bloqueTexto(bloque, indice + 1 === ultimo ? aparte : null))))
+        el('div', {}, bloques.slice(1).map((bloque, indice) =>
+          bloqueTexto(bloque, indice + 1 === ultimo ? aparte : null, conAnuncio && indice + 1 === ultimo))))
       : null;
     if (despues) despues.inert = !estado.ampliada;
-    partes.push(el('div', { clase: 'textos' }, bloqueTexto(bloques[0], ultimo === 0 ? aparte : null), despues));
+    partes.push(el('div', { clase: 'textos' }, bloqueTexto(bloques[0], ultimo === 0 ? aparte : null, conAnuncio && ultimo === 0), despues));
   }
   const zona = [fuente.barrio, fuente.distrito].filter(Boolean).join(' · ');
   const lugar = [detalle(fuente), zona].filter(Boolean);
@@ -1120,7 +1127,7 @@ function pintarFicha() {
   const anuncio = anuncioFicha(t('anuncio'));
   if (anuncio && !anuncio.isConnected) ficha.append(anuncio);
 }
-function bloqueTexto({ clase, texto, referencias = {} }, comun = null) {
+function bloqueTexto({ clase, texto, referencias = {} }, comun = null, conAnuncio = false) {
   const origenes = Object.entries(referencias);
   const enlace = el('a', {
     clase: 'leer-mas',
@@ -1141,6 +1148,7 @@ function bloqueTexto({ clase, texto, referencias = {} }, comun = null) {
     el('div', { clase: 'texto-cuerpo', id: `texto-${clase}` },
       texto.map((parrafo) => el('p', { texto: parrafo })),
       comun ? el('p', { clase: 'mas' }, el('a', { href: comun.ruta, texto: comun.enlace }, icono('desplegar'))) : null,
+      conAnuncio ? anuncioTexto(t('anuncio')) : null,
       origenes.length
         ? el('p', { clase: 'referencias' }, t('referencias'),
           origenes.flatMap(([nombre, direccion], indice) => [
