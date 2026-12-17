@@ -72,6 +72,9 @@
         portada.querySelector('.portada-lema').textContent = textos[idioma][1];
       }
       portada.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.portadaVista = performance.now(); });
+      });
     })();
 </script>
   <div id="mapa"></div>

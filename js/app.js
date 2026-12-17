@@ -33,7 +33,7 @@ function milisegundos(duracionCss) {
 }
 const DURACION_AMPLIAR = milisegundos(getComputedStyle(document.documentElement).getPropertyValue('--duracion')) || 450;
 const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
-const MINIMO_PORTADA = 900;
+const MINIMO_PORTADA = 2000;
 const ESPERA_MAPA_PORTADA = 2500;
 const ATRIBUCION_ABIERTA = 5500;
 const PORTADA_DE_PRUEBA = location.hash === '#portada';
@@ -125,6 +125,10 @@ function crearBuscador() {
   }
   return estado.buscador;
 }
+function cuandoSeVioLaPortada() {
+  if (typeof window.portadaVista === 'number') return Promise.resolve(window.portadaVista);
+  return new Promise((resolver) => requestAnimationFrame(() => requestAnimationFrame(() => resolver(performance.now()))));
+}
 async function quitarPortada({ esperar = true } = {}) {
   const portada = $('portada');
   if (!portada || !enPortada) return;
@@ -134,7 +138,8 @@ async function quitarPortada({ esperar = true } = {}) {
   }
   if (esperar) {
     await Promise.race([mapaPintado, pausa(ESPERA_MAPA_PORTADA)]);
-    await pausa(MINIMO_PORTADA - performance.now());
+    const vista = await cuandoSeVioLaPortada();
+    await pausa(MINIMO_PORTADA - (performance.now() - vista));
   }
   enPortada = false;
   portada.classList.add('fuera');
