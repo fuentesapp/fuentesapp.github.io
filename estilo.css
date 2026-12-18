@@ -191,6 +191,7 @@ a.icono:hover { background: var(--resalte); }
 .insignia.grande { width: 52px; height: 52px; border-radius: 16px; }
 .insignia.grande svg { width: 30px; height: 30px; }
 .consejo { margin: 0; padding: 16px 20px; color: var(--suave); line-height: 1.5; }
+.solo-tipos { margin: 0; padding: 10px 20px 0; color: var(--primario, #0077b6); font-size: 13px; font-weight: 500; }
 .subtitulo { margin: 8px 0 0; padding: 8px 20px 4px; font-size: 14px; font-weight: 600; color: var(--primario); }
 .ficha {
   position: relative;

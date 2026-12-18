@@ -640,6 +640,7 @@ function filtrosCambiados() {
   actualizarMapa();
   repintar($('chips'), pintarChips);
   if (estado.vista === 'lista') repintar($('panel'), pintarVista);
+  if (estado.vista === 'busqueda') repintar($('panel'), pintarBusqueda);
   if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
 }
 function repintar(contenedor, pintar) {
@@ -926,10 +927,17 @@ function pintarBusqueda() {
     panel.replaceChildren(el('p', { clase: 'consejo', texto: t(estado.sinFuentes ? 'fallo_carga' : 'cargando') }));
     return;
   }
+  const tipos = estado.filtros.tipos;
+  const delTipo = (fuente) => !tipos.size || tipos.has(fuente.tipo);
+  const categorias = t('categorias');
+  const soloTipos = tipos.size
+    ? el('p', { clase: 'solo-tipos', texto: t('buscar_solo_tipos', Object.keys(categorias).filter((tipo) => tipos.has(tipo)).map((tipo) => categorias[tipo]).join(', ')) })
+    : null;
   if (!consulta) {
-    const partes = [el('p', { clase: 'consejo', texto: t('buscar_consejo') })];
+    const partes = [soloTipos, el('p', { clase: 'consejo', texto: t('buscar_consejo') })].filter(Boolean);
     if (estado.posicion) {
       const cercanas = estado.fuentes
+        .filter(delTipo)
         .map((fuente) => ({ fuente, metros: metrosHasta(estado.posicion, fuente) }))
         .sort((a, b) => a.metros - b.metros)
         .slice(0, CERCANAS_EN_BUSQUEDA);
@@ -938,10 +946,12 @@ function pintarBusqueda() {
     panel.replaceChildren(...partes);
     return;
   }
-  const encontradas = estado.buscador.buscar(consulta, estado.posicion);
-  panel.replaceChildren(encontradas.length
+  const todas = estado.buscador.buscar(consulta, estado.posicion);
+  const encontradas = todas.filter(delTipo);
+  const sinNinguna = todas.length ? 'buscar_sin_resultados_tipo' : 'buscar_sin_resultados';
+  panel.replaceChildren(...[soloTipos, encontradas.length
     ? filas(encontradas.map((fuente) => ({ fuente, metros: estado.posicion ? metrosHasta(estado.posicion, fuente) : null })))
-    : el('p', { clase: 'consejo', texto: t('buscar_sin_resultados', consulta) }));
+    : el('p', { clase: 'consejo', texto: t(sinNinguna, consulta) })].filter(Boolean));
 }
 function filas(lista) {
   return el('div', {

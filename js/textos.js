@@ -10,6 +10,8 @@ export const TEXTOS = {
     buscar_cerca: 'Cerca de ti',
     buscar_consejo: 'Escribe el nombre de una fuente, una calle, un barrio o un tipo de fuente.',
     buscar_sin_resultados: (q) => `No he encontrado ninguna fuente para «${q}».`,
+    buscar_solo_tipos: (tipos) => `Solo entre: ${tipos} (filtro)`,
+    buscar_sin_resultados_tipo: (q) => `No hay ninguna fuente de ese tipo para «${q}», pero sí de otros: quita el filtro de tipo para verlas.`,
     categorias: {
       beber: 'De beber', beber_singular: 'Singulares', ornamental: 'Ornamentales',
       coreografia: 'Con coreografía', juegos_agua: 'Juegos de agua',
@@ -107,6 +109,8 @@ export const TEXTOS = {
     buscar_cerca: 'A prop teu',
     buscar_consejo: "Escriu el nom d'una font, un carrer, un barri o un tipus de font.",
     buscar_sin_resultados: (q) => `No he trobat cap font per a «${q}».`,
+    buscar_solo_tipos: (tipos) => `Només entre: ${tipos} (filtre)`,
+    buscar_sin_resultados_tipo: (q) => `No hi ha cap font d’aquest tipus per a «${q}», però sí d’altres: treu el filtre de tipus per veure-les.`,
     categorias: {
       beber: 'De beure', beber_singular: 'Singulars', ornamental: 'Ornamentals',
       coreografia: 'Amb coreografia', juegos_agua: "Jocs d'aigua",
@@ -204,6 +208,8 @@ export const TEXTOS = {
     buscar_cerca: 'Near you',
     buscar_consejo: 'Type the name of a fountain, a street, a neighbourhood or a kind of fountain.',
     buscar_sin_resultados: (q) => `No fountains found for “${q}”.`,
+    buscar_solo_tipos: (tipos) => `Only: ${tipos} (filter)`,
+    buscar_sin_resultados_tipo: (q) => `No fountains of that type for “${q}”, but there are of other types: clear the type filter to see them.`,
     categorias: {
       beber: 'Drinking', beber_singular: 'Historic', ornamental: 'Ornamental',
       coreografia: 'Choreographed', juegos_agua: 'Water play',
