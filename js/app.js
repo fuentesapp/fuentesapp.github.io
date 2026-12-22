@@ -386,7 +386,7 @@ function rotularMapa() {
   const controles = { 'ctrl-zoom-in': 'acercar', 'ctrl-zoom-out': 'alejar', 'ctrl-attrib-button': 'creditos_mapa' };
   for (const [clase, texto] of Object.entries(controles)) {
     const boton = $('mapa').querySelector(`.maplibregl-${clase}`);
-    if (!boton) continue;
+    if (!boton || !t(texto)) continue;
     boton.title = t(texto);
     boton.setAttribute('aria-label', t(texto));
   }

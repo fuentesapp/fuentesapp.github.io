@@ -789,9 +789,12 @@ body.con-ficha, body.con-panel { --escudo-visibilidad: hidden; }
   .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0 0; }
   .ficha { flex: 0 1 auto; min-height: 0; }
 }
+@media (max-height: 500px) {
+  .foto { height: max(96px, 30dvh); }
+  .foto img { min-width: 0; }
+}
 @media (min-width: 760px) and (max-height: 500px) {
   body.con-ficha .chips { display: none; }
-  .foto { height: max(96px, 30dvh); }
 }
 @media (min-width: 760px) and (max-height: 500px) and (pointer: coarse) {
   .chips {
