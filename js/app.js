@@ -22,6 +22,8 @@ const CLAVE_UBICACION = 'ubicacion';
 const CAPAS_PROPIAS = new Set(['grupos', 'grupos-numero', 'puntos', 'compartida', 'yo-halo', 'yo', 'seleccion-onda', 'seleccion']);
 const CAPAS_FUENTES = ['seleccion', 'compartida', 'puntos'];
 const RAIZ = new URL('../', import.meta.url);
+const CIUDADES = [{ nombre: 'Barcelona', ruta: '/' }, { nombre: 'Madrid', ruta: '/madrid/' }];
+const CIUDAD = 'Barcelona';
 const RUTA_INDICE = { es: 'historias/', ca: 'ca/histories/', en: 'en/stories/' };
 const CLASES_DE_TEXTO = ['horarios', 'historia'];
 const FRANJA_MAPA = 76;
@@ -268,7 +270,7 @@ function ponerTitulo() {
   document.title = estado.seleccion ? `${titulo(estado.seleccion)} · ${t('app')}` : (t('titulo_mapa') || t('app'));
 }
 function t(clave, ...argumentos) {
-  const valor = TEXTOS[estado.idioma][clave];
+  const valor = TEXTOS[estado.idioma][clave] ?? '';
   return typeof valor === 'function' ? valor(...argumentos) : valor;
 }
 const titulo = (fuente) => tituloEn(fuente, estado.idioma);
@@ -289,12 +291,20 @@ function idiomaDelNavegador() {
   return 'es';
 }
 let idiomaElegido = null;
+let guardadoAlSalir = null;
+addEventListener('pagehide', () => { guardadoAlSalir = idiomaGuardado(); });
+addEventListener('pageshow', (e) => {
+  if (e.persisted && idiomaGuardado() !== guardadoAlSalir) ponerElegido(idiomaGuardado());
+});
 function elegirIdioma(idioma) {
   try {
     if (idioma) localStorage.setItem(CLAVE_IDIOMA, idioma);
     else localStorage.removeItem(CLAVE_IDIOMA);
   } catch {
   }
+  ponerElegido(idioma);
+}
+function ponerElegido(idioma) {
   const nuevo = idioma || idiomaDelNavegador();
   idiomaElegido = nuevo;
   cargarTextos(nuevo).then(() => {
@@ -310,7 +320,7 @@ function aplicarIdioma(idioma) {
   consulta.placeholder = t('buscar_sugerencia');
   consulta.setAttribute('aria-label', t('buscar_sugerencia'));
   $('borrar').setAttribute('aria-label', t('buscar_borrar'));
-  $('boton-historias').href = RUTA_INDICE[idioma];
+  if (!$('boton-historias').hidden) $('boton-historias').href = RUTA_INDICE[idioma];
   $('boton-historias').setAttribute('aria-label', t('historias'));
   $('boton-historias').title = t('historias');
   $('boton-filtros').title = t('filtros');
@@ -318,8 +328,10 @@ function aplicarIdioma(idioma) {
   $('boton-ajustes').title = t('ajustes');
   $('boton-ubicacion').setAttribute('aria-label', t('mi_ubicacion'));
   $('boton-ubicacion').title = t('mi_ubicacion');
+  rotularMapa();
   pintarBotonBuscar();
   repintar($('chips'), pintarChips);
+  pintarCiudades();
   pintarBotonLista();
   pintarInvitacion();
   repintar($('panel'), pintarVista);
@@ -356,6 +368,7 @@ function crearMapa() {
   if (matchMedia('(pointer: fine)').matches) {
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   }
+  rotularMapa();
   mapa.on('style.load', () => {
     estiloListo = true;
     prepararCapas();
@@ -368,6 +381,16 @@ function crearMapa() {
     mapa.on('mouseenter', capa, () => { mapa.getCanvas().style.cursor = 'pointer'; });
     mapa.on('mouseleave', capa, () => { mapa.getCanvas().style.cursor = ''; });
   }
+}
+function rotularMapa() {
+  const controles = { 'ctrl-zoom-in': 'acercar', 'ctrl-zoom-out': 'alejar', 'ctrl-attrib-button': 'creditos_mapa' };
+  for (const [clase, texto] of Object.entries(controles)) {
+    const boton = $('mapa').querySelector(`.maplibregl-${clase}`);
+    if (!boton) continue;
+    boton.title = t(texto);
+    boton.setAttribute('aria-label', t(texto));
+  }
+  $('mapa').querySelector('canvas')?.setAttribute('aria-label', t('ver_mapa'));
 }
 function ponerAtribucion() {
   mapa.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
@@ -566,6 +589,7 @@ function traducirEtiquetas() {
   }
 }
 function alPulsarMapa(evento) {
+  if (toqueCierraCiudades) return;
   const margen = 12;
   const { x, y } = evento.point;
   const zona = [[x - margen, y - margen], [x + margen, y + margen]];
@@ -662,14 +686,18 @@ function ordenar(fuentes) {
   for (const x of conDistancia) x.nombre = normalizar(titulo(x.fuente));
   return conDistancia.sort((a, b) => (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0));
 }
-function ubicar({ centrar = true, avisar = true } = {}) {
+function ubicar({ centrar = true, avisar = true, soloSiCerca = false } = {}) {
   if (!('geolocation' in navigator)) {
     if (avisar) aviso(t('sin_geolocalizacion'));
     return;
   }
   if (centrar) {
-    if (estado.posicion) centrarEnUsuario();
-    else estado.centrarAlUbicar = true;
+    if (estado.posicion) {
+      if (!soloSiCerca || hayFuentesCerca()) centrarEnUsuario();
+    } else {
+      if (!estado.centrarAlUbicar || !soloSiCerca) centrarSoloSiCerca = soloSiCerca;
+      estado.centrarAlUbicar = true;
+    }
   }
   if (avisar) {
     avisarVigilancia = true;
@@ -688,7 +716,7 @@ function ubicar({ centrar = true, avisar = true } = {}) {
       ponerDatos('yo', puntoDelUsuario());
       if (estado.centrarAlUbicar) {
         estado.centrarAlUbicar = false;
-        centrarEnUsuario();
+        if (!centrarSoloSiCerca || hayFuentesCerca()) centrarEnUsuario();
       }
       posicionCambiada();
     },
@@ -716,7 +744,9 @@ function ubicar({ centrar = true, avisar = true } = {}) {
 }
 let avisarVigilancia = false;
 let avisadoVigilancia = false;
+let centrarSoloSiCerca = false;
 let vigilanciaEnPausa = false;
+const hayFuentesCerca = () => estado.fuentes.some((f) => !lejos(metrosHasta(estado.posicion, f)));
 function alCambiarVisibilidad() {
   if (document.hidden) {
     if (estado.vigilancia == null) return;
@@ -741,7 +771,7 @@ async function ubicarAlEntrar() {
     if (anterior === 'pedida' || anterior === 'negada') return;
     if (!anterior) guardarRespuestaUbicacion('pedida');
   }
-  ubicar({ centrar: !estado.seleccion, avisar: false });
+  ubicar({ centrar: !estado.seleccion, avisar: false, soloSiCerca: true });
 }
 function respuestaUbicacion() {
   try {
@@ -823,8 +853,13 @@ function conectarControles() {
     const sentido = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
     if (pista && sentido) pista.scrollBy({ left: sentido * pista.clientWidth, behavior: 'smooth' });
   });
+  document.addEventListener('pointerdown', (e) => {
+    toqueCierraCiudades = !esDeCiudades(e.target) && cerrarCiudades();
+  }, true);
+  window.addEventListener('resize', cerrarCiudades);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (cerrarCiudades()) return;
     fichaEnEspera = null;
     if (estado.ampliada) encogerFicha();
     else if (estado.seleccion) cerrarFicha();
@@ -867,6 +902,59 @@ function chipTipo(tipo) {
   return chip;
 }
 const iconoDeTipo = (tipo) => iconoDe({ tipo, propia: false });
+function pintarCiudades() {
+  const abierta = $('ciudades')?.hidden === false;
+  $('boton-ciudad')?.remove();
+  $('ciudades')?.remove();
+  $('columna').append(
+    el('button', {
+      id: 'boton-ciudad',
+      clase: 'chip',
+      type: 'button',
+      title: t('cambiar_ciudad'),
+      'aria-label': `${CIUDAD}. ${t('cambiar_ciudad')}`,
+      'aria-expanded': 'false',
+      'aria-controls': 'ciudades',
+      onclick: () => { if (!cerrarCiudades()) abrirCiudades(); },
+      onfocusout: alSalirDeCiudades,
+    }, icono('lugar'), el('span', { texto: CIUDAD }), icono('desplegar')),
+    el('nav', {
+      id: 'ciudades',
+      clase: 'ciudades',
+      'aria-label': t('ciudades'),
+      hidden: true,
+      onclick: cerrarCiudades,
+      onfocusout: alSalirDeCiudades,
+    }, filasCiudades()));
+  if (abierta) abrirCiudades();
+}
+function filasCiudades() {
+  return CIUDADES.map(({ nombre, ruta }) => (nombre === CIUDAD
+    ? el('span', { 'aria-current': 'page', texto: nombre })
+    : el('a', { href: new URL(ruta, RAIZ).href, 'data-clave': `ciudad-${nombre}`, texto: nombre })));
+}
+let toqueCierraCiudades = false;
+const esDeCiudades = (elemento) => Boolean(elemento.closest('#ciudades, #boton-ciudad'));
+function alSalirDeCiudades(e) {
+  if (e.relatedTarget && !esDeCiudades(e.relatedTarget)) cerrarCiudades();
+}
+function abrirCiudades() {
+  const boton = $('boton-ciudad');
+  const lista = $('ciudades');
+  lista.style.setProperty('--arriba', `${boton.getBoundingClientRect().bottom + 8}px`);
+  lista.hidden = false;
+  boton.setAttribute('aria-expanded', 'true');
+  lista.querySelector('a')?.focus({ preventScroll: true });
+}
+function cerrarCiudades() {
+  const lista = $('ciudades');
+  if (!lista || lista.hidden) return false;
+  const boton = $('boton-ciudad');
+  if (lista.contains(document.activeElement)) boton.focus({ preventScroll: true });
+  lista.hidden = true;
+  boton.setAttribute('aria-expanded', 'false');
+  return true;
+}
 function abrirVista(vista) {
   if (estado.seleccion) cerrarFicha();
   fichaEnEspera = null;
@@ -931,11 +1019,11 @@ function pintarBusqueda() {
   const delTipo = (fuente) => !tipos.size || tipos.has(fuente.tipo);
   const categorias = t('categorias');
   const soloTipos = tipos.size
-    ? el('p', { clase: 'solo-tipos', texto: t('buscar_solo_tipos', Object.keys(categorias).filter((tipo) => tipos.has(tipo)).map((tipo) => categorias[tipo]).join(', ')) })
+    ? el('p', { clase: 'solo-tipos', texto: t('buscar_solo_tipos', TIPOS.filter((tipo) => tipos.has(tipo)).map((tipo) => categorias[tipo]).join(', ')) })
     : null;
   if (!consulta) {
     const partes = [soloTipos, el('p', { clase: 'consejo', texto: t('buscar_consejo') })].filter(Boolean);
-    if (estado.posicion) {
+    if (estado.posicion && hayFuentesCerca()) {
       const cercanas = estado.fuentes
         .filter(delTipo)
         .map((fuente) => ({ fuente, metros: metrosHasta(estado.posicion, fuente) }))
@@ -1440,6 +1528,18 @@ function abrirAjustes() {
   pintarAjustes();
   $('dialogo-ajustes').showModal();
 }
+function seccionCiudad(dialogo) {
+  const abierto = dialogo.open && dialogo.querySelector('.ciudad-ajustes details')?.open;
+  return el('section', { clase: 'seccion ciudad-ajustes' },
+    el('h3', { texto: t('ciudad') }),
+    el('details', { open: abierto },
+      el('summary', { 'data-clave': 'ciudad', 'aria-label': `${CIUDAD}. ${t('cambiar_ciudad')}` },
+        el('span', { texto: CIUDAD }), icono('desplegar')),
+      el('nav', {
+        'aria-label': t('ciudades'),
+        onclick: (e) => { if (e.target.closest('a')) dialogo.close(); },
+      }, filasCiudades())));
+}
 function pintarAjustes() {
   const dialogo = $('dialogo-ajustes');
   const guardado = idiomaGuardado();
@@ -1449,6 +1549,7 @@ function pintarAjustes() {
       el('h2', { id: 'titulo-ajustes', texto: t('ajustes') }),
       el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), 'data-clave': 'cerrar', onclick: () => dialogo.close() }, icono('cerrar'))),
     el('div', { clase: 'dialogo-cuerpo' },
+      seccionCiudad(dialogo),
       seccion(t('idioma'), opciones.map(([idioma, nombre]) =>
         chipSimple(nombre, guardado === idioma, () => { elegirIdioma(idioma); repintar(dialogo, pintarAjustes); }, `idioma-${idioma ?? 'navegador'}`))),
       el('section', { clase: 'seccion acerca' },
