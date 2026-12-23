@@ -50,12 +50,16 @@
     <div class="portada-textos">
       <p class="portada-nombre">Fuentes Barcelona</p>
       <p class="portada-lema">Agua cerca de ti</p>
+      <p class="portada-que">El mapa de las fuentes de agua potable y ornamentales de Barcelona</p>
     </div>
   </div>
   <script>
     (function () {
       var portada = document.getElementById('portada');
-      var textos = { ca: ['Fonts Barcelona', 'Aigua a prop teu'], en: ['Barcelona Fountains', 'Water near you'] };
+      var textos = {
+        ca: ['Fonts Barcelona', 'Aigua a prop teu', "El mapa de les fonts d'aigua potable i ornamentals de Barcelona"],
+        en: ['Barcelona Fountains', 'Water near you', "The map of Barcelona's drinking water and ornamental fountains"]
+      };
       var vale = function (codigo) { return codigo === 'es' || !!textos[codigo]; };
       var idioma = null;
       try { idioma = localStorage.getItem('idioma'); } catch (error) { idioma = null; }
@@ -70,6 +74,7 @@
       if (textos[idioma]) {
         portada.querySelector('.portada-nombre').textContent = textos[idioma][0];
         portada.querySelector('.portada-lema').textContent = textos[idioma][1];
+        portada.querySelector('.portada-que').textContent = textos[idioma][2];
       }
       portada.hidden = false;
       requestAnimationFrame(function () {

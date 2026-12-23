@@ -674,8 +674,8 @@ button.enlace {
   to { opacity: 0; visibility: hidden; }
 }
 .portada-gota {
-  width: 112px;
-  height: 112px;
+  width: clamp(112px, 28.7vw, 180px);
+  height: clamp(112px, 28.7vw, 180px);
   fill: #fff;
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
   animation: portada-late 2.4s ease-in-out infinite;
@@ -688,11 +688,25 @@ button.enlace {
   from { opacity: 0; transform: translateY(10px); }
 }
 .portada p { margin: 0; }
-.portada-nombre { font-size: clamp(28px, 8vw, 44px); font-weight: 600; letter-spacing: 0.01em; line-height: 1.15; }
-.portada .portada-lema { margin-top: 8px; font-size: clamp(17px, 4.6vw, 24px); font-weight: 300; opacity: 0.92; }
-@media (min-width: 760px) and (min-aspect-ratio: 5 / 4) {
-  .portada { flex-direction: row; gap: 44px; text-align: left; }
-  .portada-gota { width: 150px; height: 150px; }
+.portada-nombre { font-size: clamp(24px, 8.8vw, 52px); font-weight: 600; line-height: 1.1; }
+.portada .portada-lema { margin-top: 8px; font-size: clamp(18px, 5vw, 29px); font-weight: 300; opacity: 0.95; }
+.portada .portada-que { margin: 22px auto 0; max-width: 23.7em; font-size: clamp(15px, 4vw, 21px); line-height: 1.35; opacity: 0.85; text-wrap: balance; }
+@media (min-aspect-ratio: 5 / 4) {
+  .portada {
+    --u: min(100vw / 1200, 100vh / 630, 1.4px);
+    flex-direction: row;
+    gap: calc(64 * var(--u));
+    text-align: left;
+    background:
+      radial-gradient(circle 46vmin at 94.2% 0, rgba(255, 255, 255, 0.085) calc(100% - 1px), transparent),
+      radial-gradient(circle 47.6vmin at 11.7% 85.7%, rgba(255, 255, 255, 0.085) calc(100% - 1px), transparent),
+      radial-gradient(circle 27.8vmin at 75% 95.2%, rgba(255, 255, 255, 0.085) calc(100% - 1px), transparent),
+      linear-gradient(135deg, #0077b6, #00639b 48%, #00466e);
+  }
+  .portada-gota { flex: none; width: calc(210 * var(--u)); height: calc(210 * var(--u)); }
+  .portada-nombre { font-size: calc(76 * var(--u)); }
+  .portada .portada-lema { margin-top: calc(14 * var(--u)); font-size: calc(40 * var(--u)); }
+  .portada .portada-que { margin: calc(34 * var(--u)) 0 0; font-size: max(13px, calc(27 * var(--u))); }
 }
 @media (prefers-reduced-motion: reduce) {
   .portada { transition: none; }
