@@ -66,6 +66,7 @@ const estado = {
   posicionPintada: null,
   vigilancia: null,
   centrarAlUbicar: false,
+  encuadrado: false,
   vista: 'mapa',
   seleccion: null,
   ampliada: false,
@@ -213,7 +214,11 @@ function atenderEnlace() {
     return;
   }
   const pedido = pedidoDelEnlace(location.search, (id) => estado.porId.has(id), location.href);
-  if (!pedido) return;
+  if (!pedido) {
+    const filtro = filtroDelEnlace(location.search, estado.distritos);
+    if (filtro) verDistrito(filtro);
+    return;
+  }
   if (pedido.id) {
     abrirFicha(estado.porId.get(pedido.id), { acercar: true, saltar: true });
   } else if (pedido.compartida) {
@@ -224,6 +229,34 @@ function atenderEnlace() {
     aviso(t('enlace_no_valido'));
     cambiarHistorial('replace', null, RAIZ.pathname);
   }
+}
+const rutaDeDistrito = (nombre) => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function filtroDelEnlace(busqueda, distritos) {
+  const parametros = new URLSearchParams(busqueda);
+  const ruta = (ultimo(parametros, 'distrito') || '').trim().toLowerCase();
+  const tipo = ultimo(parametros, 'tipo');
+  if (!ruta && tipo === 'juegos') return { distrito: null, tipos: ['juegos_agua'] };
+  const distrito = ruta && distritos.find((nombre) => rutaDeDistrito(nombre) === ruta);
+  if (!distrito) return null;
+  return { distrito, tipos: tipo === 'beber' ? ['beber', 'beber_singular'] : [] };
+}
+const VIENDO_DISTRITO = {
+  es: (distrito, n) => `Solo ${distrito}: ${n} fuentes. Para ver las demás, cámbialo en los filtros.`,
+  ca: (distrito, n) => `Només ${distrito}: ${n} fonts. Per veure les altres, canvia-ho als filtres.`,
+  en: (distrito, n) => `Only ${distrito}: ${n} fountains. To see the rest, change it in the filters.`,
+};
+const VIENDO_JUEGOS = {
+  es: 'Solo los juegos de agua. Para ver las demás fuentes, cámbialo en los filtros.',
+  ca: 'Només els jocs d’aigua. Per veure les altres fonts, canvia-ho als filtres.',
+  en: 'Only the water play areas. To see the other fountains, change it in the filters.',
+};
+function verDistrito({ distrito, tipos }) {
+  estado.filtros = { ...filtrosVacios(estado.filtros.orden), tipos: new Set(tipos), distritos: new Set(distrito ? [distrito] : []) };
+  filtrosCambiados();
+  const fuentes = fuentesVisibles();
+  encuadrar(fuentes);
+  aviso(distrito ? VIENDO_DISTRITO[estado.idioma](distrito, fuentes.length) : VIENDO_JUEGOS[estado.idioma]);
 }
 let pasoAmpliado = null;
 function cambiarHistorial(modo, estadoNuevo, direccion) {
@@ -635,6 +668,16 @@ function centrarEn(fuente, { acercar = true, saltar = false, techoFicha = null, 
     duration: saltar || sinAnimaciones.matches ? 0 : duracion,
   });
 }
+function encuadrar(fuentes) {
+  if (!mapa || !fuentes.length) return;
+  estado.encuadrado = true;
+  const limites = new maplibregl.LngLatBounds();
+  for (const fuente of fuentes) limites.extend([fuente.lon, fuente.lat]);
+  const padding = pantallaAncha.matches
+    ? { top: 48, bottom: 48, left: $('columna').offsetWidth + 48, right: 48 }
+    : { top: finDeLaBarra() + 28, bottom: 84, left: 28, right: 28 };
+  mapa.fitBounds(limites, { padding, maxZoom: ZOOM_DETALLE, duration: 0 });
+}
 function finDeLaBarra() {
   const barra = $('columna').querySelector('.barra').getBoundingClientRect().bottom;
   const invitacion = $('invitacion');
@@ -647,9 +690,11 @@ function filtrosActivos() {
   const f = estado.filtros;
   return [f.tipos.size > 0, f.soloConFoto, f.distanciaMaxima != null, f.distritos.size > 0].filter(Boolean).length;
 }
+const esDeLosTipos = (fuente, tipos) => !tipos.size || tipos.has(fuente.tipo)
+  || (fuente.tipo === 'coreografia' && tipos.has('ornamental'));
 function admite(fuente) {
   const f = estado.filtros;
-  if (f.tipos.size && !f.tipos.has(fuente.tipo)) return false;
+  if (!esDeLosTipos(fuente, f.tipos)) return false;
   if (f.soloConFoto && !fuente.fotos.length) return false;
   if (f.distritos.size && !f.distritos.has(fuente.distrito)) return false;
   if (f.distanciaMaxima != null && estado.posicion && metrosHasta(estado.posicion, fuente) > f.distanciaMaxima) return false;
@@ -771,7 +816,7 @@ async function ubicarAlEntrar() {
     if (anterior === 'pedida' || anterior === 'negada') return;
     if (!anterior) guardarRespuestaUbicacion('pedida');
   }
-  ubicar({ centrar: !estado.seleccion, avisar: false, soloSiCerca: true });
+  ubicar({ centrar: !estado.seleccion && !estado.encuadrado, avisar: false, soloSiCerca: true });
 }
 function respuestaUbicacion() {
   try {
@@ -1016,7 +1061,7 @@ function pintarBusqueda() {
     return;
   }
   const tipos = estado.filtros.tipos;
-  const delTipo = (fuente) => !tipos.size || tipos.has(fuente.tipo);
+  const delTipo = (fuente) => esDeLosTipos(fuente, tipos);
   const categorias = t('categorias');
   const soloTipos = tipos.size
     ? el('p', { clase: 'solo-tipos', texto: t('buscar_solo_tipos', TIPOS.filter((tipo) => tipos.has(tipo)).map((tipo) => categorias[tipo]).join(', ')) })
