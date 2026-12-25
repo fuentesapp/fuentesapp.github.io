@@ -34,6 +34,8 @@ export function leerFuentes(json) {
       nombre: f.nombre || '',
       nombreEs: f.nombre_es || '',
       oficial: f.oficial || '',
+      tambien: f.tambien || '',
+      tambienEs: f.tambien_es || '',
       direccion: f.direccion || '',
       barrio: f.barrio || '',
       distrito: f.distrito || '',
@@ -61,8 +63,10 @@ export function detalle(fuente, idioma) {
   const texto = sePresentaPorDireccion(fuente) ? fuente.nombre : fuente.direccion;
   return texto !== titulo(fuente, idioma) ? texto : '';
 }
+export const otroNombre = (fuente, idioma) => (idioma === 'es' && fuente.tambienEs) || fuente.tambien || '';
 export function segundaLinea(fuente, idioma, categoria) {
-  return [detalle(fuente, idioma), fuente.barrio].filter((texto) => texto && texto.trim()).join(' · ') || categoria;
+  return [otroNombre(fuente, idioma), detalle(fuente, idioma), fuente.barrio]
+    .filter((texto) => texto && texto.trim()).join(' · ') || categoria;
 }
 const RADIO_TIERRA_METROS = 6371000;
 const METROS_POR_MINUTO_A_PIE = 80;

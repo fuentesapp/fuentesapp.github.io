@@ -63,6 +63,9 @@ const TERMINOS_DE_CATEGORIA = {
 };
 const CONSULTA_CODIGO = /^(?:f?([bo]) ?)?(\d[\d ]*)$/;
 const LARGO_CODIGO = 5;
+const FIN_DEL_NOMBRE = / - | \(/;
+const ENTRE_NOMBRES = /, |\. (?=\p{L}{2})/u;
+const MINIMO_PRINCIPIO = 3;
 const PESO_NOMBRE = 30;
 const PESO_DIRECCION = 20;
 const PESO_ZONA = 15;
@@ -77,32 +80,34 @@ export class Buscador {
   constructor(fuentes, deLasPaginas = {}) {
     const dePaginas = textosDePaginas(deLasPaginas);
     this.entradas = fuentes.map((fuente) => indexar(fuente, dePaginas.get(fuente.id) || []));
+    this.entradaDe = new Map(this.entradas.map((entrada) => [entrada.fuente, entrada]));
     this.vaciasEnAlgunNombre = new Set(this.entradas.flatMap((entrada) => [...entrada.vaciasDelNombre.keys()]));
   }
   buscar(consulta, origen = null, limite = 50) {
     const todas = [...this.buscarPorCodigo(consulta), ...this.buscarPorTexto(consulta, origen)];
     return [...new Set(todas)].slice(0, limite);
   }
+  salenSiempre(consulta, suyas, otras) {
+    const codigo = codigoEscrito(consulta);
+    const buscadas = palabrasDeConsulta(consulta).filter((p) => !PALABRAS_VACIAS.has(p));
+    const soloSeParecen = buscadas.length > 0
+      && !suyas.some((fuente) => lasLleva(this.entradaDe.get(fuente).palabras, buscadas));
+    return otras.filter((fuente) => {
+      const entrada = this.entradaDe.get(fuente);
+      return (codigo && codigo.cifras.has(entrada.cifras))
+        || entrada.nombres.some((nombre) => sonLasMismas(nombre, buscadas))
+        || (soloSeParecen && lasLleva(entrada.delNombre, buscadas));
+    });
+  }
   buscarPorCodigo(consulta) {
-    const partesCodigo = CONSULTA_CODIGO.exec(normalizar(consulta));
-    if (!partesCodigo) return [];
-    const serie = partesCodigo[1] || '';
-    const partes = partesCodigo[2].split(' ').filter((p) => p);
-    let buscadas;
-    if (partes.length === 2 && partes[0].length <= 2 && partes[1].length <= 3) {
-      const distrito = partes[0].padStart(2, '0');
-      buscadas = new Set([distrito + partes[1], distrito + partes[1].padStart(3, '0')]);
-    } else {
-      const seguido = partes.join('');
-      buscadas = new Set(seguido.length === LARGO_CODIGO - 1 ? [seguido, '0' + seguido] : [seguido]);
-    }
-    const minimo = serie ? 2 : partes.length === 2 ? 3 : 4;
-    if (![...buscadas].some((b) => b.length >= minimo && b.length <= LARGO_CODIGO)) return [];
+    const codigo = codigoEscrito(consulta);
+    if (!codigo) return [];
+    const { serie, cifras } = codigo;
     return this.entradas
       .filter((e) => e.serie && (!serie || e.serie === serie))
-      .filter((e) => [...buscadas].some((b) => e.cifras.startsWith(b)))
+      .filter((e) => [...cifras].some((c) => e.cifras.startsWith(c)))
       .sort((a, b) =>
-        Number(buscadas.has(b.cifras)) - Number(buscadas.has(a.cifras)) ||
+        Number(cifras.has(b.cifras)) - Number(cifras.has(a.cifras)) ||
         comparar(a.cifras, b.cifras) ||
         comparar(a.serie, b.serie))
       .map((e) => e.fuente);
@@ -163,6 +168,26 @@ export class Buscador {
     return ordenar(encontradas, origen);
   }
 }
+function codigoEscrito(consulta) {
+  const partesCodigo = CONSULTA_CODIGO.exec(normalizar(consulta));
+  if (!partesCodigo) return null;
+  const serie = partesCodigo[1] || '';
+  const partes = partesCodigo[2].split(' ').filter((p) => p);
+  let cifras;
+  if (partes.length === 2 && partes[0].length <= 2 && partes[1].length <= 3) {
+    const distrito = partes[0].padStart(2, '0');
+    cifras = new Set([distrito + partes[1], distrito + partes[1].padStart(3, '0')]);
+  } else {
+    const seguido = partes.join('');
+    cifras = new Set(seguido.length === LARGO_CODIGO - 1 ? [seguido, '0' + seguido] : [seguido]);
+  }
+  const minimo = serie ? 2 : partes.length === 2 ? 3 : 4;
+  return [...cifras].some((c) => c.length >= minimo && c.length <= LARGO_CODIGO) ? { serie, cifras } : null;
+}
+const lasLleva = (palabras, buscadas) => buscadas.every((buscada) => palabras.some((palabra) =>
+  palabra === buscada || (buscada.length >= MINIMO_PRINCIPIO && palabra.startsWith(buscada))));
+const sonLasMismas = (unas, otras) => unas.length > 0
+  && unas.every((palabra) => otras.includes(palabra)) && otras.every((palabra) => unas.includes(palabra));
 function ordenar(encontradas, origen) {
   const desempate = origen
     ? (a, b) => metrosHasta(origen, a.entrada.fuente) - metrosHasta(origen, b.entrada.fuente)
@@ -199,6 +224,8 @@ function indexar(fuente, dePaginas) {
   anadir(fuente.nombre, tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
   anadir(fuente.nombreEs, PESO_NOMBRE);
   anadir(fuente.oficial || '', tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
+  anadir(fuente.tambien || '', PESO_NOMBRE);
+  anadir(fuente.tambienEs || '', PESO_NOMBRE);
   anadir(fuente.direccion, PESO_DIRECCION);
   anadir(fuente.barrio, PESO_ZONA);
   anadir(fuente.distrito, PESO_ZONA);
@@ -207,19 +234,29 @@ function indexar(fuente, dePaginas) {
   if (fuente.modelo) anadir(`${fuente.modelo.ca} ${fuente.modelo.es} ${fuente.modelo.en}`, PESO_MODELO);
   for (const [texto, peso] of dePaginas) anadir(texto, peso);
   const vacias = new Map();
+  const delNombre = [];
   function nombrar(texto, peso) {
     for (const palabra of palabras(texto)) {
-      if (PALABRAS_VACIAS.has(palabra) && peso > (vacias.get(palabra) || 0)) vacias.set(palabra, peso);
+      if (!PALABRAS_VACIAS.has(palabra)) delNombre.push(palabra);
+      else if (peso > (vacias.get(palabra) || 0)) vacias.set(palabra, peso);
     }
   }
   nombrar(fuente.nombre, tieneNombrePropio ? PESO_NOMBRE : PESO_DIRECCION);
   nombrar(fuente.nombreEs, PESO_NOMBRE);
+  nombrar(fuente.tambien || '', PESO_NOMBRE);
+  nombrar(fuente.tambienEs || '', PESO_NOMBRE);
   if (!tieneNombrePropio) nombrar(fuente.direccion, PESO_DIRECCION);
+  const suyos = tieneNombrePropio
+    ? [fuente.nombre, fuente.nombreEs, fuente.tambien || '', fuente.tambienEs || '']
+      .flatMap((nombre) => [nombre, ...nombre.split(FIN_DEL_NOMBRE)[0].split(ENTRE_NOMBRES)])
+    : [fuente.direccion];
   return {
     fuente,
     palabras: [...pesos.keys()],
     pesos: [...pesos.values()],
     vaciasDelNombre: vacias,
+    delNombre,
+    nombres: suyos.map((nombre) => palabras(nombre).filter((palabra) => !PALABRAS_VACIAS.has(palabra))),
     serie: (fuente.codigo[1] || '').toLowerCase(),
     cifras: fuente.codigo.replace(/\D/g, ''),
   };

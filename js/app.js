@@ -5,6 +5,7 @@ import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
+import { esDeLosTipos, buscarEntre } from './filtro.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn, segundaLinea,
   metrosHasta, formatearDistancia, minutosAPie, lejos, aguaNoPotable, aguaPotable,
@@ -308,6 +309,7 @@ function t(clave, ...argumentos) {
 }
 const titulo = (fuente) => tituloEn(fuente, estado.idioma);
 const detalle = (fuente) => detalleEn(fuente, estado.idioma);
+const otroNombre = (fuente) => (estado.idioma === 'es' && fuente.tambienEs) || fuente.tambien || '';
 function idiomaGuardado() {
   try {
     const idioma = localStorage.getItem(CLAVE_IDIOMA);
@@ -690,8 +692,6 @@ function filtrosActivos() {
   const f = estado.filtros;
   return [f.tipos.size > 0, f.soloConFoto, f.distanciaMaxima != null, f.distritos.size > 0].filter(Boolean).length;
 }
-const esDeLosTipos = (fuente, tipos) => !tipos.size || tipos.has(fuente.tipo)
-  || (fuente.tipo === 'coreografia' && tipos.has('ornamental'));
 function admite(fuente) {
   const f = estado.filtros;
   if (!esDeLosTipos(fuente, f.tipos)) return false;
@@ -709,7 +709,10 @@ function filtrosCambiados() {
   actualizarMapa();
   repintar($('chips'), pintarChips);
   if (estado.vista === 'lista') repintar($('panel'), pintarVista);
-  if (estado.vista === 'busqueda') repintar($('panel'), pintarBusqueda);
+  if (estado.vista === 'busqueda') {
+    repintar($('panel'), pintarBusqueda);
+    $('panel').scrollTop = 0;
+  }
   if ($('dialogo-filtros').open) repintar($('dialogo-filtros'), pintarFiltros);
 }
 function repintar(contenedor, pintar) {
@@ -1079,12 +1082,19 @@ function pintarBusqueda() {
     panel.replaceChildren(...partes);
     return;
   }
-  const todas = estado.buscador.buscar(consulta, estado.posicion);
-  const encontradas = todas.filter(delTipo);
-  const sinNinguna = todas.length ? 'buscar_sin_resultados_tipo' : 'buscar_sin_resultados';
-  panel.replaceChildren(...[soloTipos, encontradas.length
-    ? filas(encontradas.map((fuente) => ({ fuente, metros: estado.posicion ? metrosHasta(estado.posicion, fuente) : null })))
-    : el('p', { clase: 'consejo', texto: t(sinNinguna, consulta) })].filter(Boolean));
+  const { fuentes, deOtrosTipos } = buscarEntre(estado.buscador, consulta, estado.posicion, tipos);
+  const aviso = (clave) => el('p', { clase: 'consejo', texto: t(clave, consulta) });
+  const conDistancia = (lista) => filas(lista.map((fuente) => (
+    { fuente, metros: estado.posicion ? metrosHasta(estado.posicion, fuente) : null })));
+  const partes = [];
+  if (!fuentes.length) {
+    partes.push(soloTipos, aviso(deOtrosTipos.length ? 'buscar_sin_resultados_tipo' : 'buscar_sin_resultados'));
+    if (deOtrosTipos.length) partes.push(conDistancia(deOtrosTipos));
+  } else {
+    if (deOtrosTipos.length) partes.push(aviso('buscar_otros_tipos'), conDistancia(deOtrosTipos));
+    partes.push(soloTipos, conDistancia(fuentes));
+  }
+  panel.replaceChildren(...partes.filter(Boolean));
 }
 function filas(lista) {
   return el('div', {
@@ -1234,6 +1244,7 @@ function pintarFicha() {
     insignia(fuente, 'grande'),
     el('div', {},
       el('h1', { texto: titulo(fuente) }),
+      otroNombre(fuente) ? el('p', { clase: 'suave', texto: t('tambien', otroNombre(fuente)) }) : null,
       el('p', { clase: 'suave', texto: [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · ') }))));
   const bloques = bloquesDe(fuente);
   if (bloques.length) {

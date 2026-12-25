@@ -36,6 +36,7 @@
 "o-06-002":"El estanque de las colles de Sant Medir",
 "b-06-118":"La Font de la Caputxeta",
 "b-06-081":"La fuente del alcalde Sanllehy",
+"b-07-242":"La Font Rúbia y sus azulejos",
 "o-07-006":"Font del Roure",
 "o-07-009":"«Ritme i projecció», en el Pla de Montbau",
 "o-07-037":"La balsa de la Torre Jussana",
@@ -104,7 +105,9 @@
 "o-05-010":"La Menorca de la plaça de Francesc Macià",
 "o-05-021":"El estanque de Piscines i Esports",
 "o-05-009":"El estanque de Can Sentmenat",
+"b-05-141":"La Font del Mont, en Vallvidrera",
 "o-01-030":"Plaça de les Caramelles",
+"o-01-031":"Plaça de Carme Simó",
 "o-02-015":"Avinguda de Mistral",
 "o-03-121":"Plaça de Joan Pelegrí",
 "o-03-122":"Jardins de Justa Freire",
@@ -130,7 +133,7 @@
 "o-08-023":"Làmina de la Via Favència",
 "o-08-018":"Font del carrer de Juan Ramón Jiménez",
 "o-03-116":"Cargol",
-"o-03-115":"Linial",
+"o-03-115":"Lineal",
 "o-03-092":"Besòs",
 "o-03-093":"Llobregat",
 "o-09-011":"Cascada de la Casa Bloc",
@@ -367,7 +370,7 @@
 "o-05-020":"Estany de la Dríade"
 },
 "paginas":[
-{"fuentes":["o-01-030","o-02-015","o-03-121","o-03-122","o-04-022","o-05-028","o-07-051","o-07-052","o-08-026","o-08-027","o-09-018","o-09-019","o-09-021","o-09-022","o-10-049","o-10-052","o-10-053"],"titulos":["Juegos de agua de Barcelona","Juegos de agua en Barcelona","Jocs d'aigua de Barcelona","Jocs d'aigua a Barcelona","Water play areas in Barcelona"]},
+{"fuentes":["o-01-030","o-01-031","o-02-015","o-03-121","o-03-122","o-04-022","o-05-028","o-07-051","o-07-052","o-08-026","o-08-027","o-09-018","o-09-019","o-09-021","o-09-022","o-10-049","o-10-052","o-10-053"],"titulos":["Juegos de agua de Barcelona","Juegos de agua en Barcelona","Jocs d'aigua de Barcelona","Jocs d'aigua a Barcelona","Water play areas in Barcelona"]},
 {"fuentes":["b-01-051"],"titulos":["La Font de Canaletes","Font de Canaletes (Canaletas)","Font de Canaletes","The Font de Canaletes","Canaletes Fountain, Barcelona"]},
 {"fuentes":["o-09-007","o-09-013"],"titulos":["Can Fabra, la fábrica que despertaba al barrio","Can Fabra y la Font Cibernètica de Sant Andreu","Can Fabra, la fàbrica que despertava el barri","Can Fabra i la Font Cibernètica de Sant Andreu","Can Fabra, the factory that woke up the neighbourhood","Can Fabra and the Font Cibernètica, Barcelona"]},
 {"fuentes":["o-03-011","o-03-037"],"titulos":["Can Sabaté, una pirámide donde hubo una fundición","Parc de Can Sabaté, Barcelona","Can Sabaté, una piràmide on hi va haver una foneria","Can Sabaté, a pyramid where a foundry stood"]},
@@ -422,7 +425,7 @@
 {"fuentes":["o-02-013"],"titulos":["La Torre de les Aigües del Eixample","Torre de les Aigües","La Torre de les Aigües de l'Eixample","The Torre de les Aigües in the Eixample","Torre de les Aigües, Barcelona"]},
 {"fuentes":["o-05-012","o-05-005","o-05-004","o-05-006","o-05-011"],"titulos":["El Turó Parc y sus fuentes","Turó Parc (Turó Park), Barcelona","El Turó Parc i les seves fonts","The Turó Parc and its fountains","Turó Park, Barcelona"]},
 {"fuentes":["o-03-027","o-03-006","o-03-025","o-03-026","o-03-022"],"titulos":["El Umbracle de Montjuïc y su bailarina","Umbracle de Montjuïc, Barcelona","L'Umbracle de Montjuïc i la seva ballarina","The Umbracle on Montjuïc and its dancer"]},
-{"fuentes":["o-03-005","o-03-113","o-03-004"],"titulos":["Los Jardins de Jacint Verdaguer y sus fuentes","Jardins de Mossèn Cinto Verdaguer, Montjuïc","Els Jardins de Jacint Verdaguer i les seves fonts","The Jardins de Jacint Verdaguer and their fountains","Mossèn Cinto Verdaguer Gardens, Montjuïc"]},
+{"fuentes":["o-03-005","o-03-113","o-03-004"],"titulos":["Los Jardins de Mossèn Cinto Verdaguer y sus fuentes","Jardins de Mossèn Cinto (Jacint) Verdaguer","Els Jardins de Mossèn Cinto Verdaguer i les seves fonts","The Jardins de Mossèn Cinto Verdaguer and their fountains","Mossèn Cinto (Jacint) Verdaguer Gardens"]},
 {"fuentes":["o-10-011","o-10-019","o-10-017","o-10-009","o-10-040","o-10-041"],"titulos":["La Vila Olímpica, antes Icària","Vila Olímpica de Barcelona","La Vila Olímpica, abans Icària","The Vila Olímpica, once called Icària","Vila Olímpica, Barcelona"]},
 {"fuentes":["o-05-001","o-05-020"],"titulos":["Los jardines de la Vil·la Cecília y la Vil·la Amèlia","Vil·la Cecília y Vil·la Amèlia, Barcelona","Els jardins de la Vil·la Cecília i la Vil·la Amèlia","Vil·la Cecília i Vil·la Amèlia, Barcelona","The gardens of Vil·la Cecília and Vil·la Amèlia","Vil·la Cecília and Vil·la Amèlia, Barcelona"]}
 ]}
