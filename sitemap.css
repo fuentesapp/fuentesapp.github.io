@@ -1,0 +1,39 @@
+urlset {
+  color-scheme: light dark;
+  display: block;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  background: Canvas;
+  color: CanvasText;
+  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+  counter-reset: pagina;
+}
+urlset::before {
+  content: "Sitemap de Fuentes Barcelona";
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+urlset::after {
+  content: "La lista de páginas de la web, para los buscadores, con la fecha del último cambio de cada una.";
+  display: block;
+  margin-top: 1.5rem;
+  font-size: .875rem;
+}
+url {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: .125rem 1rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid rgb(127 127 127 / .3);
+  counter-increment: pagina;
+}
+url:first-of-type { margin-top: 1rem; }
+url::before { content: counter(pagina); text-align: right; opacity: .7; font-variant-numeric: tabular-nums; }
+loc { display: block; overflow-wrap: anywhere; }
+lastmod { display: block; white-space: nowrap; opacity: .7; font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  url { grid-template-columns: 2.5rem 1fr; }
+  lastmod { grid-column: 2; }
+}
