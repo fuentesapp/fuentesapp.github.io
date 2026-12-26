@@ -1,7 +1,19 @@
 export const CLIENTE = 'ca-pub-4511734722878254';
 export const BLOQUE_FICHA = '2118797108';
+const SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENTE}`;
 let anuncio = null;
 let pedido = false;
+let cargada = false;
+export function cargarPublicidad() {
+  if (cargada) return;
+  cargada = true;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = SCRIPT;
+  script.crossOrigin = 'anonymous';
+  document.head.append(script);
+  colocarEscudo();
+}
 export function anuncioFicha(etiqueta) {
   if (!BLOQUE_FICHA) return null;
   if (!anuncio) {
@@ -70,7 +82,7 @@ export function cambiarConsentimiento() {
   googlefc.callbackQueue = googlefc.callbackQueue || [];
   googlefc.callbackQueue.push({ CONSENT_DATA_READY: () => googlefc.showRevocationMessage() });
 }
-export function colocarEscudo() {
+function colocarEscudo() {
   const estilo = '.ft-container { left: 10px !important; bottom: var(--escudo-abajo, 104px) !important;' +
     ' visibility: var(--escudo-visibilidad, visible) !important; }';
   let anfitrion = null;

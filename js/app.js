@@ -2,7 +2,7 @@ import { TEXTOS, IDIOMAS, NOMBRES_IDIOMA } from './textos.js';
 import { Buscador, normalizar } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
-import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
+import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, cargarPublicidad } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import { esDeLosTipos, buscarEntre } from './filtro.js';
@@ -85,7 +85,6 @@ async function iniciar() {
   aplicarIdioma(idiomaGuardado() || (pagina && pagina.idioma) || idiomaDelNavegador());
   crearMapa();
   conectarControles();
-  colocarEscudo();
   if (mapa) aviso(t('cargando'), { fijo: true });
   const busqueda = leerJson('textos/busqueda.json').then((deLasPaginas) => {
     estado.deLasPaginas = deLasPaginas;
@@ -113,6 +112,7 @@ async function iniciar() {
   busqueda.then(() => cuandoEsteLibre(crearBuscador));
   await quitarPortada();
   mapaPintado.then(() => setTimeout(cerrarAtribucion, ATRIBUCION_ABIERTA));
+  Promise.race([mapaPintado, pausa(ESPERA_MAPA_PORTADA)]).then(cargarPublicidad);
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
