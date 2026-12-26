@@ -154,7 +154,7 @@
   <dialog id="visor"></dialog>
   <div class="aviso" id="aviso" role="status" hidden></div>
   <noscript><style>
-.descubre-hueco { height: 30%; } .descubre .fotos img { display: block; }
+.descubre { height: auto !important; top: calc(190px + env(safe-area-inset-top)) !important; overflow-y: auto !important; } .descubre-hueco, .descubre-asa svg { display: none; } .descubre-texto { visibility: visible !important; } .descubre .fotos img { display: block; }
 </style><p class="sin-js">Fuentes Barcelona necesita JavaScript para mostrar el mapa.
     <a href="historias/">Historias de las fuentes</a> · <a href="madrid/">Fuentes Madrid</a> · <a href="acerca/">Quiénes somos y contacto</a> · <a href="privacidad/">Política de privacidad</a></p></noscript>
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"

@@ -3,46 +3,56 @@ const boton = document.getElementById('boton-descubre');
 const texto = document.getElementById('descubre-texto');
 const hayHoja = !!(caja && boton && texto);
 const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)');
+const tarjeta = matchMedia('(min-width: 760px)');
 let abierta = false;
-let deDebajo = [];
+let tapados = [];
 let volviendo = false;
-let rotulos = { abrir: '', cerrar: '' };
 let puesto = 'es';
 let pedido = 'es';
 const enCastellano = hayHoja ? texto.innerHTML : '';
 const recorrido = () => caja.firstElementChild.offsetHeight;
-function mover(subir, { saltar = false } = {}) {
-  caja.scrollTo({ top: subir ? recorrido() : 0, behavior: saltar || sinAnimaciones.matches ? 'instant' : 'smooth' });
+const apuntada = () => !!(history.state && history.state.descubre);
+function mover(abrir) {
+  if (tarjeta.matches) poner(abrir);
+  else caja.scrollTo({ top: abrir ? recorrido() : 0, behavior: sinAnimaciones.matches ? 'instant' : 'smooth' });
 }
-export function conectarDescubre(debajo) {
+export function conectarDescubre(botones) {
   if (!hayHoja) return;
-  deDebajo = debajo.filter(Boolean);
+  tapados = botones;
   caja.addEventListener('scroll', mirar, { passive: true });
   boton.addEventListener('click', () => mover(!abierta));
   boton.addEventListener('wheel', (e) => {
-    if (abierta || e.deltaY <= 0) return;
+    if (tarjeta.matches || abierta || e.deltaY <= 0) return;
     e.preventDefault();
     mover(true);
   }, { passive: false });
   texto.addEventListener('click', (e) => {
-    if (abierta && e.target.closest('a')) history.replaceState({ descubre: Math.round(caja.scrollTop) }, '');
+    if (abierta && e.target.closest('a')) history.replaceState({ descubre: Math.max(1, Math.round(caja.scrollTop)) }, '');
+  });
+  tarjeta.addEventListener('change', () => {
+    caja.scrollTop = !tarjeta.matches && abierta ? recorrido() : 0;
+    taparBotones();
   });
 }
 function mirar() {
-  const ahora = caja.scrollTop > recorrido() / 2;
-  if (ahora === abierta) return;
-  abierta = ahora;
+  if (!tarjeta.matches) poner(caja.scrollTop > recorrido() / 2);
+}
+function poner(abrir) {
+  if (abrir === abierta) return;
+  abierta = abrir;
   document.body.classList.toggle('descubre-abierta', abierta);
-  for (const elemento of deDebajo) elemento.inert = abierta;
+  boton.setAttribute('aria-expanded', String(abierta));
+  taparBotones();
   if (abierta) ensenarFotosDescubre();
-  rotular();
   apuntar();
 }
+function taparBotones() {
+  for (const cual of tapados) cual.inert = abierta && !tarjeta.matches;
+}
 function apuntar() {
-  const apuntada = !!(history.state && history.state.descubre);
-  if (abierta && !apuntada) {
+  if (abierta && !apuntada()) {
     history.pushState({ descubre: 1 }, '');
-  } else if (!abierta && apuntada && !volviendo) {
+  } else if (!abierta && apuntada() && !volviendo) {
     volviendo = true;
     history.back();
   }
@@ -54,25 +64,29 @@ export function descubreSegunHistorial() {
     if (abierta) apuntar();
     return;
   }
-  const apuntada = !!(history.state && history.state.descubre);
-  if (apuntada !== abierta) mover(apuntada);
+  if (apuntada() !== abierta) requestAnimationFrame(() => mover(apuntada()));
 }
 export function cerrarDescubre() {
   if (!abierta) return false;
   mover(false);
   return true;
 }
+export function apartarDescubre({ porFicha = false } = {}) {
+  if (!hayHoja || !abierta) return;
+  if (porFicha && apuntada()) history.replaceState(null, '');
+  poner(false);
+  caja.scrollTop = 0;
+}
 export function asomaDescubre() {
-  if (!hayHoja || abierta || !caja.offsetHeight) return 0;
+  if (!hayHoja || abierta || tarjeta.matches || !caja.offsetHeight) return 0;
   return caja.offsetHeight - recorrido();
 }
 export function ensenarFotosDescubre() {
   if (hayHoja) caja.classList.add('con-fotos');
 }
-export async function idiomaDescubre(idioma, abrir, cerrar) {
+export async function idiomaDescubre(idioma, rotulo) {
   if (!hayHoja) return;
-  if (abrir && cerrar) rotulos = { abrir, cerrar };
-  rotular();
+  if (rotulo) boton.querySelector('span').textContent = rotulo;
   pedido = idioma;
   const html = idioma === 'es' ? enCastellano : await leer(idioma);
   if (html && pedido === idioma && puesto !== idioma) {
@@ -80,8 +94,11 @@ export async function idiomaDescubre(idioma, abrir, cerrar) {
     texto.lang = idioma;
     puesto = idioma;
   }
-  const sitio = history.state && history.state.descubre;
-  if (sitio && !abierta && !volviendo) caja.scrollTo({ top: Math.max(sitio, recorrido()), behavior: 'instant' });
+  if (apuntada() && !abierta && !volviendo) {
+    const sitio = history.state.descubre;
+    if (tarjeta.matches) poner(true);
+    caja.scrollTo({ top: tarjeta.matches ? sitio : Math.max(sitio, recorrido()), behavior: 'instant' });
+  }
 }
 async function leer(idioma) {
   try {
@@ -90,9 +107,4 @@ async function leer(idioma) {
   } catch {
     return null;
   }
-}
-function rotular() {
-  const dice = abierta ? rotulos.cerrar : rotulos.abrir;
-  if (dice) boton.querySelector('span').textContent = dice;
-  boton.setAttribute('aria-expanded', String(abierta));
 }
