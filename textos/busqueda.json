@@ -42,7 +42,7 @@
 "o-07-037":"La balsa de la Torre Jussana",
 "o-07-040":"Los surtidores del Parc de les Rieres d'Horta",
 "b-07-146":"La fuente del carrer de la Galla",
-"b-07-111":"La fuente de la plaça de Santes Creus",
+"b-07-111":"La gemela de Canaletes, en la plaça de Santes Creus",
 "o-07-043":"La fuente del jardín de Can Fargas",
 "b-07-116":"La Font Catalana",
 "o-07-005":"El lago del Baix Guinardó",
@@ -371,7 +371,7 @@
 },
 "paginas":[
 {"fuentes":["o-01-030","o-01-031","o-02-015","o-03-121","o-03-122","o-04-022","o-05-028","o-07-051","o-07-052","o-08-026","o-08-027","o-09-018","o-09-019","o-09-021","o-09-022","o-10-049","o-10-052","o-10-053"],"titulos":["Juegos de agua de Barcelona","Juegos de agua en Barcelona","Jocs d'aigua de Barcelona","Jocs d'aigua a Barcelona","Water play areas in Barcelona"]},
-{"fuentes":["b-01-051"],"titulos":["La Font de Canaletes","Font de Canaletes (Canaletas)","Font de Canaletes","The Font de Canaletes","Canaletes Fountain, Barcelona"]},
+{"fuentes":["b-01-051","b-01-052","b-01-053","b-01-054","b-02-128","b-02-129","b-02-130","b-03-116","b-03-191","b-04-059","b-06-075","b-06-076","b-09-147","b-09-185","b-10-105","b-10-355"],"titulos":["La Font de Canaletes","Font de Canaletes (Canaletas)","Font de Canaletes","The Font de Canaletes","Canaletes Fountain, Barcelona"]},
 {"fuentes":["o-09-007","o-09-013"],"titulos":["Can Fabra, la fábrica que despertaba al barrio","Can Fabra y la Font Cibernètica de Sant Andreu","Can Fabra, la fàbrica que despertava el barri","Can Fabra i la Font Cibernètica de Sant Andreu","Can Fabra, the factory that woke up the neighbourhood","Can Fabra and the Font Cibernètica, Barcelona"]},
 {"fuentes":["o-03-011","o-03-037"],"titulos":["Can Sabaté, una pirámide donde hubo una fundición","Parc de Can Sabaté, Barcelona","Can Sabaté, una piràmide on hi va haver una foneria","Can Sabaté, a pyramid where a foundry stood"]},
 {"fuentes":["o-08-015","o-08-006","o-08-023","o-08-018"],"titulos":["Las fuentes de Canyelles","Fuentes de Canyelles","Les fonts de Canyelles","Fonts de Canyelles","The fountains of Canyelles","Canyelles fountains"]},
