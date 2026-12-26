@@ -6,6 +6,7 @@ import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayA
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import { esDeLosTipos, buscarEntre } from './filtro.js';
+import { conectarDescubre, idiomaDescubre, descubreSegunHistorial, cerrarDescubre, asomaDescubre, ensenarFotosDescubre } from './descubre.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn, segundaLinea,
   metrosHasta, formatearDistancia, minutosAPie, lejos, aguaNoPotable, aguaPotable,
@@ -112,7 +113,10 @@ async function iniciar() {
   busqueda.then(() => cuandoEsteLibre(crearBuscador));
   await quitarPortada();
   mapaPintado.then(() => setTimeout(cerrarAtribucion, ATRIBUCION_ABIERTA));
-  Promise.race([mapaPintado, pausa(ESPERA_MAPA_PORTADA)]).then(cargarPublicidad);
+  Promise.race([mapaPintado, pausa(ESPERA_MAPA_PORTADA)]).then(() => {
+    cargarPublicidad();
+    ensenarFotosDescubre();
+  });
   ubicarAlEntrar();
   estado.invitacion = await invitacionPara(esIos ? 'ios' : esAndroid ? 'android' : null);
   pintarInvitacion();
@@ -271,6 +275,7 @@ function cambiarHistorial(modo, estadoNuevo, direccion) {
 }
 function alCambiarDireccion() {
   if ($('visor').open) $('visor').close();
+  descubreSegunHistorial();
   const pagina = paginaDeLaDireccion();
   const id = pagina ? pagina.id : ultimo(new URLSearchParams(location.search), 'id');
   const fuente = id ? fuentePorId(id) : null;
@@ -364,6 +369,7 @@ function aplicarIdioma(idioma) {
   $('boton-ubicacion').setAttribute('aria-label', t('mi_ubicacion'));
   $('boton-ubicacion').title = t('mi_ubicacion');
   rotularMapa();
+  idiomaDescubre(idioma, t('descubre'), t('volver_mapa'));
   pintarBotonBuscar();
   repintar($('chips'), pintarChips);
   pintarCiudades();
@@ -677,8 +683,8 @@ function encuadrar(fuentes) {
   const limites = new maplibregl.LngLatBounds();
   for (const fuente of fuentes) limites.extend([fuente.lon, fuente.lat]);
   const padding = pantallaAncha.matches
-    ? { top: 48, bottom: 48, left: $('columna').offsetWidth + 48, right: 48 }
-    : { top: finDeLaBarra() + 28, bottom: 84, left: 28, right: 28 };
+    ? { top: 48, bottom: 48 + asomaDescubre(), left: $('columna').offsetWidth + 48, right: 48 }
+    : { top: finDeLaBarra() + 28, bottom: 84 + asomaDescubre(), left: 28, right: 28 };
   mapa.fitBounds(limites, { padding, maxZoom: ZOOM_DETALLE, duration: 0 });
 }
 function finDeLaBarra() {
@@ -856,6 +862,7 @@ function conectarControles() {
   $('boton-historias').append(icono('historias'));
   $('boton-ajustes').append(icono('ajustes'));
   $('boton-ubicacion').append(icono('mi_ubicacion'));
+  conectarDescubre([$('mapa'), $('columna'), $('boton-ubicacion'), $('boton-lista')]);
   const consulta = $('consulta');
   consulta.addEventListener('focus', () => { if (estado.vista !== 'busqueda') abrirVista('busqueda'); });
   let busquedaPedida = 0;
@@ -908,7 +915,7 @@ function conectarControles() {
   window.addEventListener('resize', cerrarCiudades);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-    if (cerrarCiudades()) return;
+    if (cerrarCiudades() || cerrarDescubre()) return;
     fichaEnEspera = null;
     if (estado.ampliada) encogerFicha();
     else if (estado.seleccion) cerrarFicha();
