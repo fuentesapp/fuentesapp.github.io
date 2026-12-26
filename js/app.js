@@ -387,6 +387,7 @@ function crearMapa() {
       style: 'mapa/claro.json',
       center: CENTRO_BARCELONA,
       zoom: ZOOM_INICIAL,
+      maxZoom: 20,
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
