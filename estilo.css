@@ -620,6 +620,7 @@ body.con-ficha .descubre, body.con-panel .descubre { display: none; }
 @media (min-width: 760px) {
   body.con-descubre { --asoma: 52px; --sube: 0px; }
   body.con-ficha, body.con-panel { --asoma: 0px; }
+  #mapa .maplibregl-ctrl-bottom-right { bottom: env(safe-area-inset-bottom); }
   .descubre {
     inset: auto auto calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
     width: calc(412px - env(safe-area-inset-left) - env(safe-area-inset-right));
