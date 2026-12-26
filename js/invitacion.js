@@ -1,4 +1,4 @@
-export const APP_EN_PLAY = false;
+export const APP_EN_PLAY = true;
 const PAQUETE = 'com.fuentesbarcelona.app';
 export const ENLACE_PLAY = `https://play.google.com/store/apps/details?id=${PAQUETE}`;
 const CLAVE_CERRADA = 'invitacion_cerrada';
