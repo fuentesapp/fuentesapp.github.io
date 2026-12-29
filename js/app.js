@@ -1279,9 +1279,7 @@ function pintarFicha() {
   const modelo = !conocido && fuente.modelo && fuente.modelo[estado.idioma];
   if (modelo) partes.push(dato('info', [modelo], { etiqueta: t('modelo') }));
   if (aguaNoPotable(fuente)) partes.push(dato('no_potable', [t('no_potable')], { clase: 'no-potable' }));
-  if (aguaPotable(fuente)) {
-    partes.push(dato('gota', [t('potable'), ...(fuente.tipo === 'beber' ? [textosModelos().grifo] : [])], { clase: 'potable' }));
-  }
+  if (aguaPotable(fuente)) partes.push(dato('gota', [t('potable')], { clase: 'potable' }));
   if (fuente.notas) partes.push(dato('editar', [fuente.notas], { etiqueta: t('notas') }));
   partes.push(el('div', { clase: 'botones' },
     el('a', { clase: 'boton principal', href: enlaceComoLlegar(fuente), target: '_blank', rel: 'noopener' }, icono('como_llegar'), t('como_llegar')),
