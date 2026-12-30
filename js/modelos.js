@@ -9,6 +9,7 @@ const SARASTRO = foto('sarastro', 'Sarastro', 'Font_Sarastro.jpg');
 const ROVIRA_I_TRIAS = foto('rovira-i-trias', 'Rovira i Trias', 'Font_BCN1.JPG');
 const BADALONA = foto('badalona', 'Badalona', 'Font_BCN_22-1-12.jpg');
 const CAUDAL = foto('caudal', 'Caudal', 'Font_BCN6.JPG');
+const LAMA = foto('lama', 'Lama', 'Font_Lama.jpg');
 export const MODELOS = [
   { clave: 'barcelona', tipo: /de columna d'una aixeta$|^Barcelona$/, fotos: [
     foto('barcelona', 'Barcelona', 'Font_BCN4.JPG'),
@@ -21,7 +22,7 @@ export const MODELOS = [
   { clave: 'serie', tipo: /disseny en sèrie$/, fotos: [
     foto('atlantida', 'Atlàntida', 'Font_Atl%C3%A0ntida.JPG'),
     foto('georgina', 'Georgina', 'Font_Georgina.jpg'),
-    foto('lama', 'Lama', 'Font_Lama.jpg'),
+    LAMA,
     CAUDAL,
     VILA_OLIMPICA,
     SARASTRO,
@@ -34,6 +35,7 @@ export const MODELOS = [
   { clave: 'sarastro', tipo: /^Sarastro$/, fotos: [SARASTRO] },
   { clave: 'vila', tipo: /^Vila Olímpica$/, fotos: [VILA_OLIMPICA] },
   { clave: 'caudal', tipo: /^Caudal$/, fotos: [CAUDAL] },
+  { clave: 'lama', tipo: /^Lama$/, fotos: [LAMA] },
 ];
 export function modeloDe(fuente) {
   if (fuente.tipo !== 'beber' || !fuente.modelo) return null;
@@ -50,7 +52,7 @@ export const TEXTOS_MODELOS = {
     titulo: {
       barcelona: 'Modelo Barcelona', capella: 'Modelo Capella', serie: 'Diseño en serie', taza: 'Fuente de taza',
       rovira: 'Modelo Rovira i Trias', badalona: 'Modelo Badalona', sarastro: 'Modelo Sarastro', vila: 'Modelo Vila Olímpica',
-      caudal: 'Modelo Caudal',
+      caudal: 'Modelo Caudal', lama: 'Modelo Lama',
     },
     texto: {
       barcelona: (n) => `De columna, con un grifo. Hay ${n} en la ciudad.`,
@@ -62,6 +64,7 @@ export const TEXTOS_MODELOS = {
       sarastro: (n) => `De los arquitectos Andreu Arriola y Carme Fiol. El disco de acero es un reloj de sol, y el caño hace de aguja. Hay al menos ${n} en la ciudad.`,
       vila: (n) => `Un tubo de acero de un metro de alto, con el borde recortado y el grifo dentro. Hay al menos ${n} en la ciudad.`,
       caudal: (n) => `De los diseñadores Pau Roviras y Carlos Torrente, que la pensaron para usarla también desde una silla de ruedas. Hay al menos ${n} en la ciudad.`,
+      lama: (n) => `De los arquitectos Elías Torres y José Antonio Martínez Lapeña, para la explanada del Fòrum de 2004. En el mapa, ${n} por ahora.`,
     },
     numero: (n) => `Modelo ${n}`,
     cual: '¿Sabes cuál es? Escríbenos',
@@ -76,7 +79,7 @@ export const TEXTOS_MODELOS = {
     titulo: {
       barcelona: 'Model Barcelona', capella: 'Model Capella', serie: 'Disseny en sèrie', taza: 'Font de tassa',
       rovira: 'Model Rovira i Trias', badalona: 'Model Badalona', sarastro: 'Model Sarastro', vila: 'Model Vila Olímpica',
-      caudal: 'Model Caudal',
+      caudal: 'Model Caudal', lama: 'Model Lama',
     },
     texto: {
       barcelona: (n) => `De columna, amb una aixeta. N'hi ha ${n} a la ciutat.`,
@@ -88,6 +91,7 @@ export const TEXTOS_MODELOS = {
       sarastro: (n) => `Dels arquitectes Andreu Arriola i Carme Fiol. El disc d'acer és un rellotge de sol, i el broc fa d'agulla. N'hi ha almenys ${n} a la ciutat.`,
       vila: (n) => `Un tub d'acer d'un metre d'alt, amb la vora retallada i l'aixeta a dins. N'hi ha almenys ${n} a la ciutat.`,
       caudal: (n) => `Dels dissenyadors Pau Roviras i Carlos Torrente, que la van pensar per fer-la servir també des d'una cadira de rodes. N'hi ha almenys ${n} a la ciutat.`,
+      lama: (n) => `Dels arquitectes Elies Torres i José Antonio Martínez Lapeña, per a l'esplanada del Fòrum del 2004. Al mapa, ${n} de moment.`,
     },
     numero: (n) => `Model ${n}`,
     cual: 'Saps quina és? Escriu-nos',
@@ -102,7 +106,7 @@ export const TEXTOS_MODELOS = {
     titulo: {
       barcelona: 'Barcelona model', capella: 'Capella (chapel) model', serie: 'Mass-produced design', taza: 'Bowl fountain',
       rovira: 'Rovira i Trias model', badalona: 'Badalona model', sarastro: 'Sarastro model', vila: 'Vila Olímpica model',
-      caudal: 'Caudal model',
+      caudal: 'Caudal model', lama: 'Lama model',
     },
     texto: {
       barcelona: (n) => `A column with one tap. There are ${n} in the city.`,
@@ -114,6 +118,7 @@ export const TEXTOS_MODELOS = {
       sarastro: (n) => `By the architects Andreu Arriola and Carme Fiol. The steel disc is a sundial, with the spout as its pointer. There are at least ${n} in the city.`,
       vila: (n) => `A steel tube one metre tall, with a notched rim and the tap inside. There are at least ${n} in the city.`,
       caudal: (n) => `By the designers Pau Roviras and Carlos Torrente, who planned it for wheelchair users too. There are at least ${n} in the city.`,
+      lama: (n) => `By the architects Elías Torres and José Antonio Martínez Lapeña, for the esplanade of the 2004 Forum of Cultures. On the map, ${n} so far.`,
     },
     numero: (n) => `Model ${n}`,
     cual: 'Do you know which one it is? Write to us',
