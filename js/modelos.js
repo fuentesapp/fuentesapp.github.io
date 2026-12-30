@@ -8,6 +8,7 @@ const VILA_OLIMPICA = foto('vila-olimpica', 'Vila Olímpica', 'Font_Vila_Ol%C3%A
 const SARASTRO = foto('sarastro', 'Sarastro', 'Font_Sarastro.jpg');
 const ROVIRA_I_TRIAS = foto('rovira-i-trias', 'Rovira i Trias', 'Font_BCN1.JPG');
 const BADALONA = foto('badalona', 'Badalona', 'Font_BCN_22-1-12.jpg');
+const CAUDAL = foto('caudal', 'Caudal', 'Font_BCN6.JPG');
 export const MODELOS = [
   { clave: 'barcelona', tipo: /de columna d'una aixeta$|^Barcelona$/, fotos: [
     foto('barcelona', 'Barcelona', 'Font_BCN4.JPG'),
@@ -21,7 +22,7 @@ export const MODELOS = [
     foto('atlantida', 'Atlàntida', 'Font_Atl%C3%A0ntida.JPG'),
     foto('georgina', 'Georgina', 'Font_Georgina.jpg'),
     foto('lama', 'Lama', 'Font_Lama.jpg'),
-    foto('caudal', 'Caudal', 'Font_BCN6.JPG'),
+    CAUDAL,
     VILA_OLIMPICA,
     SARASTRO,
     ROVIRA_I_TRIAS,
@@ -30,6 +31,9 @@ export const MODELOS = [
   { clave: 'taza', tipo: /de tassa$/, fotos: [SARASTRO, VILA_OLIMPICA] },
   { clave: 'rovira', tipo: /^Rovira i Trias$/, fotos: [ROVIRA_I_TRIAS] },
   { clave: 'badalona', tipo: /^Badalona$/, fotos: [BADALONA] },
+  { clave: 'sarastro', tipo: /^Sarastro$/, fotos: [SARASTRO] },
+  { clave: 'vila', tipo: /^Vila Olímpica$/, fotos: [VILA_OLIMPICA] },
+  { clave: 'caudal', tipo: /^Caudal$/, fotos: [CAUDAL] },
 ];
 export function modeloDe(fuente) {
   if (fuente.tipo !== 'beber' || !fuente.modelo) return null;
@@ -45,15 +49,19 @@ export const TEXTOS_MODELOS = {
   es: {
     titulo: {
       barcelona: 'Modelo Barcelona', capella: 'Modelo Capella', serie: 'Diseño en serie', taza: 'Fuente de taza',
-      rovira: 'Modelo Rovira i Trias', badalona: 'Modelo Badalona',
+      rovira: 'Modelo Rovira i Trias', badalona: 'Modelo Badalona', sarastro: 'Modelo Sarastro', vila: 'Modelo Vila Olímpica',
+      caudal: 'Modelo Caudal',
     },
     texto: {
       barcelona: (n) => `De columna, con un grifo. Hay ${n} en la ciudad.`,
       capella: (n) => `Hay ${n} en la ciudad y no todas son iguales: esta puede ser una variante del modelo.`,
       serie: (n) => `Hay ${n} en la ciudad, de varios modelos. Esta puede ser una de estas.`,
-      taza: (n) => `Hay ${n} en la ciudad, de varios modelos. Esta puede ser una de estas.`,
+      taza: (n) => `Quedan ${n} por identificar en la ciudad. Esta puede ser una de estas o de otro modelo.`,
       rovira: (n) => `Del arquitecto Antoni Rovira i Trias, con dos grifos y una concha entre caballitos de mar. Hay al menos ${n} en la ciudad.`,
       badalona: (n) => `Del arquitecto Francesc Rogent para la ciudad de Badalona, casi siempre con cuatro grifos. Hay al menos ${n} en Barcelona.`,
+      sarastro: (n) => `De los arquitectos Andreu Arriola y Carme Fiol. El disco de acero es un reloj de sol, y el caño hace de aguja. Hay al menos ${n} en la ciudad.`,
+      vila: (n) => `Un tubo de acero de un metro de alto, con el borde recortado y el grifo dentro. Hay al menos ${n} en la ciudad.`,
+      caudal: (n) => `De los diseñadores Pau Roviras y Carlos Torrente, que la pensaron para usarla también desde una silla de ruedas. Hay al menos ${n} en la ciudad.`,
     },
     numero: (n) => `Modelo ${n}`,
     cual: '¿Sabes cuál es? Escríbenos',
@@ -67,15 +75,19 @@ export const TEXTOS_MODELOS = {
   ca: {
     titulo: {
       barcelona: 'Model Barcelona', capella: 'Model Capella', serie: 'Disseny en sèrie', taza: 'Font de tassa',
-      rovira: 'Model Rovira i Trias', badalona: 'Model Badalona',
+      rovira: 'Model Rovira i Trias', badalona: 'Model Badalona', sarastro: 'Model Sarastro', vila: 'Model Vila Olímpica',
+      caudal: 'Model Caudal',
     },
     texto: {
       barcelona: (n) => `De columna, amb una aixeta. N'hi ha ${n} a la ciutat.`,
       capella: (n) => `N'hi ha ${n} a la ciutat i no totes són iguals: aquesta pot ser una variant del model.`,
       serie: (n) => `N'hi ha ${n} a la ciutat, de diversos models. Pot ser que sigui una d'aquestes.`,
-      taza: (n) => `N'hi ha ${n} a la ciutat, de diversos models. Pot ser que sigui una d'aquestes.`,
+      taza: (n) => `En queden ${n} per identificar a la ciutat. Pot ser que sigui una d'aquestes o d'un altre model.`,
       rovira: (n) => `De l'arquitecte Antoni Rovira i Trias, amb dues aixetes i una petxina entre cavallets de mar. N'hi ha almenys ${n} a la ciutat.`,
       badalona: (n) => `De l'arquitecte Francesc Rogent per a la ciutat de Badalona, gairebé sempre amb quatre aixetes. N'hi ha almenys ${n} a Barcelona.`,
+      sarastro: (n) => `Dels arquitectes Andreu Arriola i Carme Fiol. El disc d'acer és un rellotge de sol, i el broc fa d'agulla. N'hi ha almenys ${n} a la ciutat.`,
+      vila: (n) => `Un tub d'acer d'un metre d'alt, amb la vora retallada i l'aixeta a dins. N'hi ha almenys ${n} a la ciutat.`,
+      caudal: (n) => `Dels dissenyadors Pau Roviras i Carlos Torrente, que la van pensar per fer-la servir també des d'una cadira de rodes. N'hi ha almenys ${n} a la ciutat.`,
     },
     numero: (n) => `Model ${n}`,
     cual: 'Saps quina és? Escriu-nos',
@@ -89,15 +101,19 @@ export const TEXTOS_MODELOS = {
   en: {
     titulo: {
       barcelona: 'Barcelona model', capella: 'Capella (chapel) model', serie: 'Mass-produced design', taza: 'Bowl fountain',
-      rovira: 'Rovira i Trias model', badalona: 'Badalona model',
+      rovira: 'Rovira i Trias model', badalona: 'Badalona model', sarastro: 'Sarastro model', vila: 'Vila Olímpica model',
+      caudal: 'Caudal model',
     },
     texto: {
       barcelona: (n) => `A column with one tap. There are ${n} in the city.`,
       capella: (n) => `There are ${n} in the city and they are not all alike: this one may be a variant of the model.`,
       serie: (n) => `There are ${n} in the city, in several models. This one may be one of these.`,
-      taza: (n) => `There are ${n} in the city, in several models. This one may be one of these.`,
+      taza: (n) => `There are ${n} left to identify in the city. This one may be one of these or another model.`,
       rovira: (n) => `By the architect Antoni Rovira i Trias, with two taps and a shell between seahorses. There are at least ${n} in the city.`,
       badalona: (n) => `By the architect Francesc Rogent for the nearby city of Badalona, nearly always with four taps. There are at least ${n} in Barcelona.`,
+      sarastro: (n) => `By the architects Andreu Arriola and Carme Fiol. The steel disc is a sundial, with the spout as its pointer. There are at least ${n} in the city.`,
+      vila: (n) => `A steel tube one metre tall, with a notched rim and the tap inside. There are at least ${n} in the city.`,
+      caudal: (n) => `By the designers Pau Roviras and Carlos Torrente, who planned it for wheelchair users too. There are at least ${n} in the city.`,
     },
     numero: (n) => `Model ${n}`,
     cual: 'Do you know which one it is? Write to us',
