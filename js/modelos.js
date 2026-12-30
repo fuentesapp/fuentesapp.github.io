@@ -10,6 +10,8 @@ const ROVIRA_I_TRIAS = foto('rovira-i-trias', 'Rovira i Trias', 'Font_BCN1.JPG')
 const BADALONA = foto('badalona', 'Badalona', 'Font_BCN_22-1-12.jpg');
 const CAUDAL = foto('caudal', 'Caudal', 'Font_BCN6.JPG');
 const LAMA = foto('lama', 'Lama', 'Font_Lama.jpg');
+const ATLANTIDA = foto('atlantida', 'Atlàntida', 'Font_Atl%C3%A0ntida.JPG');
+const GEORGINA = foto('georgina', 'Georgina', 'Font_Georgina.jpg');
 const URBANA = foto('urbana', 'Urbana', 'Font_Urbana.JPG');
 export const MODELOS = [
   { clave: 'barcelona', tipo: /de columna d'una aixeta$|^Barcelona d'una aixeta$/, fotos: [
@@ -21,8 +23,8 @@ export const MODELOS = [
     foto('capella-3', 3, 'Font_a_la_zona_de_jocs_infantils_-_Pla%C3%A7a_Sagrada_Familia.jpg', 'Jordiferrer'),
   ] },
   { clave: 'serie', tipo: /disseny en sèrie$/, fotos: [
-    foto('atlantida', 'Atlàntida', 'Font_Atl%C3%A0ntida.JPG'),
-    foto('georgina', 'Georgina', 'Font_Georgina.jpg'),
+    ATLANTIDA,
+    GEORGINA,
     LAMA,
     CAUDAL,
     VILA_OLIMPICA,
@@ -37,6 +39,8 @@ export const MODELOS = [
   { clave: 'vila', tipo: /^Vila Olímpica$/, fotos: [VILA_OLIMPICA] },
   { clave: 'caudal', tipo: /^Caudal$/, fotos: [CAUDAL] },
   { clave: 'lama', tipo: /^Lama$/, fotos: [LAMA] },
+  { clave: 'atlantida', tipo: /^Atlàntida$/, fotos: [ATLANTIDA] },
+  { clave: 'georgina', tipo: /^Georgina$/, fotos: [GEORGINA] },
   { clave: 'urbana', tipo: /^Urbana$/, fotos: [URBANA] },
   { clave: 'barcelona2', tipo: /^Barcelona de dues aixetes$/, fotos: [
     foto('barcelona-2', 'Barcelona', 'Public_water_fountain_%2818357933289%29.jpg', 'Eric Fischer', 'CC BY 2.0', true),
@@ -61,7 +65,7 @@ export const TEXTOS_MODELOS = {
       barcelona: 'Modelo Barcelona de un grifo', barcelona2: 'Modelo Barcelona de dos grifos', barcelona3: 'Modelo Barcelona de tres grifos',
       capella: 'Modelo Capella', serie: 'Diseño en serie', taza: 'Fuente de taza',
       rovira: 'Modelo Rovira i Trias', badalona: 'Modelo Badalona', sarastro: 'Modelo Sarastro', vila: 'Modelo Vila Olímpica',
-      caudal: 'Modelo Caudal', lama: 'Modelo Lama', urbana: 'Modelo Urbana',
+      caudal: 'Modelo Caudal', lama: 'Modelo Lama', atlantida: 'Modelo Atlàntida', georgina: 'Modelo Georgina', urbana: 'Modelo Urbana',
     },
     texto: {
       barcelona: (n) => `De columna. Hay ${n} en la ciudad.`,
@@ -76,6 +80,8 @@ export const TEXTOS_MODELOS = {
       vila: (n) => `Un tubo de acero de un metro de alto, con el borde recortado y el grifo dentro. Hay al menos ${n} en la ciudad.`,
       caudal: (n) => `De los diseñadores Pau Roviras y Carlos Torrente, que la pensaron para usarla también desde una silla de ruedas. Hay al menos ${n} en la ciudad.`,
       lama: (n) => `De los arquitectos Elías Torres y José Antonio Martínez Lapeña, para la explanada del Fòrum de 2004. En el mapa, ${n} por ahora.`,
+      atlantida: (n) => `De los arquitectos Enric Batlle y Joan Roig, de 1991: la fuente tradicional, reducida a un bloque de hierro y un grifo. Hay al menos ${n} en la ciudad.`,
+      georgina: (n) => `Del diseñador Antoni Roselló, para el Ajuntament: una columna de metal, lisa y ovalada. Algunas llevan grifo de latón. Hay al menos ${n} en la ciudad.`,
       urbana: (n) => `Una variante de la Barcelona, con la cúpula más redonda y sin la fila de bolas del borde. Hay al menos ${n} en la ciudad.`,
     },
     numero: (n) => `Modelo ${n}`,
@@ -93,7 +99,7 @@ export const TEXTOS_MODELOS = {
       barcelona: "Model Barcelona d'una aixeta", barcelona2: 'Model Barcelona de dues aixetes', barcelona3: 'Model Barcelona de tres aixetes',
       capella: 'Model Capella', serie: 'Disseny en sèrie', taza: 'Font de tassa',
       rovira: 'Model Rovira i Trias', badalona: 'Model Badalona', sarastro: 'Model Sarastro', vila: 'Model Vila Olímpica',
-      caudal: 'Model Caudal', lama: 'Model Lama', urbana: 'Model Urbana',
+      caudal: 'Model Caudal', lama: 'Model Lama', atlantida: 'Model Atlàntida', georgina: 'Model Georgina', urbana: 'Model Urbana',
     },
     texto: {
       barcelona: (n) => `De columna. N'hi ha ${n} a la ciutat.`,
@@ -108,6 +114,8 @@ export const TEXTOS_MODELOS = {
       vila: (n) => `Un tub d'acer d'un metre d'alt, amb la vora retallada i l'aixeta a dins. N'hi ha almenys ${n} a la ciutat.`,
       caudal: (n) => `Dels dissenyadors Pau Roviras i Carlos Torrente, que la van pensar per fer-la servir també des d'una cadira de rodes. N'hi ha almenys ${n} a la ciutat.`,
       lama: (n) => `Dels arquitectes Elies Torres i José Antonio Martínez Lapeña, per a l'esplanada del Fòrum del 2004. Al mapa, ${n} de moment.`,
+      atlantida: (n) => `Dels arquitectes Enric Batlle i Joan Roig, del 1991: la font tradicional, reduïda a un bloc de ferro i una aixeta. N'hi ha almenys ${n} a la ciutat.`,
+      georgina: (n) => `Del dissenyador Antoni Roselló, per a l'Ajuntament: una columna de metall, llisa i ovalada. Algunes porten aixeta de llautó. N'hi ha almenys ${n} a la ciutat.`,
       urbana: (n) => `Una variant de la Barcelona, amb la cúpula més rodona i sense la filera de boles de la vora. N'hi ha almenys ${n} a la ciutat.`,
     },
     numero: (n) => `Model ${n}`,
@@ -125,7 +133,7 @@ export const TEXTOS_MODELOS = {
       barcelona: 'Barcelona model with one tap', barcelona2: 'Barcelona model with two taps', barcelona3: 'Barcelona model with three taps',
       capella: 'Capella (chapel) model', serie: 'Mass-produced design', taza: 'Bowl fountain',
       rovira: 'Rovira i Trias model', badalona: 'Badalona model', sarastro: 'Sarastro model', vila: 'Vila Olímpica model',
-      caudal: 'Caudal model', lama: 'Lama model', urbana: 'Urbana model',
+      caudal: 'Caudal model', lama: 'Lama model', atlantida: 'Atlàntida model', georgina: 'Georgina model', urbana: 'Urbana model',
     },
     texto: {
       barcelona: (n) => `A column fountain. There are ${n} in the city.`,
@@ -140,6 +148,8 @@ export const TEXTOS_MODELOS = {
       vila: (n) => `A steel tube one metre tall, with a notched rim and the tap inside. There are at least ${n} in the city.`,
       caudal: (n) => `By the designers Pau Roviras and Carlos Torrente, who planned it for wheelchair users too. There are at least ${n} in the city.`,
       lama: (n) => `By the architects Elías Torres and José Antonio Martínez Lapeña, for the esplanade of the 2004 Forum of Cultures. On the map, ${n} so far.`,
+      atlantida: (n) => `By the architects Enric Batlle and Joan Roig, from 1991: the traditional fountain, pared down to an iron block and a tap. There are at least ${n} in the city.`,
+      georgina: (n) => `By the designer Antoni Roselló, for the city council: a smooth, oval metal column. Some have a brass tap. There are at least ${n} in the city.`,
       urbana: (n) => `A variant of the Barcelona, with a rounder dome and no row of beads around its rim. There are at least ${n} in the city.`,
     },
     numero: (n) => `Model ${n}`,
