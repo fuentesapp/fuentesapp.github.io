@@ -1,3 +1,4 @@
+export const HAY_ANUNCIOS = false;
 export const CLIENTE = 'ca-pub-4511734722878254';
 export const BLOQUE_FICHA = '2118797108';
 const SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENTE}`;
@@ -5,7 +6,7 @@ let anuncio = null;
 let pedido = false;
 let cargada = false;
 export function cargarPublicidad() {
-  if (cargada) return;
+  if (cargada || !HAY_ANUNCIOS) return;
   cargada = true;
   const script = document.createElement('script');
   script.async = true;
@@ -15,7 +16,7 @@ export function cargarPublicidad() {
   colocarEscudo();
 }
 export function anuncioFicha(etiqueta) {
-  if (!BLOQUE_FICHA) return null;
+  if (!HAY_ANUNCIOS || !BLOQUE_FICHA) return null;
   if (!anuncio) {
     anuncio = document.createElement('aside');
     anuncio.className = 'anuncio';
@@ -42,7 +43,7 @@ export function pedirAnuncioFicha() {
 export const BLOQUE_TEXTO = '9021518311';
 const PRUEBA = location.hash === '#anuncio';
 export function anuncioTexto(etiqueta) {
-  if (!BLOQUE_TEXTO) return null;
+  if (!HAY_ANUNCIOS || !BLOQUE_TEXTO) return null;
   const anuncio = document.createElement('aside');
   anuncio.className = 'anuncio anuncio-texto';
   if (PRUEBA) anuncio.classList.add('prueba');

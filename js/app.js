@@ -3,6 +3,7 @@ import { Buscador, normalizar } from './buscador.js';
 import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, cargarPublicidad } from './publicidad.js';
+import * as publicidad from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
 import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import { esDeLosTipos, buscarEntre } from './filtro.js';
@@ -1688,7 +1689,7 @@ function pintarAjustes() {
         el('p', { texto: t('acerca_datos') }),
         el('p', { texto: t('acerca_mapa') }),
         el('p', { texto: t('acerca_fotos') }),
-        el('p', { texto: t('acerca_anuncios') }),
+        publicidad.HAY_ANUNCIOS ? el('p', { texto: t('acerca_anuncios') }) : null,
         hayAvisoDeConsentimiento()
           ? el('p', {}, el('button', {
             clase: 'enlace',

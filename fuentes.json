@@ -1003,7 +1003,7 @@
     {"id":"b-07-178","tipo":"beber","nombre":"Padilla","direccion":"Carrer Padilla, 393","barrio":"el Baix Guinardó","distrito":"Horta-Guinardó","lat":41.41234,"lon":2.168193,"modelo":10},
     {"id":"b-07-179","tipo":"beber","nombre":"pistes petanca","direccion":"Plaça Alfons el Savi, 3","barrio":"el Baix Guinardó","distrito":"Horta-Guinardó","lat":41.412243,"lon":2.165307,"modelo":0},
     {"id":"b-07-180","tipo":"beber","nombre":"Josep Pallach","direccion":"Plaça Josep Pallach, SN","barrio":"la Vall d'Hebron","distrito":"Horta-Guinardó","lat":41.43348,"lon":2.150092,"modelo":9},
-    {"id":"b-07-183","tipo":"beber","nombre":"Jardins del Princep de Girona","direccion":"Travessera de Gràcia, 377-389","barrio":"el Baix Guinardó","distrito":"Horta-Guinardó","lat":41.408876,"lon":2.169645,"modelo":9},
+    {"id":"b-07-183","tipo":"beber","nombre":"Jardins del Princep de Girona","direccion":"Travessera de Gràcia, 377-389","barrio":"el Baix Guinardó","distrito":"Horta-Guinardó","lat":41.408876,"lon":2.169645,"modelo":15},
     {"id":"b-07-184","tipo":"beber","nombre":"Jardins del Princep de Girona","direccion":"Jardins Princep de Girona - Carrer Taxdirt, 57-59","barrio":"el Baix Guinardó","distrito":"Horta-Guinardó","lat":41.410005,"lon":2.167964,"modelo":9},
     {"id":"b-07-187","tipo":"beber","nombre":"Parc de la Vall Hebron","direccion":"Carrer Arenys, 10","barrio":"la Teixonera","distrito":"Horta-Guinardó","lat":41.421735,"lon":2.141418,"modelo":11},
     {"id":"b-07-188","tipo":"beber","nombre":"","direccion":"Carrer Arenys, 1-7","barrio":"la Teixonera","distrito":"Horta-Guinardó","lat":41.42212,"lon":2.141467,"modelo":9},
