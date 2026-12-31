@@ -4,6 +4,7 @@ const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
 const foto = (clave, nombre, archivo, autor = 'Canaan', licencia = 'CC BY-SA 4.0', modificada = false) => ({
   nombre, ruta: `modelos/${clave}.webp`, mini: `modelos/${clave}-mini.webp`, autor, licencia, modificada, origen: COMMONS + archivo,
 });
+const fotoPropia = (clave, nombre) => ({ ...foto(clave, nombre, '', 'Fuentes Barcelona', ''), origen: '' });
 const VILA_OLIMPICA = foto('vila-olimpica', 'Vila Olímpica', 'Font_Vila_Ol%C3%ADmpica.jpg');
 const SARASTRO = foto('sarastro', 'Sarastro', 'Font_Sarastro.jpg');
 const ROVIRA_I_TRIAS = foto('rovira-i-trias', 'Rovira i Trias', 'Font_BCN1.JPG');
@@ -12,6 +13,7 @@ const CAUDAL = foto('caudal', 'Caudal', 'Font_BCN6.JPG');
 const LAMA = foto('lama', 'Lama', 'Font_Lama.jpg');
 const ATLANTIDA = foto('atlantida', 'Atlàntida', 'Font_Atl%C3%A0ntida.JPG');
 const GEORGINA = foto('georgina', 'Georgina', 'Font_Georgina.jpg');
+const CARMEL = fotoPropia('carmel', 'Carmel');
 const URBANA = foto('urbana', 'Urbana', 'Font_Urbana.JPG');
 export const MODELOS = [
   { clave: 'barcelona', tipo: /de columna d'una aixeta$|^Barcelona d'una aixeta$/, fotos: [
@@ -28,11 +30,12 @@ export const MODELOS = [
     LAMA,
     CAUDAL,
     VILA_OLIMPICA,
+    CARMEL,
     SARASTRO,
     ROVIRA_I_TRIAS,
     BADALONA,
   ] },
-  { clave: 'taza', tipo: /de tassa$/, fotos: [SARASTRO, VILA_OLIMPICA] },
+  { clave: 'taza', tipo: /de tassa$/, fotos: [SARASTRO, VILA_OLIMPICA, CARMEL] },
   { clave: 'rovira', tipo: /^Rovira i Trias$/, fotos: [ROVIRA_I_TRIAS] },
   { clave: 'badalona', tipo: /^Badalona$/, fotos: [BADALONA] },
   { clave: 'sarastro', tipo: /^Sarastro$/, fotos: [SARASTRO] },
@@ -41,6 +44,7 @@ export const MODELOS = [
   { clave: 'lama', tipo: /^Lama$/, fotos: [LAMA] },
   { clave: 'atlantida', tipo: /^Atlàntida$/, fotos: [ATLANTIDA] },
   { clave: 'georgina', tipo: /^Georgina$/, fotos: [GEORGINA] },
+  { clave: 'carmel', tipo: /^Carmel$/, fotos: [CARMEL] },
   { clave: 'urbana', tipo: /^Urbana$/, fotos: [URBANA] },
   { clave: 'barcelona2', tipo: /^Barcelona de dues aixetes$/, fotos: [
     foto('barcelona-2', 'Barcelona', 'Public_water_fountain_%2818357933289%29.jpg', 'Eric Fischer', 'CC BY 2.0', true),
@@ -65,7 +69,7 @@ export const TEXTOS_MODELOS = {
       barcelona: 'Modelo Barcelona de un grifo', barcelona2: 'Modelo Barcelona de dos grifos', barcelona3: 'Modelo Barcelona de tres grifos',
       capella: 'Modelo Capella', serie: 'Diseño en serie', taza: 'Fuente de taza',
       rovira: 'Modelo Rovira i Trias', badalona: 'Modelo Badalona', sarastro: 'Modelo Sarastro', vila: 'Modelo Vila Olímpica',
-      caudal: 'Modelo Caudal', lama: 'Modelo Lama', atlantida: 'Modelo Atlàntida', georgina: 'Modelo Georgina', urbana: 'Modelo Urbana',
+      caudal: 'Modelo Caudal', lama: 'Modelo Lama', atlantida: 'Modelo Atlàntida', georgina: 'Modelo Georgina', carmel: 'Modelo Carmel', urbana: 'Modelo Urbana',
     },
     texto: {
       barcelona: (n) => `De columna. Hay ${n} en la ciudad.`,
@@ -82,6 +86,7 @@ export const TEXTOS_MODELOS = {
       lama: (n) => `De los arquitectos Elías Torres y José Antonio Martínez Lapeña, para la explanada del Fòrum de 2004. Hay al menos ${n} en la ciudad.`,
       atlantida: (n) => `De los arquitectos Enric Batlle y Joan Roig, de 1991: la fuente tradicional, reducida a un bloque de hierro y un grifo. Hay al menos ${n} en la ciudad.`,
       georgina: (n) => `Del diseñador Antoni Roselló, para el Ajuntament: una columna de metal, lisa y ovalada. Algunas llevan grifo de latón. Hay al menos ${n} en la ciudad.`,
+      carmel: (n) => `Del arquitecto Enric Pericas, de 2000. El caño lleva dos aletas para que nadie lo toque con la boca. Hay al menos ${n} en la ciudad.`,
       urbana: (n) => `Una variante de la Barcelona, con la cúpula más redonda y sin la fila de bolas del borde. Hay al menos ${n} en la ciudad.`,
     },
     numero: (n) => `Modelo ${n}`,
@@ -99,7 +104,7 @@ export const TEXTOS_MODELOS = {
       barcelona: "Model Barcelona d'una aixeta", barcelona2: 'Model Barcelona de dues aixetes', barcelona3: 'Model Barcelona de tres aixetes',
       capella: 'Model Capella', serie: 'Disseny en sèrie', taza: 'Font de tassa',
       rovira: 'Model Rovira i Trias', badalona: 'Model Badalona', sarastro: 'Model Sarastro', vila: 'Model Vila Olímpica',
-      caudal: 'Model Caudal', lama: 'Model Lama', atlantida: 'Model Atlàntida', georgina: 'Model Georgina', urbana: 'Model Urbana',
+      caudal: 'Model Caudal', lama: 'Model Lama', atlantida: 'Model Atlàntida', georgina: 'Model Georgina', carmel: 'Model Carmel', urbana: 'Model Urbana',
     },
     texto: {
       barcelona: (n) => `De columna. N'hi ha ${n} a la ciutat.`,
@@ -116,6 +121,7 @@ export const TEXTOS_MODELOS = {
       lama: (n) => `Dels arquitectes Elies Torres i José Antonio Martínez Lapeña, per a l'esplanada del Fòrum del 2004. N'hi ha almenys ${n} a la ciutat.`,
       atlantida: (n) => `Dels arquitectes Enric Batlle i Joan Roig, del 1991: la font tradicional, reduïda a un bloc de ferro i una aixeta. N'hi ha almenys ${n} a la ciutat.`,
       georgina: (n) => `Del dissenyador Antoni Roselló, per a l'Ajuntament: una columna de metall, llisa i ovalada. Algunes porten aixeta de llautó. N'hi ha almenys ${n} a la ciutat.`,
+      carmel: (n) => `De l'arquitecte Enric Pericas, del 2000. El broc porta dues aletes perquè ningú no el toqui amb la boca. N'hi ha almenys ${n} a la ciutat.`,
       urbana: (n) => `Una variant de la Barcelona, amb la cúpula més rodona i sense la filera de boles de la vora. N'hi ha almenys ${n} a la ciutat.`,
     },
     numero: (n) => `Model ${n}`,
@@ -133,7 +139,7 @@ export const TEXTOS_MODELOS = {
       barcelona: 'Barcelona model with one tap', barcelona2: 'Barcelona model with two taps', barcelona3: 'Barcelona model with three taps',
       capella: 'Capella (chapel) model', serie: 'Mass-produced design', taza: 'Bowl fountain',
       rovira: 'Rovira i Trias model', badalona: 'Badalona model', sarastro: 'Sarastro model', vila: 'Vila Olímpica model',
-      caudal: 'Caudal model', lama: 'Lama model', atlantida: 'Atlàntida model', georgina: 'Georgina model', urbana: 'Urbana model',
+      caudal: 'Caudal model', lama: 'Lama model', atlantida: 'Atlàntida model', georgina: 'Georgina model', carmel: 'Carmel model', urbana: 'Urbana model',
     },
     texto: {
       barcelona: (n) => `A column fountain. There are ${n} in the city.`,
@@ -150,6 +156,7 @@ export const TEXTOS_MODELOS = {
       lama: (n) => `By the architects Elías Torres and José Antonio Martínez Lapeña, for the esplanade of the 2004 Forum of Cultures. There are at least ${n} in the city.`,
       atlantida: (n) => `By the architects Enric Batlle and Joan Roig, from 1991: the traditional fountain, pared down to an iron block and a tap. There are at least ${n} in the city.`,
       georgina: (n) => `By the designer Antoni Roselló, for the city council: a smooth, oval metal column. Some have a brass tap. There are at least ${n} in the city.`,
+      carmel: (n) => `By the architect Enric Pericas, from 2000. Two fins on the spout keep mouths off it. There are at least ${n} in the city.`,
       urbana: (n) => `A variant of the Barcelona, with a rounder dome and no row of beads around its rim. There are at least ${n} in the city.`,
     },
     numero: (n) => `Model ${n}`,
