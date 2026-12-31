@@ -48,7 +48,13 @@ export function palabras(texto) {
     .filter((p) => p)
     .map((p) => SINONIMOS.get(p) || p);
 }
-const palabrasDeConsulta = (consulta) => palabras(normalizar(consulta).replace(FRASE_NO_POTABLE, NO_POTABLE));
+const POBLE_NOU = /\bpoble nou\b/;
+const palabrasDeConsulta = (consulta) =>
+  palabras(normalizar(consulta).replace(FRASE_NO_POTABLE, NO_POTABLE).replace(POBLE_NOU, 'poblenou'));
+const OTRA_FORMA = new Map([
+  ['juan', 'joan'], ['antonio', 'antoni'], ['martin', 'marti'], ['felipe', 'felip'],
+  ['aigua', 'aigues'], ['ninos', 'nino'], ['nens', 'nen'],
+]);
 const FONT = 'font';
 const FORMAS_DE_FONT = [FONT, ...[...SINONIMOS].filter(([, forma]) => forma === FONT).map(([variante]) => variante)];
 const MINIMO_A_MEDIAS = 3;
@@ -58,7 +64,7 @@ const TERMINOS_DE_CATEGORIA = {
   beber: 'beber beure drinking aigua bebedero',
   beber_singular: 'beber beure drinking aigua singular singulares singulars historica historic',
   ornamental: `ornamental ornamentales ornamentals decorativa ${NO_POTABLE}`,
-  coreografia: `ornamental coreografia coreografias coreografies choreography musical luces llums lights ${NO_POTABLE}`,
+  coreografia: `ornamental ornamentales ornamentals coreografia coreografias coreografies choreography musical luces llums lights ${NO_POTABLE}`,
   juegos_agua: 'juegos jocs aigua refresco refresc ninos nens kids splash refugio refugi climatico climatic',
 };
 const CONSULTA_CODIGO = /^(?:f?([bo]) ?)?(\d[\d ]*)$/;
@@ -120,11 +126,15 @@ export class Buscador {
     for (const entrada of this.entradas) {
       let total = 0;
       let parecidoTotal = 0;
+      let todasTalCual = true;
       for (const buscada of buscadas) {
         let mejor = 0;
         let parecidoDeLaMejor = 0;
+        let talCual = false;
+        const otraForma = OTRA_FORMA.get(buscada);
         for (let i = 0; i < entrada.palabras.length; i++) {
           const cuanto = parecido(buscada, entrada.palabras[i]);
+          if (cuanto >= PARECIDO_PRINCIPIO || entrada.palabras[i] === otraForma) talCual = true;
           const puntos = cuanto * entrada.pesos[i];
           if (puntos > mejor || (puntos === mejor && cuanto > parecidoDeLaMejor)) {
             mejor = puntos;
@@ -133,6 +143,7 @@ export class Buscador {
         }
         if (esFontAMedias(buscada)) {
           const puntos = PARECIDO_PRINCIPIO * (entrada.vaciasDelNombre.get(FONT) || 0);
+          if (puntos > 0) talCual = true;
           if (puntos > mejor || (puntos === mejor && PARECIDO_PRINCIPIO > parecidoDeLaMejor)) {
             mejor = puntos;
             parecidoDeLaMejor = PARECIDO_PRINCIPIO;
@@ -144,8 +155,9 @@ export class Buscador {
         }
         total += mejor;
         parecidoTotal += parecidoDeLaMejor;
+        if (!talCual) todasTalCual = false;
       }
-      if (total > 0) encontradas.push({ entrada, total, parecido: parecidoTotal });
+      if (total > 0) encontradas.push({ entrada, talCual: todasTalCual, total, parecido: parecidoTotal });
     }
     return ordenar(encontradas, origen);
   }
@@ -163,7 +175,7 @@ export class Buscador {
         }
         total += peso;
       }
-      if (total > 0) encontradas.push({ entrada, total, parecido: 0 });
+      if (total > 0) encontradas.push({ entrada, talCual: true, total, parecido: 0 });
     }
     return ordenar(encontradas, origen);
   }
@@ -193,7 +205,8 @@ function ordenar(encontradas, origen) {
     ? (a, b) => metrosHasta(origen, a.entrada.fuente) - metrosHasta(origen, b.entrada.fuente)
     : (a, b) => comparar(a.entrada.fuente.nombre, b.entrada.fuente.nombre);
   return encontradas
-    .sort((a, b) => b.total - a.total || b.parecido - a.parecido || desempate(a, b))
+    .sort((a, b) => Number(b.talCual) - Number(a.talCual)
+      || b.total - a.total || b.parecido - a.parecido || desempate(a, b))
     .map((e) => e.entrada.fuente);
 }
 const comparar = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
