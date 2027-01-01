@@ -39,7 +39,7 @@ function milisegundos(duracionCss) {
 }
 const DURACION_AMPLIAR = milisegundos(getComputedStyle(document.documentElement).getPropertyValue('--duracion')) || 450;
 const CORREO_CONTACTO = 'atrio.homelab.app@proton.me';
-const MINIMO_PORTADA = 2000;
+const MINIMO_PORTADA = window.portadaMinimo || 2000;
 const ESPERA_MAPA_PORTADA = 2500;
 const ATRIBUCION_ABIERTA = 5500;
 const PORTADA_DE_PRUEBA = location.hash === '#portada';
